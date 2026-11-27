@@ -33,7 +33,7 @@ except ImportError:
     PLAYWRIGHT_OK = False
 
 from common import parse_salary, classify_role_type
-from lifecycle import touch_seen
+from lifecycle import touch_seen, normalize_date
 
 # ── config ─────────────────────────────────────────────────────────────────────
 DB_PATH = Path(__file__).parent / "jobs.db"
@@ -120,20 +120,37 @@ def get_db():
 
 
 def upsert_job(con, title, company, location, url, salary_raw,
-               salary_min, salary_max, source, role_type=None, direct_url=""):
+               salary_min, salary_max, source, role_type=None, direct_url="",
+               posted_date=""):
     """Insert job if URL not already present. Returns True if new."""
     if role_type is None:
         role_type = classify_role_type(title, company)
+    clean_url = strip_tracking(url)
+    # The same LinkedIn job shows up as /jobs/view/<id>/ and as
+    # /jobs/view/<title>-at-<company>-<id>: treat them as one posting.
+    m = re.search(r"linkedin\.com/jobs/view/(?:[^/?]*-)?(\d{6,})", clean_url or "")
+    if m:
+        jid = m.group(1)
+        has_jid = any(r[1] == "job_id" for r in con.execute("PRAGMA table_info(jobs)"))
+        row = con.execute(
+            "SELECT url FROM jobs WHERE url != ? AND url LIKE '%linkedin.com/jobs/view/%' "
+            "AND (url LIKE ? OR url LIKE ? OR url LIKE ? OR url LIKE ?"
+            + (" OR job_id = ?" if has_jid else "") + ") LIMIT 1",
+            (clean_url, f"%/{jid}/%", f"%/{jid}", f"%-{jid}", f"%-{jid}/", *([jid] if has_jid else []))).fetchone()
+        if row:
+            touch_seen(con, row[0])
+            con.commit()
+            return False
     try:
-        clean_url = strip_tracking(url)
         con.execute("""
             INSERT INTO jobs (title, company, location, url, salary_raw,
                               salary_min, salary_max, role_type, direct_url,
-                              source, found_date, status)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                              source, found_date, status, posted_date)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (title, company, location, clean_url, salary_raw,
               salary_min, salary_max, role_type, direct_url, source,
-              datetime.now().strftime("%Y-%m-%d"), "new"))
+              datetime.now().strftime("%Y-%m-%d"), "new",
+              normalize_date(posted_date) or None))
         con.commit()
         return True
     except sqlite3.IntegrityError:
@@ -213,6 +230,7 @@ def scrape_linkedin(location="Boston, MA", verbose=False):
                     href = ""
                     if link_el:
                         href = link_el.get("href", "").split("?")[0]
+                    time_el = card.select_one("time")
                     results.append({
                         "title": title,
                         "company": normalize(company_el.get_text()) if company_el else "",
@@ -220,6 +238,7 @@ def scrape_linkedin(location="Boston, MA", verbose=False):
                         "url": href,
                         "salary_raw": "",
                         "source": "linkedin",
+                        "posted_date": (time_el.get("datetime") or time_el.get_text(" ", strip=True)) if time_el else "",
                     })
                 if verbose:
                     print(f"    LinkedIn guest API '{query}': {len(results)} so far")
@@ -255,11 +274,13 @@ def scrape_linkedin(location="Boston, MA", verbose=False):
                     if not title or not title_ok(title):
                         continue
                     href = link_el.get("href", "").split("?")[0] if link_el else ""
+                    time_el = card.select_one("time")
                     results.append({
                         "title": title,
                         "company": normalize(company_el.get_text()) if company_el else "",
                         "location": normalize(loc_el.get_text()) if loc_el else location,
                         "url": href, "salary_raw": "", "source": "linkedin",
+                        "posted_date": (time_el.get("datetime") or time_el.get_text(" ", strip=True)) if time_el else "",
                     })
             except Exception as e:
                 if verbose:
@@ -865,6 +886,7 @@ def run(boards=None, location="Boston, MA", verbose=False):
                 sal_min, sal_max, board,
                 role_type=j.get("role_type"),
                 direct_url=j.get("direct_url", ""),
+                posted_date=j.get("posted_date", ""),
             )
             if is_new:
                 new_count += 1

@@ -343,6 +343,25 @@ body.drawer-open .drawer-scrim{display:block;}
 .jobs-layout.no-rail{grid-template-columns:1fr;}
 .jobs-layout.no-rail .panel{display:none;}
 @media (max-width:1280px){.jobs-layout{grid-template-columns:1fr;}.jobs-layout .panel{display:none;}}
+/* ── Any window width: let grid/flex children shrink instead of pushing past the edge ── */
+.g2>*,.g3>*,.metrics>*,.jobs-layout>*,.tailor-split>*,.dir-grid>*{min-width:0;}
+.ph{flex-wrap:wrap;gap:12px;}
+.ph>.flex,.ph>div:last-child{flex-wrap:wrap;}
+.theme-ctl{min-width:0;}
+.theme-ctl input:not([type=color]){min-width:0;}
+.card .tbl{min-width:0;}
+.card:has(> .tbl){overflow-x:auto;}
+@media (max-width:1180px){
+  .app{grid-template-columns:216px 1fr;}
+  .page{padding:24px 20px;}
+  .metrics{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
+  .g3{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:1000px){
+  .g2,.g3,.tailor-split{grid-template-columns:1fr;}
+  .main [style*="grid-template-columns"]{grid-template-columns:1fr !important;}
+  .main [style*="repeat(6"]{grid-template-columns:repeat(3,1fr) !important;}
+}
 /* ── Phone layout ── */
 .mob-bar{display:none;}
 .sb-scrim{display:none;}
@@ -2279,7 +2298,9 @@ function jobCardHTML(j){
     const ago = j.age_days===0?'today':j.age_days===1?'yesterday':j.age_days+' days ago';
     const verb = j.date_basis==='posted' ? 'posted' : 'first seen';
     if(j.fresh) bits.push(`<span style="color:var(--green);font-weight:600" title="Inside the ${freshHours}-hour window to apply">● Fresh, ${verb} ${ago}</span>`);
-    else if(j.date_basis==='unknown' && j.age_days*24 < freshHours) bits.push(`<span class="muted" title="This board gave no posting date and wasn't checked in the ${freshHours} hours before, so the job may be older than it looks">Posting date unknown, first seen ${ago}</span>`);
+    else if(j.date_basis==='unknown' && j.age_days*24 < freshHours) bits.push(j.date_checked
+      ? `<span class="warn" title="The job page doesn't say when it was posted, so it may be older than it looks">No posting date on the listing, first seen ${ago}</span>`
+      : `<span class="muted" title="The next pipeline run reads the posting date from the job page">Posting date not checked yet, first seen ${ago}</span>`);
     else bits.push(`<span class="warn" title="Applications should go out within ${freshHours} hours of posting. This one is older and may already have a shortlist.">${verb==='posted'?'Posted':'First seen'} ${j.age_days===1?'1 day':j.age_days+' days'} ago, likely late</span>`);
   }
   if(j.reposted_from){

@@ -493,7 +493,12 @@ def test_LC_19_dedup_drops_active_copy_of_recent_applied_job(dedup_db):
     before = fetch_job(db, 1)
     dedup.run_dedup(apply=True, verbose=False)
     assert ids(db) == {1}
-    assert fetch_job(db, 1) == before
+    # ensure_columns may add new columns (date_checked) during dedup; every
+    # field the applied job had before must be unchanged, and any added
+    # column must still be empty.
+    after = fetch_job(db, 1)
+    assert {k: after[k] for k in before} == before
+    assert all(after[k] is None for k in set(after) - set(before)), after
     con = sqlite3.connect(str(db))
     assert con.execute("SELECT COUNT(*) FROM jobs WHERE reposted_from IS NOT NULL").fetchone()[0] == 0
     con.close()
@@ -647,12 +652,17 @@ def test_LC_26_dashboard_fresh_toggle_sort_and_badges(tmp_path):
     assert m, "default sortStack not found"
     assert m.group(1) == "fresh", f"default sortStack starts with {m.group(1)!r}"
     # Badge text (spec R12): "● Fresh, posted|first seen today/yesterday/N days ago",
-    # "Posting date unknown, first seen ...", "Posted|First seen N days ago, likely late".
+    # "No posting date on the listing, first seen ..." / "Posting date not checked yet,
+    # first seen ...", "Posted|First seen N days ago, likely late".
     assert re.search(r"●\s*Fresh,\s*\$\{verb\}\s*\$\{ago\}", HTML), "fresh badge text changed"
     assert re.search(r"verb\s*=\s*j\.date_basis\s*===\s*'posted'\s*\?\s*'posted'\s*:\s*'first seen'", JS)
     assert re.search(r"j\.age_days\s*===\s*0\s*\?\s*'today'\s*:\s*j\.age_days\s*===\s*1\s*\?\s*'yesterday'"
                      r"\s*:\s*j\.age_days\s*\+\s*' days ago'", JS), "today/yesterday/N days ago wording"
-    assert "Posting date unknown, first seen ${ago}" in HTML
+    # Unknown basis: the wording depends on whether the job page was checked.
+    assert "No posting date on the listing, first seen ${ago}" in HTML
+    assert "Posting date not checked yet, first seen ${ago}" in HTML
+    assert re.search(r"j\.date_checked\s*\?\s*`[^`]*No posting date on the listing", JS), \
+        "the 'No posting date' text must be the date_checked branch"
     assert re.search(r"j\.date_basis\s*===\s*'unknown'", JS), "unknown badge must key off date_basis"
     assert re.search(r"'Posted'\s*:\s*'First seen'\s*\}\s*\$\{j\.age_days===1\?'1 day':j\.age_days\+' days'\}\s*ago, likely late", HTML), "late badge (singular for 1 day)"
     # Hours come from /api/stats fresh_hours, not a hard-coded 48.
@@ -803,7 +813,8 @@ def test_LC_29_normalize_date_default_ref_and_migration(tmp_path):
     con.commit()
     lifecycle.ensure_columns(con)
     got = dict(con.execute("SELECT id, posted_date FROM jobs"))
-    assert got == {1: "2026-11-25", 2: "2026-11-24", 3: "2026-11-20", 4: ""}, got
+    # Lossless: an unreadable value ("junk") is left as it was, never blanked.
+    assert got == {1: "2026-11-25", 2: "2026-11-24", 3: "2026-11-20", 4: "junk"}, got
     con.close()
 
 

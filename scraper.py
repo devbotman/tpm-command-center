@@ -709,7 +709,7 @@ def scrape_amazon() -> list[dict]:
                 "company":     "Amazon",
                 "title":       str(title),
                 "location":    str(location),
-                "posted_date": str(posted)[:10] if posted else "",
+                "posted_date": str(posted) if posted else "",   # full text; normalize_date parses it on save
                 "description": desc_full[:2000],
                 "url":         job_url,
                 "source":      "amazon.jobs",

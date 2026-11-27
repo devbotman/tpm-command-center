@@ -30,7 +30,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from common import parse_salary, classify_role_type
-from lifecycle import touch_seen
+from lifecycle import touch_seen, normalize_date
 
 DB_PATH = Path(__file__).parent / "jobs.db"
 
@@ -187,7 +187,7 @@ def save_job(job: dict, dry_run: bool = False) -> bool:
                     job.get("location",""), job.get("work_type",""),
                     job.get("level",""), sal_min,
                     sal_max, sal_raw,
-                    job.get("posted_date",""), job.get("description","")[:2000],
+                    normalize_date(job.get("posted_date", "")), job.get("description","")[:2000],
                     job.get("url",""), job.get("source",""),
                     job.get("job_id",""), datetime.now().strftime("%Y-%m-%d"),
                     role_type,
@@ -209,6 +209,9 @@ def save_job(job: dict, dry_run: bool = False) -> bool:
                 updates["work_type"] = job["work_type"]
             if not old_desc and job.get("description"):
                 updates["description"] = job["description"][:2000]
+            _pd = normalize_date(job.get("posted_date", ""))
+            if _pd and not con.execute("SELECT 1 FROM jobs WHERE id=? AND posted_date GLOB '[0-9][0-9][0-9][0-9]-*'", (row_id,)).fetchone():
+                updates["posted_date"] = _pd
             if updates:
                 set_clause = ", ".join(f"{k}=?" for k in updates)
                 con.execute(f"UPDATE jobs SET {set_clause} WHERE id=?",
@@ -474,10 +477,19 @@ def scrape_builtinboston(query: str, limit: int = 20) -> list[dict]:
 
                 work_text = f"{title} {location} " + (card.get_text(" ", strip=True)[:300] if card else "")
 
+                # "Posted 7 Days Ago" / "Reposted 3 Days Ago" / "6 Hours Ago" on the card
+                posted_raw = ""
+                if card:
+                    pm = re.search(r"((?:re)?posted\s+)?(\d+\+?|an?)\s+(minutes?|hours?|days?|weeks?|months?)\s+ago",
+                                   card.get_text(" ", strip=True), re.I)
+                    if pm:
+                        posted_raw = f"{pm.group(2)} {pm.group(3)} ago"
+
                 jobs.append({
                     "company":    company,
                     "title":      title,
                     "location":   location,
+                    "posted_date": posted_raw,
                     "work_type":  detect_work_type(work_text),
                     "level":      detect_level(title),
                     "salary_min": sal_min,
@@ -589,7 +601,7 @@ def scrape_glassdoor(query: str, limit: int = 20) -> list[dict]:
                                 "work_type": detect_work_type(f"{title} {location}"),
                                 "level": detect_level(title),
                                 "salary_min": sal_min, "salary_max": sal_max, "salary_raw": sal_raw,
-                                "posted_date": str(item.get("listingDateText",""))[:10],
+                                "posted_date": str(item.get("listingDateText", "")),
                                 "url": job_url, "source": "glassdoor.com", "job_id": job_id,
                             })
                     except Exception:

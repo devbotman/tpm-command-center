@@ -110,32 +110,150 @@ def _extract_text(html: str, source: str = "") -> str:
     return text[:MAX_CHARS]
 
 
-def _fetch_requests(url: str, source: str = "") -> str | None:
-    """Try fetching with requests. Returns extracted text or None."""
+# ── Posting date from the job page ──────────────────────────────────────────
+# Most job pages publish when they were posted: schema.org JobPosting
+# "datePosted" (LinkedIn, BuiltIn, Greenhouse, Workday, Lever, Ashby ...),
+# a <time datetime=...> tag, or visible text such as "Posted 7 Days Ago".
+
+def _walk_date_posted(obj):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "datePosted" and isinstance(v, (str, int, float)) and str(v).strip():
+                return str(v)
+            got = _walk_date_posted(v)
+            if got:
+                return got
+    elif isinstance(obj, list):
+        for v in obj:
+            got = _walk_date_posted(v)
+            if got:
+                return got
+    return None
+
+
+def extract_posted_date(html: str, ref: str | None = None) -> str:
+    """Best-effort posting date (YYYY-MM-DD) from a job page's HTML, or ""."""
+    import json
+    from lifecycle import normalize_date
+    if not html:
+        return ""
+    # 1. JSON-LD JobPosting.datePosted
+    for block in re.findall(r"<script[^>]+application/ld\+json[^>]*>(.*?)</script>",
+                            html, flags=re.DOTALL | re.IGNORECASE):
+        try:
+            raw = _walk_date_posted(json.loads(block.strip()))
+        except Exception:
+            m = re.search(r'"datePosted"\s*:\s*"([^"]+)"', block)
+            raw = m.group(1) if m else None
+        if raw:
+            d = normalize_date(raw, ref)
+            if d:
+                return d
+    # 2. microdata / meta
+    m = re.search(r'itemprop=["\']datePosted["\'][^>]*?(?:content|datetime)=["\']([^"\']+)', html, re.I) \
+        or re.search(r'(?:content|datetime)=["\']([^"\']+)["\'][^>]*itemprop=["\']datePosted', html, re.I)
+    if m:
+        d = normalize_date(m.group(1), ref)
+        if d:
+            return d
+    # 3. LinkedIn's "posted-time-ago" text, then a <time datetime> tag
+    m = re.search(r'class="[^"]*posted-time-ago[^"]*"[^>]*>\s*([^<]{2,40}?)\s*<', html, re.I)
+    if m:
+        d = normalize_date(m.group(1), ref)
+        if d:
+            return d
+    m = re.search(r"<time[^>]+datetime=[\"']([^\"']+)", html, re.I)
+    if m:
+        d = normalize_date(m.group(1), ref)
+        if d:
+            return d
+    # 4. Visible text: "Posted 7 Days Ago", "Posted on Nov 20, 2026", "Reposted 2 weeks ago"
+    text = re.sub(r"<script[^>]*>.*?</script>|<style[^>]*>.*?</style>", " ", html, flags=re.DOTALL | re.I)
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
+    m = re.search(r"\b(?:re)?posted\s*(?:on\s*)?:?\s*((?:\d+\+?|an?)\s*(?:minutes?|hours?|days?|weeks?|months?)\s+ago"
+                  r"|today|yesterday|[A-Z][a-z]{2,8}\.? \d{1,2},? \d{4}|\d{1,2}/\d{1,2}/\d{4})", text, re.I)
+    if m:
+        d = normalize_date(m.group(1).replace(".", ""), ref)
+        if d:
+            return d
+    return ""
+
+
+def _fetch_html_requests(url: str) -> str | None:
     try:
         r = requests.get(url, headers=HEADERS, timeout=10)
         if r.status_code == 200 and len(r.text) > 500:
-            return _extract_text(r.text, source)
+            return r.text
     except Exception as e:
         print(f"    describe: requests fetch failed for {url}: {e}")
     return None
 
 
-def _fetch_playwright(url: str, source: str = "") -> str | None:
-    """Render with Playwright and extract text. Returns None on failure."""
+def _fetch_html_playwright(url: str, browser=None) -> str | None:
+    """Render with Playwright. Reuses `browser` when given (much faster in a loop)."""
     try:
+        if browser is not None:
+            page = browser.new_page(user_agent=HEADERS["User-Agent"])
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=20000)
+                time.sleep(1.5)
+                return page.content()
+            finally:
+                page.close()
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            page = browser.new_page(user_agent=HEADERS["User-Agent"])
-            page.goto(url, wait_until="domcontentloaded", timeout=20000)
-            time.sleep(1.5)
-            content = page.content()
-            browser.close()
-        return _extract_text(content, source)
+            b = p.chromium.launch(headless=True)
+            try:
+                return _fetch_html_playwright(url, b)
+            finally:
+                b.close()
     except Exception as e:
         print(f"    describe: Playwright fetch failed for {url}: {e}")
         return None
+
+
+def _needs_playwright(url: str, source: str) -> bool:
+    s = (source or "").lower()
+    return any(x in s or x in (url or "").lower() for x in PLAYWRIGHT_SOURCES)
+
+
+_BLOCK_TITLES = re.compile(
+    r"<title[^>]*>\s*(?:just a moment|attention required|access denied|too many requests|"
+    r"are you a robot|security check|please wait|request blocked)", re.I)
+
+
+def is_block_page(html: str | None) -> bool:
+    """A bot-check / rate-limit page (Cloudflare "Just a moment...", 429 ...),
+    not the job. It must not count as "page read, no date on it"."""
+    if not html:
+        return False
+    return bool(_BLOCK_TITLES.search(html[:5000])
+                or ("challenge-platform" in html and len(_extract_text(html)) < 2000))
+
+
+def fetch_page(url: str, source: str = "", browser=None) -> str | None:
+    """Raw HTML of a job page: requests first, Playwright for JS-only sources or
+    thin pages. None when the page didn't load or is a bot-check page."""
+    if not url or not url.startswith("http"):
+        return None
+    if not _needs_playwright(url, source):
+        html = _fetch_html_requests(url)
+        if html and not is_block_page(html) and len(_extract_text(html, source)) > 200:
+            return html
+    html = _fetch_html_playwright(url, browser)
+    return None if is_block_page(html) else html
+
+
+def _fetch_requests(url: str, source: str = "") -> str | None:
+    """Try fetching with requests. Returns extracted text or None."""
+    html = _fetch_html_requests(url)
+    return _extract_text(html, source) if html else None
+
+
+def _fetch_playwright(url: str, source: str = "") -> str | None:
+    """Render with Playwright and extract text. Returns None on failure."""
+    html = _fetch_html_playwright(url)
+    return _extract_text(html, source) if html else None
 
 
 def fetch_description(url: str, source: str = "") -> str | None:
@@ -248,6 +366,202 @@ def fetch_descriptions_for_jobs(limit: int = 30, scored_only: bool = False,
     return fetched
 
 
+# ── Company name from the job page ──────────────────────────────────────────
+# Some LinkedIn card layouts carry no company, so the scraper stores "Unknown".
+# The job page names it: JSON-LD hiringOrganization, or the <title>
+# ("Staff TPM at Suno · Boston, MA | LinkedIn" / "Staff TPM - Suno - LinkedIn").
+
+UNKNOWN_COMPANY_SQL = "(company IS NULL OR TRIM(company) IN ('', 'Unknown', 'unknown', 'N/A'))"
+
+
+def _is_unknown_company(name) -> bool:
+    return not (name or "").strip() or name.strip().lower() in ("unknown", "n/a")
+
+
+def _walk_hiring_org(obj):
+    if isinstance(obj, dict):
+        org = obj.get("hiringOrganization")
+        if isinstance(org, dict) and str(org.get("name") or "").strip():
+            return str(org["name"]).strip()
+        if isinstance(org, str) and org.strip():
+            return org.strip()
+        for v in obj.values():
+            got = _walk_hiring_org(v)
+            if got:
+                return got
+    elif isinstance(obj, list):
+        for v in obj:
+            got = _walk_hiring_org(v)
+            if got:
+                return got
+    return None
+
+
+def extract_company(html: str) -> tuple[str, str]:
+    """Best-effort (company, location) from a job page's HTML; "" when not found."""
+    import html as _html
+    import json
+    if not html:
+        return "", ""
+    for block in re.findall(r"<script[^>]+application/ld\+json[^>]*>(.*?)</script>",
+                            html, flags=re.DOTALL | re.IGNORECASE):
+        try:
+            name = _walk_hiring_org(json.loads(block.strip()))
+        except Exception:
+            m = re.search(r'"hiringOrganization"\s*:\s*\{[^}]*?"name"\s*:\s*"([^"]+)"', block)
+            name = m.group(1) if m else None
+        if name and not _is_unknown_company(name):
+            return _html.unescape(name).strip(), ""
+    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.DOTALL | re.IGNORECASE)
+    title = _html.unescape(re.sub(r"\s+", " ", m.group(1))).strip() if m else ""
+    # "Staff TPM at Suno · Boston, MA | LinkedIn"  (LinkedIn logged-out view)
+    m = re.search(r"\bat\s+(.+?)(?:\s*[\u00b7\u2022\u2013\u2014]\s*(.*?))?\s*\|\s*LinkedIn", title)
+    if m and not _is_unknown_company(m.group(1)):
+        loc = (m.group(2) or "").strip()
+        return m.group(1).strip(), loc
+    # "Staff TPM - Suno - LinkedIn"  (LinkedIn guest page)
+    m = re.search(r"^.+?\s+-\s+(.+?)\s+-\s+LinkedIn\s*$", title)
+    if m and not _is_unknown_company(m.group(1)):
+        return m.group(1).strip(), ""
+    return "", ""
+
+
+_GREENHOUSE_JOB = re.compile(
+    r"greenhouse\.io/(?:embed/job_app\?for=)?([A-Za-z0-9_-]+)/jobs/(\d+)", re.I)
+
+
+def greenhouse_posted_date(url: str) -> str:
+    """Greenhouse job links (boards.greenhouse.io/<board>/jobs/<id>) usually
+    redirect to the company's own careers page, which shows no date. The public
+    board API has it: first_published. "" when the API has nothing."""
+    from lifecycle import normalize_date
+    m = _GREENHOUSE_JOB.search(url or "")
+    if not m:
+        return ""
+    try:
+        r = requests.get(f"https://boards-api.greenhouse.io/v1/boards/{m.group(1)}/jobs/{m.group(2)}",
+                         headers=HEADERS, timeout=10)
+        if r.status_code != 200:
+            return ""
+        data = r.json()
+    except Exception:
+        return ""
+    raw = data.get("first_published") or data.get("updated_at") or ""
+    return normalize_date(str(raw)[:10]) if raw else ""
+
+
+def _is_iso_date(value) -> bool:
+    return bool(re.match(r"^\d{4}-\d{2}-\d{2}", str(value or "")))
+
+
+def fetch_posted_dates(limit: int = 400, verbose: bool = True, ids=None, today: str | None = None) -> int:
+    """
+    Fill in posted_date for Active "To review" jobs that don't have one, by
+    reading the job page (extract_posted_date). Each job is tried at most once
+    a day (date_checked). Fills an empty description from the same page.
+    Returns the number of jobs that got a posting date.
+    """
+    from datetime import date as _date
+    from lifecycle import ensure_columns, tier_where
+    today = today or _date.today().isoformat()
+    con = get_db()
+    ensure_columns(con)
+    tier_sql, tier_params = tier_where(con, "active")
+    where = ("url LIKE 'http%' AND COALESCE(status,'new')='new' "
+             "AND ((posted_date IS NULL OR posted_date NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*') "
+             f"OR {UNKNOWN_COMPANY_SQL}) "
+             "AND (date_checked IS NULL OR date_checked != ?)")
+    params = [today]
+    if ids:
+        ids = [int(i) for i in ids]
+        where += f" AND id IN ({','.join('?' * len(ids))})"
+        params += ids
+    jobs = [dict(r) for r in con.execute(
+        f"SELECT id, company, location, title, url, source, found_date, description, posted_date FROM jobs "
+        f"WHERE {where} AND {tier_sql} ORDER BY found_date DESC, id DESC LIMIT ?",
+        (*params, *tier_params, limit)).fetchall()]
+    con.close()
+    if not jobs:
+        if verbose:
+            print("  Posting dates: every To review job has one.")
+        return 0
+    if verbose:
+        print(f"  Posting dates: checking {len(jobs)} job pages...")
+
+    from urllib.parse import urlparse
+    got = 0
+    failed_in_a_row = {}   # host -> consecutive pages that didn't load / were blocked
+    skipped = 0
+    pw = browser = None
+    try:
+        for i, job in enumerate(jobs, 1):
+            url, source = job["url"], job.get("source") or ""
+            host = urlparse(url).netloc.lower()
+            if failed_in_a_row.get(host, 0) >= 3:
+                # The site is rate-limiting or bot-checking us: stop hitting it this
+                # run. The jobs stay unchecked, so the next run retries them.
+                skipped += 1
+                continue
+            gh_date = greenhouse_posted_date(url) if "greenhouse.io" in url.lower() else ""
+            if gh_date and not _is_unknown_company(job.get("company")):
+                con = get_db()
+                con.execute("UPDATE jobs SET date_checked=? WHERE id=?", (today, job["id"]))
+                if not _is_iso_date(job.get("posted_date")):
+                    con.execute("UPDATE jobs SET posted_date=? WHERE id=?", (gh_date, job["id"]))
+                    got += 1
+                con.commit()
+                con.close()
+                continue
+            if _needs_playwright(url, source) and browser is None:
+                try:
+                    from playwright.sync_api import sync_playwright
+                    pw = sync_playwright().start()
+                    browser = pw.chromium.launch(headless=True)
+                except Exception as e:
+                    print(f"    Posting dates: Playwright unavailable ({e})")
+            html = fetch_page(url, source, browser)
+            failed_in_a_row[host] = 0 if html else failed_in_a_row.get(host, 0) + 1
+            # Relative text ("Posted 7 Days Ago") is relative to today, when the page is read.
+            posted = extract_posted_date(html or "", today)
+            con = get_db()
+            if html:   # a page that didn't load wasn't really checked; retry next run
+                con.execute("UPDATE jobs SET date_checked=? WHERE id=?", (today, job["id"]))
+            if posted and not _is_iso_date(job.get("posted_date")):
+                con.execute("UPDATE jobs SET posted_date=? WHERE id=?", (posted, job["id"]))
+                got += 1
+            if html and _is_unknown_company(job.get("company")):
+                company, location = extract_company(html)
+                if company:
+                    con.execute(f"UPDATE jobs SET company=? WHERE id=? AND {UNKNOWN_COMPANY_SQL}",
+                                (company, job["id"]))
+                    if location and not (job.get("location") or "").strip():
+                        con.execute("UPDATE jobs SET location=? WHERE id=?", (location, job["id"]))
+            if html and not (job.get("description") or "").strip():
+                desc = _extract_text(html, source)
+                if len(desc) > 100:
+                    con.execute("UPDATE jobs SET description=? WHERE id=? AND (description IS NULL OR description='')",
+                                (desc, job["id"]))
+            con.commit()
+            con.close()
+            if verbose and i % 25 == 0:
+                print(f"    {i}/{len(jobs)} checked, {got} dates found")
+            time.sleep(0.3)
+    finally:
+        try:
+            if browser is not None:
+                browser.close()
+            if pw is not None:
+                pw.stop()
+        except Exception:
+            pass
+    if verbose:
+        print(f"  Posting dates: found {got} of {len(jobs)}")
+        if skipped:
+            blocked = ", ".join(h for h, n in failed_in_a_row.items() if n >= 3)
+            print(f"  Posting dates: {skipped} jobs left for the next run ({blocked} not loading or blocking us)")
+    return got
+
+
 def heal_salary_from_descriptions(limit: int = 100, verbose: bool = True) -> int:
     """
     Generic salary-healing pass: for jobs that already have a description
@@ -298,6 +612,11 @@ if __name__ == "__main__":
     parser.add_argument("--limit",  type=int, default=30)
     parser.add_argument("--scored", action="store_true",
                         help="Fetch for already-scored jobs (re-scoring prep)")
+    parser.add_argument("--dates", action="store_true",
+                        help="Only fill in missing posting dates for To review jobs")
     args = parser.parse_args()
+    if args.dates:
+        fetch_posted_dates(limit=max(args.limit, 400))
+        raise SystemExit(0)
     fetch_descriptions_for_jobs(limit=args.limit, scored_only=args.scored)
     heal_salary_from_descriptions(limit=args.limit * 3)

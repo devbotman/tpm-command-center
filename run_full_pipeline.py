@@ -203,6 +203,16 @@ def main():
     except Exception as e:
         print(f"  Lifecycle error: {e}")
 
+    # Step 6.9: Posting dates. Every "To review" job needs the date it was
+    # posted (apply within 48h). Scrapers that don't capture it get it from
+    # the job page here (JSON-LD datePosted, "Posted 7 Days Ago", ...).
+    print("\n  Step 6.9: Posting dates for To review jobs...\n")
+    try:
+        from describe import fetch_posted_dates
+        fetch_posted_dates(limit=400, verbose=True)
+    except Exception as e:
+        print(f"  Posting dates error: {e}")
+
     # Recruiter lookup (Hunter.io + Google/LinkedIn) removed from the automatic
     # pipeline — slow and low-value for a run that's supposed to be about
     # sourcing volume. Still available on-demand from the dashboard's

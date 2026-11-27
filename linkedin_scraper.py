@@ -21,7 +21,7 @@ except ImportError:
     print("[!] pip install playwright beautifulsoup4"); sys.exit(1)
 
 from common import classify_role_type
-from lifecycle import touch_seen
+from lifecycle import touch_seen, normalize_date
 
 DB_PATH      = Path(__file__).parent / "jobs.db"
 SESSION_FILE = Path(__file__).parent / "linkedin_session.json"
@@ -98,16 +98,35 @@ def _parse_card(link, source="linkedin.com") -> dict | None:
         if not title:
             return None
 
-        card = link.find_parent("[data-job-id]") or link.find_parent("li")
+        card = link.find_parent(attrs={"data-job-id": True}) or link.find_parent("li")
         company = "Unknown"
         location = ""
         sal_min = sal_max = None
         sal_raw = ""
 
+        posted_raw = ""
         if card:
             sub = card.select_one(".artdeco-entity-lockup__subtitle span")
             if sub:
                 company = sub.get_text(strip=True)
+            if not company or company == "Unknown":
+                # Other LinkedIn card layouts (guest search, older markup)
+                for sel in (".job-card-container__primary-description",
+                            ".job-card-container__company-name",
+                            ".base-search-card__subtitle", "h4"):
+                    el = card.select_one(sel)
+                    if el and el.get_text(strip=True):
+                        company = el.get_text(" ", strip=True)
+                        break
+            # Posting date: <time datetime="2026-11-20">1 week ago</time>
+            t = card.select_one("time")
+            if t is not None:
+                posted_raw = t.get("datetime") or t.get_text(" ", strip=True)
+            if not posted_raw:
+                pm = re.search(r"(\d+\+?|an?)\s+(minutes?|hours?|days?|weeks?|months?)\s+ago",
+                               card.get_text(" ", strip=True), re.I)
+                if pm:
+                    posted_raw = pm.group(0)
 
             cap = card.select_one(".artdeco-entity-lockup__caption li span")
             if cap:
@@ -139,6 +158,7 @@ def _parse_card(link, source="linkedin.com") -> dict | None:
             "source":     source,
             "job_id":     jid,
             "found_date": datetime.now().strftime("%Y-%m-%d"),
+            "posted_date": normalize_date(posted_raw),
         }
     except Exception:
         return None
@@ -288,21 +308,26 @@ def save_jobs(jobs):
     for j in jobs:
         try:
             # Check if job already exists by job_id or url
+            # LinkedIn's numeric id also appears in other URL forms
+            # (/jobs/view/staff-tpm-at-suno-4470504346), so match on it too.
+            jid = str(j.get("job_id", "") or "")
             existing = con.execute(
                 "SELECT id, company, location, work_type, salary_raw FROM jobs "
-                "WHERE job_id=? OR url=?",
-                (j.get("job_id",""), j.get("url",""))
+                "WHERE job_id=? OR url=? OR (? != '' AND url LIKE '%linkedin.com/jobs/view/%' AND "
+                "(url LIKE ? OR url LIKE ? OR url LIKE ?))",
+                (jid, j.get("url",""), jid, f"%/{jid}/%", f"%-{jid}", f"%-{jid}/")
             ).fetchone()
 
             if existing is None:
                 con.execute(
                     "INSERT INTO jobs (company,title,location,work_type,level,role_type,"
-                    "salary_min,salary_max,salary_raw,url,source,job_id,found_date) "
-                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "salary_min,salary_max,salary_raw,url,source,job_id,found_date,posted_date) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (j["company"],j["title"],j["location"],j["work_type"],j["level"],
                      j.get("role_type") or classify_role_type(j["title"], j["company"]),
                      j["salary_min"],j["salary_max"],j["salary_raw"],
-                     j["url"],j["source"],j["job_id"],j["found_date"])
+                     j["url"],j["source"],j["job_id"],j["found_date"],
+                     j.get("posted_date") or None)
                 )
                 new += 1
             else:
@@ -320,6 +345,9 @@ def save_jobs(jobs):
                     updates["salary_raw"] = j["salary_raw"]
                     updates["salary_min"] = j["salary_min"]
                     updates["salary_max"] = j["salary_max"]
+                if j.get("posted_date") and not con.execute(
+                        "SELECT 1 FROM jobs WHERE id=? AND posted_date GLOB '[0-9][0-9][0-9][0-9]-*'", (row_id,)).fetchone():
+                    updates["posted_date"] = j["posted_date"]
                 if updates:
                     set_clause = ", ".join(f"{k}=?" for k in updates)
                     con.execute(f"UPDATE jobs SET {set_clause} WHERE id=?",

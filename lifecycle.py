@@ -102,15 +102,32 @@ def normalize_date(raw, ref: str | None = None) -> str:
         return date.fromisoformat(s[:10]).isoformat()
     except ValueError:
         pass
-    for fmt in ("%B %d, %Y", "%b %d, %Y", "%m/%d/%Y", "%d %B %Y", "%d %b %Y"):
+    s = re.sub(r"^(?:re)?posted\s*(?:on\s*)?:?\s*", "", s, flags=re.I).strip()
+    s1 = re.sub(r"\s+", " ", s).strip(" ,")
+    s1 = re.sub(r",\s*\d{1,3}$", "", s1)   # "June 17, 2": year cut off
+    for fmt in ("%B %d, %Y", "%b %d, %Y", "%B %d %Y", "%b %d %Y", "%m/%d/%Y", "%d %B %Y", "%d %b %Y"):
         try:
-            return datetime.strptime(s, fmt).date().isoformat()
+            return datetime.strptime(s1, fmt).date().isoformat()
         except ValueError:
             pass
-    low = s.lower()
+    # "August 31" with no year (older Amazon rows were cut off at 10 chars):
+    # the latest such date on or before ref.
+    for fmt in ("%B %d", "%b %d"):
+        try:   # parse in a leap year so "February 29" works
+            md = datetime.strptime(s1 + " 2000", fmt + " %Y")
+        except ValueError:
+            continue
+        for y in range(ref_d.year, ref_d.year - 5, -1):   # 5 years covers Feb 29
+            try:
+                d = date(y, md.month, md.day)
+            except ValueError:
+                continue
+            if d <= ref_d:
+                return d.isoformat()
+    low = re.sub(r"\b(?:an?|one)\s+(?=(?:minute|hour|day|week|month)s?\s+ago)", "1 ", s.lower())
     # Relative ages must look like a posting age: "5h", "3d" on their own, or
     # "... 3 days ago". "40 hours/week" or "3 days in office" are not dates.
-    rel = lambda units: (rf"^\s*(?:posted\s+)?(\d+)\+?\s*({units})\s*$|(\d+)\+?\s*({units})\s+ago\b")
+    rel = lambda units: (rf"^\s*(\d+)\+?\s*({units})\s*$|(\d+)\+?\s*({units})\s+ago\b")
     if "today" in low or "just now" in low or re.search(rel(r"h|hr|hrs|hours?|m|mins?|minutes?"), low):
         return ref_d.isoformat()
     if "yesterday" in low:
@@ -209,7 +226,8 @@ def ensure_columns(con: sqlite3.Connection) -> None:
     cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
     added = False
     for name, decl in (("last_seen", "TEXT"), ("reposted_from", "INTEGER"),
-                       ("repost_count", "INTEGER DEFAULT 0")):
+                       ("repost_count", "INTEGER DEFAULT 0"), ("posted_date", "TEXT"),
+                       ("date_checked", "TEXT")):
         if name not in cols:
             con.execute(f"ALTER TABLE jobs ADD COLUMN {name} {decl}")
             added = True
@@ -227,7 +245,8 @@ def ensure_columns(con: sqlite3.Connection) -> None:
                            "AND posted_date NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'").fetchall()
         for jid, raw, found in rows:
             norm = normalize_date(raw, found)
-            if norm != raw:
+            # Lossless: an unreadable value is left as it was, never blanked.
+            if norm and norm != raw:
                 con.execute("UPDATE jobs SET posted_date=? WHERE id=?", (norm, jid))
     con.commit()
 

@@ -17,6 +17,14 @@ You are the QA agent for TPM Command Center, a local job search platform (Python
 3. Run `python -m pytest tests/ -q`.
 4. If a test fails, decide whether the test is wrong (it doesn't match the case as written) or the code is wrong. Fix tests that are wrong. Report code bugs, but don't fix them unless whoever invoked you asked for fixes.
 
+## Live data audit (read-only, on the PC)
+
+Unit tests run on made-up rows, so they can't catch a scraper that silently drops a field in real data. On 2026-11-27 every job in the real database had an empty posting date and no test noticed. So after unit tests pass, and after every pipeline run on the PC, also run the read-only audits against the real `jobs.db`:
+
+- `python qa/audit_dates.py` (D-01 to D-03: posting dates, including jobs first seen today; D-04: no To review job with an unknown company)
+
+Each audit opens the database read-only and prints counts only, never job contents. A failing audit is a FAIL in your report even when every unit test passes. When a feature adds or depends on a field in real data, add an audit check for it, not only unit tests.
+
 ## Rules
 
 - Tests must never touch the real `jobs.db`, `custom_targets.json`, `digests/`, or the network. Use `tmp_path`, and monkeypatch module constants such as `scorer.DB_PATH`, `scorer.DIGEST_DIR`, and `target_health.REPORT_DIR`.
