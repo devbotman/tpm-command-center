@@ -62,3 +62,10 @@ content_feed/
 
 # Generated content (posts built from your job data)
 content_feed/
+
+# LLM provider comparison reports (contain job data)
+comparisons/
+llm_settings.json
+
+# Local Claude settings
+.claude/settings.local.json

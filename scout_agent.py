@@ -87,9 +87,12 @@ def get_new_jobs(limit: int = 50) -> list[dict]:
     try:
         con = sqlite3.connect(DB_PATH)
         con.row_factory = sqlite3.Row
+        from lifecycle import ensure_columns, tier_where
+        ensure_columns(con)
+        act_sql, act_params = tier_where(con, "active")  # never archived jobs
         rows = con.execute(
-            "SELECT * FROM jobs WHERE status = 'new' ORDER BY found_date DESC LIMIT ?",
-            (limit,)
+            f"SELECT * FROM jobs WHERE status = 'new' AND {act_sql} ORDER BY found_date DESC LIMIT ?",
+            (*act_params, limit)
         ).fetchall()
         con.close()
         return [dict(r) for r in rows]

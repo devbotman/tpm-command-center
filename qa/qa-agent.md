@@ -1,6 +1,6 @@
 ---
 name: qa-agent
-description: Reusable QA agent for the TPM Command Center. Use after any change to scoring, scraping, target health, or the database. It turns qa/test_cases.md into pytest tests under tests/, runs them, and reports pass/fail per test case ID.
+description: Reusable QA agent for the TPM Command Center. Use after any change to scoring, scraping, target health, the database, or dashboard.html. It turns qa/test_cases.md into pytest tests under tests/, runs them, and reports pass/fail per test case ID.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 

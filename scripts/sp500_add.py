@@ -1,6 +1,6 @@
 """
 One-off: add S&P 500 top-200 (by weight) companies not already in custom_targets.json,
-per the candidate's request, excluding companies with essentially no remote/MA-relevant
+per the user's request, excluding companies with essentially no remote/MA-relevant
 TPM/PM hiring (pure oil & gas E&P, regional electric utilities, REITs).
 Career URLs left blank — resolved by the existing discovery flow.
 """

@@ -31,23 +31,21 @@ import os
 import re
 from pathlib import Path
 
-CLAUDE_MODEL = "claude-haiku-4-5-20251001"  # swap to "claude-sonnet-4-5" for higher quality
-_ENV_FILE = Path(__file__).parent / ".env"
+import llm
+
+# One job per click, so a stronger model is affordable here (about 1-3 cents a
+# run). Override with TPM_CLAUDE_DEEP_MODEL in .env.
+CLAUDE_MODEL = llm.setting("TPM_CLAUDE_DEEP_MODEL", llm.DEFAULT_DEEP_MODEL)
 
 
 def _load_api_key() -> str:
-    key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not key and _ENV_FILE.exists():
-        for line in _ENV_FILE.read_text().splitlines():
-            if line.startswith("ANTHROPIC_API_KEY="):
-                key = line.split("=", 1)[1].strip().strip('"')
-    return key
+    return llm.load_api_key()
 
 _DEEP_EVAL_PROMPT = """You are a career strategist doing a DEEP, single-job evaluation for the \
 candidate — not a quick triage score, a thorough one-job read. Be specific and evidence-based, \
 citing actual phrases from the job posting and resume where you can.
 
-DEVON'S RESUME:
+CANDIDATE'S RESUME:
 {resume_text}
 
 MARKET COMP CONTEXT (real salary data from similar roles already in the candidate's database, use this \
@@ -148,12 +146,17 @@ def run_deep_eval(job: dict, resume_text: str, comp_context: dict, model: str = 
         job_description=(job.get("description") or "")[:4000],
     )
     client = anthropic.Anthropic(api_key=api_key)
+    # max_tokens covers thinking as well as the answer on current models, so
+    # leave room; effort "medium" keeps a single eval to a few seconds.
     resp = client.messages.create(
         model=model,
-        max_tokens=2000,
+        max_tokens=16000,
+        output_config={"effort": "medium"},
         messages=[{"role": "user", "content": prompt}],
     )
-    raw = resp.content[0].text.strip()
+    if resp.stop_reason == "refusal":
+        raise ValueError("Deep eval: Claude declined this request")
+    raw = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
 
     match = re.search(r"\{.*\}", raw, re.DOTALL)
     if not match:

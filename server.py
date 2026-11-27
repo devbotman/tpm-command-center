@@ -90,6 +90,10 @@ _LOCAL_ORIGIN = (r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|"
                  r"192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$")
 CORS(app, origins=[_LOCAL_ORIGIN])
 
+# AI Model page: pick Ollama or Claude for scoring (see llm.py)
+from llm_settings_api import bp as _llm_settings_bp
+app.register_blueprint(_llm_settings_bp)
+
 
 def _client_ip():
     try:
@@ -131,9 +135,33 @@ sse_queues: dict[str, queue.Queue] = {}
 
 # ── Database ──────────────────────────────────────────────────────────────────
 
+_LIFECYCLE_READY = set()
+
+
+def _salary_floor_sql(con):
+    """
+    SQL keeping rows at or above the salary floor (unknown salary is kept),
+    and always keeping touched jobs. Shared by /api/jobs and /api/stats so
+    every count matches its list.
+    """
+    from profile import SALARY_FLOOR
+    from lifecycle import touched_sql
+    return (f"({touched_sql(con)} OR salary_max IS NULL OR salary_max = 0 OR salary_max >= ?)",
+            [SALARY_FLOOR])
+
+
 def get_db():
     con = sqlite3.connect(str(DB_PATH))
     con.row_factory = sqlite3.Row
+    # Make sure the lifecycle columns (last_seen, reposted_from, repost_count)
+    # exist once per database file. See lifecycle.py.
+    if str(DB_PATH) not in _LIFECYCLE_READY:
+        try:
+            from lifecycle import ensure_columns
+            ensure_columns(con)
+            _LIFECYCLE_READY.add(str(DB_PATH))
+        except sqlite3.OperationalError:
+            pass  # table not created yet (init_db runs next)
     return con
 
 
@@ -230,6 +258,8 @@ def init_db():
         ("want_score",  "INTEGER"),
         ("rejected_stage", "TEXT"),
         ("status_changed_date", "TEXT"),
+        # jd_summary: JSON from jd_summary.py (LLM-extracted core of the posting), cached
+        ("jd_summary", "TEXT"),
     ]:
         try:
             con.execute(f"ALTER TABLE jobs ADD COLUMN {col} {typedef}")
@@ -329,8 +359,18 @@ def get_jobs():
     status = request.args.get("status")
     search = request.args.get("q", "")
     role_type = request.args.get("role_type")
+    # Lifecycle tier (lifecycle.py): default 'visible' = Kept + Active.
+    # 'archive' = the warm archive tab, 'all' = every tier.
+    tier = request.args.get("tier", "visible")
     sql = "SELECT * FROM jobs WHERE 1=1"
     params = []
+    con = get_db()
+    if tier != "all":
+        from lifecycle import tier_where, TIERS
+        if tier not in TIERS and tier != "visible":
+            tier = "visible"
+        frag, tparams = tier_where(con, tier)
+        sql += f" AND {frag}"; params += tparams
     if status and status != "all":
         sql += " AND status=?"; params.append(status)
     if role_type and role_type != "all":
@@ -339,12 +379,45 @@ def get_jobs():
         sql += " AND (company LIKE ? OR title LIKE ?)"; params += [f"%{search}%", f"%{search}%"]
     # Exclude jobs with a confirmed salary ceiling below the profile's salary
     # floor (keep nulls — salary unknown isn't the same as salary too low).
-    from profile import SALARY_FLOOR
-    sql += " AND (salary_max IS NULL OR salary_max = 0 OR salary_max >= ?)"
-    params.append(SALARY_FLOOR)
+    # Never applied to jobs the user touched (lifecycle "Kept" tier).
+    fsql, fparams = _salary_floor_sql(con)
+    sql += f" AND {fsql}"; params += fparams
     sql += " ORDER BY found_date DESC, id DESC"
-    con = get_db()
     rows = rows_to_list(con.execute(sql, params).fetchall())
+    # Freshness (spec R12): age in days from the posting date, and whether the
+    # job is still inside the apply-within window (FRESH_HOURS, default 48h).
+    # date_basis: "posted" (board gave a date), "first_seen" (we scrape this
+    # source often enough to trust first-seen), "unknown" (catch-up run or new
+    # board: first-seen may be weeks after posting, so never marked fresh).
+    from lifecycle import posting_date, freshness, recent_scrapes
+    scrapes = recent_scrapes(con)
+    for r in rows:
+        r["posted_on"] = posting_date(r)
+        r.update(freshness(r, scrapes))
+    # Reposts (spec R4): attach the earlier posting's date and, if the user
+    # acted on it, its status, so the card can say "Reposted, first seen ...".
+    prev_ids = sorted({r["reposted_from"] for r in rows if r.get("reposted_from")})
+    if prev_ids:
+        ph = ",".join("?" * len(prev_ids))
+        prev = {r["id"]: dict(r) for r in con.execute(
+            f"SELECT id, found_date, status, status_changed_date, reposted_from FROM jobs WHERE id IN ({ph})",
+            prev_ids).fetchall()}
+        def first_found(p):
+            # Follow the repost chain back to the original posting (max 10 hops).
+            first, cur, hops = p["found_date"], p, 0
+            while hops < 10:
+                nxt = con.execute("SELECT id, found_date, reposted_from FROM jobs WHERE id=?",
+                                  (cur.get("reposted_from") or -1,)).fetchone() if "reposted_from" in cur else None
+                if not nxt:
+                    break
+                cur = dict(nxt); first = min(first or cur["found_date"], cur["found_date"] or first); hops += 1
+            return first
+        for r in rows:
+            p = prev.get(r.get("reposted_from"))
+            if p:
+                r["repost_prev_found"] = first_found(p)
+                r["repost_prev_status"] = p["status"] if p["status"] not in ("new", "expired") else ""
+                r["repost_prev_changed"] = p["status_changed_date"] or ""
     con.close()
     return jsonify(rows)
 
@@ -364,8 +437,12 @@ def add_job():
         )
         con.commit()
     except sqlite3.IntegrityError:
-        con.close()
-        return jsonify({"error": "URL already exists"}), 409
+        # Already saved. Record that it was seen again (lifecycle spec R10);
+        # this doesn't change its age.
+        from lifecycle import touch_seen
+        touch_seen(con, d.get("url", ""))
+        con.commit(); con.close()
+        return jsonify({"error": "Already saved."}), 409
     con.close()
     return jsonify({"ok": True})
 
@@ -387,6 +464,42 @@ def update_job(job_id):
     return jsonify({"ok": True})
 
 
+@app.route("/api/jobs/<int:job_id>/summary", methods=["POST"])
+def summarize_job_description(job_id):
+    """Readable core of a job posting (see jd_summary.py). Cached in jobs.jd_summary;
+    pass {"force": true} to regenerate."""
+    import jd_summary
+    force = bool((request.json or {}).get("force"))
+    con = get_db()
+    row = con.execute("SELECT id, title, company, description, jd_summary FROM jobs WHERE id=?",
+                      (job_id,)).fetchone()
+    if not row:
+        con.close()
+        return jsonify({"error": "job not found"}), 404
+    job = dict(row)
+    if job.get("jd_summary") and not force:
+        con.close()
+        return jsonify({"summary": json.loads(job["jd_summary"]), "cached": True})
+
+    def chat(prompt):
+        import ollama
+        r = ollama.chat(model=MODEL_FAST, messages=[{"role": "user", "content": prompt}],
+                        format="json", options={"temperature": 0.1, "num_ctx": 8192})
+        return r["message"]["content"]
+
+    try:
+        summary = jd_summary.summarize_job(job, chat)
+    except Exception as e:
+        con.close()
+        return jsonify({"error": f"LLM unavailable: {e}"}), 503
+    if not summary:
+        con.close()
+        return jsonify({"summary": None, "reason": "Not enough description text to summarize."})
+    con.execute("UPDATE jobs SET jd_summary=? WHERE id=?", (json.dumps(summary), job_id))
+    con.commit(); con.close()
+    return jsonify({"summary": summary, "cached": False})
+
+
 @app.route("/api/jobs/<int:job_id>", methods=["DELETE"])
 def delete_job(job_id):
     con = get_db()
@@ -405,7 +518,27 @@ def get_stats():
     applied    = count("SELECT COUNT(*) FROM jobs WHERE status IN ('applied','interview','offer','rejected')")
     interviews = count("SELECT COUNT(*) FROM jobs WHERE status='interview'")
     offers     = count("SELECT COUNT(*) FROM jobs WHERE status='offer'")
-    by_status    = rows_to_list(con.execute("SELECT status, COUNT(*) as count FROM jobs GROUP BY status").fetchall())
+    from lifecycle import tier_where, tier_counts, ACTIVE_DAYS, ARCHIVE_DAYS
+    # Status counts match what /api/jobs shows by default (Kept + Active).
+    vis_sql, vis_params = tier_where(con, "visible")
+    fl_sql, fl_params = _salary_floor_sql(con)
+    by_status    = rows_to_list(con.execute(
+        f"SELECT status, COUNT(*) as count FROM jobs WHERE {vis_sql} AND {fl_sql} GROUP BY status",
+        vis_params + fl_params
+    ).fetchall())
+    tiers        = tier_counts(con)
+    arc_sql, arc_params = tier_where(con, "archive")
+    # Same helper as the per-job flag in /api/jobs, so the count matches the filter.
+    from lifecycle import freshness, recent_scrapes, FRESH_HOURS
+    # Visible (Kept + Active) like /api/jobs, so a fresh job with a note still counts.
+    act_sql, act_params = tier_where(con, "visible")
+    scrapes = recent_scrapes(con)
+    fresh = sum(1 for r in rows_to_list(con.execute(
+        f"SELECT * FROM jobs WHERE {act_sql} AND {fl_sql} AND COALESCE(status,'new')='new'",
+        act_params + fl_params).fetchall()) if freshness(r, scrapes)["fresh"])
+    tiers["archive_listed"] = con.execute(
+        f"SELECT COUNT(*) FROM jobs WHERE {arc_sql} AND {fl_sql}", arc_params + fl_params
+    ).fetchone()[0]
     by_company   = rows_to_list(con.execute("SELECT company, COUNT(*) as count FROM jobs GROUP BY company ORDER BY count DESC LIMIT 8").fetchall())
     by_role_type = rows_to_list(con.execute("SELECT role_type, COUNT(*) as count FROM jobs GROUP BY role_type").fetchall())
     by_rejected_stage = rows_to_list(con.execute(
@@ -416,7 +549,10 @@ def get_stats():
     return jsonify({"total": total, "new_today": new_today, "applied": applied,
                     "interviews": interviews, "offers": offers,
                     "by_status": by_status, "by_company": by_company,
-                    "by_role_type": by_role_type, "by_rejected_stage": by_rejected_stage})
+                    "by_role_type": by_role_type, "by_rejected_stage": by_rejected_stage,
+                    "tiers": tiers, "archived": tiers["archive_listed"], "cold": tiers["cold"], "fresh": fresh,
+                    "fresh_hours": FRESH_HOURS,
+                    "active_days": ACTIVE_DAYS, "archive_days": ARCHIVE_DAYS})
 
 
 @app.route("/api/inbox", methods=["GET"])
@@ -426,10 +562,13 @@ def get_inbox():
     jobs that have gone quiet. Powers the Home/inbox dashboard section.
     """
     con = get_db()
+    from lifecycle import tier_where
+    act_sql, act_params = tier_where(con, "active")
     needs_review = rows_to_list(con.execute(
         "SELECT * FROM jobs WHERE status='new' AND "
-        "(score >= 7 OR fit_score >= 7) "
-        "ORDER BY COALESCE(fit_score, score) DESC, found_date DESC LIMIT 20"
+        f"(score >= 7 OR fit_score >= 7) AND {act_sql} "
+        "ORDER BY COALESCE(fit_score, score) DESC, found_date DESC LIMIT 20",
+        act_params
     ).fetchall())
     stale_cutoff = (datetime.now() - timedelta(days=14)).strftime("%Y-%m-%d")
     gone_quiet = rows_to_list(con.execute(
@@ -893,7 +1032,7 @@ def _run_tailor(task_id: str, job_url: str, resume_file: str, notes: str,
             from profile import NAME as _PN, TITLE as _PT, LOCATION as _PL, EXPERIENCE as _PE, TECHNICAL_SKILLS as _PS
         except Exception:
             _PN, _PT, _PL, _PE, _PS = "the candidate", "", "", "", []
-        DEVON_BG = f"""{_PN} — {_PT} | {_PL}
+        CANDIDATE_BG = f"""{_PN} — {_PT} | {_PL}
 
 {_PE}
 
@@ -984,7 +1123,7 @@ ACTION VERBS FROM POSTING: {key_verbs or "drove, led, owned, delivered, scaled, 
 TOOLS TO MENTION: {tools}
 
 RAW EXPERIENCE TO REWRITE:
-{DEVON_BG}
+{CANDIDATE_BG}
 
 {f"CURRENT RESUME (adapt from this):{chr(10)}{resume_content[:1200]}" if resume_content else ""}
 
@@ -1011,13 +1150,13 @@ Start IMMEDIATELY with **Company — Role**. No headers. No preamble. No explana
 
         # Build skills from job requirements + the candidate's actual skills
         job_skills = [s.strip() for s in (must_have + "," + tools).split(",") if s.strip()]
-        devon_skills = ["JIRA","Confluence","Agile/Scrum","CI/CD","Python","SQL",
+        candidate_skills = ["JIRA","Confluence","Agile/Scrum","CI/CD","Python","SQL",
                         "AWS","Terraform","Network Architecture","Telecom","OSS/BSS",
                         "Stakeholder Management","Executive Reporting","Vendor Management",
                         "Lab Testing","UAT","Product Roadmaps","Risk Management"]
         seen = set()
         skills = []
-        for s in job_skills + devon_skills:
+        for s in job_skills + candidate_skills:
             s = s.strip()
             if s and s.lower() not in seen and len(s) > 1:
                 skills.append(s)
@@ -1481,8 +1620,10 @@ def _run_scout(task_id: str):
     sse_send(task_id, "progress", {"step": "Loading new jobs from database...", "pct": 10})
     try:
         con = get_db()
+        from lifecycle import tier_where
+        act_sql, act_params = tier_where(con, "active")
         unscored = con.execute(
-            "SELECT COUNT(*) FROM jobs WHERE status='new' AND score IS NULL"
+            f"SELECT COUNT(*) FROM jobs WHERE status='new' AND score IS NULL AND {act_sql}", act_params
         ).fetchone()[0]
         con.close()
 

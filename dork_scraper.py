@@ -32,6 +32,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from common import parse_salary, classify_role_type
+from lifecycle import touch_seen
 
 DB_PATH      = Path(__file__).parent / "jobs.db"
 TARGETS_FILE = Path(__file__).parent / "custom_targets.json"
@@ -94,6 +95,8 @@ def upsert(con, title, company, location, url, salary_raw, source,
         con.commit()
         return True
     except sqlite3.IntegrityError:
+        touch_seen(con, strip_tracking(url))  # already stored: still posted
+        con.commit()
         return False
 
 

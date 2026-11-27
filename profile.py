@@ -64,6 +64,13 @@ SOFT_SKILLS      = _skills.get("soft", [])
 _js = _p.get("job_search", {})
 PREFERRED_LOCATIONS = _js.get("preferred_locations", [])
 SALARY_FLOOR        = _js.get("salary_floor", 130000)
+# Job lifecycle (docs/specs/job_lifecycle.md, lifecycle.py): untouched jobs
+# last seen more than ACTIVE_DAYS ago move to the archive (hidden, never
+# scored); after ARCHIVE_DAYS they are purged. Jobs the user touched are kept.
+ACTIVE_DAYS         = int(_js.get("active_days", 30) or 30)
+ARCHIVE_DAYS        = int(_js.get("archive_days", 360) or 360)
+# Applications should go out within this many hours of a job being posted.
+FRESH_HOURS         = int(_js.get("fresh_hours", 48) or 48)
 SALARY_TARGET_MIN   = _js.get("salary_target_min", 150000)
 SALARY_TARGET_MAX   = _js.get("salary_target_max", 200000)
 TARGET_COMPANIES    = _js.get("target_companies", [])

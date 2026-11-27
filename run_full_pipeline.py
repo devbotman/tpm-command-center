@@ -189,6 +189,20 @@ def main():
     except Exception as e:
         print(f"  Dedup error: {e}")
 
+    # Step 6.8: Job lifecycle. Untouched jobs not seen for more than
+    # ARCHIVE_DAYS (360) are purged, after a backup of jobs.db. Jobs the user
+    # touched are never deleted. See docs/specs/job_lifecycle.md (R6).
+    print("\n  Step 6.8: Job lifecycle (archive + purge)...\n")
+    try:
+        import sqlite3 as _sq
+        from lifecycle import ensure_columns, tier_counts, purge_cold_jobs, DB_PATH as _LDB
+        purge_cold_jobs(apply=True, verbose=True)
+        _c = _sq.connect(str(_LDB)); ensure_columns(_c)
+        _t = tier_counts(_c); _c.close()
+        print(f"  Lifecycle: {_t['active']} active, {_t['archive']} archived, {_t['kept']} kept")
+    except Exception as e:
+        print(f"  Lifecycle error: {e}")
+
     # Recruiter lookup (Hunter.io + Google/LinkedIn) removed from the automatic
     # pipeline — slow and low-value for a run that's supposed to be about
     # sourcing volume. Still available on-demand from the dashboard's

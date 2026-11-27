@@ -187,19 +187,23 @@ def fetch_descriptions_for_jobs(limit: int = 30, scored_only: bool = False,
                    WHERE url != '' AND (description IS NULL OR description = '')
                    AND id IN ({placeholders}) LIMIT ?"""
         jobs = [dict(r) for r in con.execute(query, (*ids, limit)).fetchall()]
-    elif scored_only:
-        query = """SELECT id, company, title, url, source FROM jobs
-                   WHERE url != '' AND (description IS NULL OR description = '')
-                   AND score IS NOT NULL
-                   ORDER BY score DESC LIMIT ?"""
     else:
-        query = """SELECT id, company, title, url, source FROM jobs
+        # Never fetch for archived jobs (lifecycle.py, spec R5): scored_only
+        # covers Kept + Active jobs, the default covers Active only.
+        from lifecycle import ensure_columns, tier_where
+        ensure_columns(con)
+        tier_sql, tier_params = tier_where(con, "visible" if scored_only else "active")
+        if scored_only:
+            query = f"""SELECT id, company, title, url, source FROM jobs
                    WHERE url != '' AND (description IS NULL OR description = '')
-                   AND status = 'new'
+                   AND score IS NOT NULL AND {tier_sql}
+                   ORDER BY score DESC LIMIT ?"""
+        else:
+            query = f"""SELECT id, company, title, url, source FROM jobs
+                   WHERE url != '' AND (description IS NULL OR description = '')
+                   AND status = 'new' AND {tier_sql}
                    ORDER BY found_date DESC LIMIT ?"""
-
-    if not ids:
-        jobs = [dict(r) for r in con.execute(query, (limit,)).fetchall()]
+        jobs = [dict(r) for r in con.execute(query, (*tier_params, limit)).fetchall()]
     con.close()
 
     if not jobs:

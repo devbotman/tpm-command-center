@@ -26,6 +26,7 @@ from playwright.sync_api import sync_playwright
 from urllib.parse import quote_plus
 
 from common import parse_salary, classify_role_type
+from lifecycle import touch_seen, normalize_date
 
 # ── Config ────────────────────────────────────────────────────────────────────
 
@@ -268,7 +269,7 @@ def save_jobs(jobs: list[dict]) -> tuple[int, int]:
                         _safe(sal_min),
                         _safe(sal_max),
                         _safe(sal_raw),
-                        _safe(j.get("posted_date", "")),
+                        normalize_date(j.get("posted_date", "")),
                         _safe(j.get("description", "")),
                         url,
                         _safe(j.get("source", "")),
@@ -282,6 +283,7 @@ def save_jobs(jobs: list[dict]) -> tuple[int, int]:
                 pass
 
         else:
+            touch_seen(con, url)  # already stored: still posted
             # Job exists — update any fields that are empty OR have new data
             updates = {}
             existing_dict = dict(existing)
@@ -1527,10 +1529,14 @@ def check_stale_jobs(
             progress_fn(msg)
 
     con = sqlite3.connect(DB_PATH)
+    # Only check Active jobs (lifecycle.py): archived ones are hidden already.
+    from lifecycle import ensure_columns, tier_where
+    ensure_columns(con)
+    active_sql, active_params = tier_where(con, "active")
     rows = con.execute("""
         SELECT id, url, title, company, source, found_date
         FROM jobs
-        WHERE status = 'new'
+        WHERE ACTIVE_SQL
           AND found_date <= date('now', ? || ' days')
           AND (
               source IN ({})
@@ -1544,8 +1550,8 @@ def check_stale_jobs(
           )
         ORDER BY found_date ASC
         LIMIT ?
-    """.format(",".join("?" * len(_AGGREGATOR_SOURCES))),
-        [f"-{days_old}"] + list(_AGGREGATOR_SOURCES) + [limit]
+    """.format(",".join("?" * len(_AGGREGATOR_SOURCES))).replace("ACTIVE_SQL", active_sql),
+        active_params + [f"-{days_old}"] + list(_AGGREGATOR_SOURCES) + [limit]
     ).fetchall()
     con.close()
 

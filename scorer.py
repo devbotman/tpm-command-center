@@ -1,8 +1,9 @@
 """
 scorer.py — Standalone job scoring module
 ==========================================
-Scores unscored jobs in jobs.db against the candidate's profile using a local
-Ollama LLM. Called by:
+Scores unscored jobs in jobs.db against the candidate's profile using an LLM.
+The provider is a setting (see llm.py): local Ollama by default, or the Claude
+API when TPM_LLM_PROVIDER=claude is set in .env. Called by:
   - run_full_pipeline.py  (--score flag)
   - server.py             (_run_scout SSE handler)
   - CLI: python scorer.py [--limit N] [--all]
@@ -18,7 +19,7 @@ from pathlib import Path
 
 DB_PATH    = Path(__file__).parent / "jobs.db"
 DIGEST_DIR = Path(__file__).parent / "digests"
-MODEL      = "llama3.1:8b"
+MODEL      = "llama3.1:8b"   # Ollama default; override with TPM_OLLAMA_MODEL (see llm.py)
 
 # Jobs per Ollama call. Sending 50 jobs in one prompt overflowed Ollama's
 # default context window (2k-4k tokens), so the model only saw part of the
@@ -116,6 +117,38 @@ For each job, respond in this EXACT JSON format (array):
 Only set est_salary_min/est_salary_max for jobs flagged "[NEEDS SALARY ESTIMATE]"; use null for jobs that already had a salary.
 
 Respond with ONLY the JSON array, no other text:"""
+
+
+# JSON schema for Claude's structured output. Guarantees every job comes back
+# with both scores and both reasons (Haiku sometimes left want_reason out).
+# Ollama ignores it and relies on parse_scores.
+_NULLABLE_INT = {"anyOf": [{"type": "integer"}, {"type": "null"}]}
+SCORE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "scores": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "integer"},
+                    "fit_score": {"type": "integer"},
+                    "fit_reason": {"type": "string"},
+                    "want_score": {"type": "integer"},
+                    "want_reason": {"type": "string"},
+                    "flag": {"type": "string"},
+                    "est_salary_min": _NULLABLE_INT,
+                    "est_salary_max": _NULLABLE_INT,
+                },
+                "required": ["id", "fit_score", "fit_reason", "want_score", "want_reason",
+                             "flag", "est_salary_min", "est_salary_max"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["scores"],
+    "additionalProperties": False,
+}
 
 
 def _build_prompt(role_type: str, job_list: str) -> str:
@@ -252,23 +285,83 @@ def parse_scores(raw: str, valid_ids=None) -> dict:
     return out
 
 
-def _score_chunk(ollama, role_type: str, chunk: list, job_line, verbose: bool) -> dict:
-    """One Ollama call for a chunk of jobs. Returns {job_id: score_dict},
-    or None if the call itself failed (Ollama down, model missing, etc.)."""
-    prompt = _build_prompt(role_type, "\n".join(job_line(j) for j in chunk))
-    try:
-        response = ollama.chat(
-            model=MODEL,
-            messages=[{"role": "user", "content": prompt}],
-            stream=False,
-            options={"num_ctx": NUM_CTX, "temperature": 0.2},
-        )
-        raw = response["message"]["content"].strip()
-    except Exception as e:
+def _job_line(j):
+    """One job as a prompt line, with a description snippet when available."""
+    base = f"[{j['id']}] {j['company']} | {j['title']} | {j.get('location') or 'Remote'}"
+    if j.get("salary_raw"):
+        base += f" | Salary: {j['salary_raw']}"
+    else:
+        base += " [NEEDS SALARY ESTIMATE]"
+    desc = j.get("description") or ""
+    if desc:
+        # Include first 300 chars of description as context
+        snippet = desc[:300].replace("\n", " ").strip()
+        return f"{base}\n    Description: {snippet}"
+    return base
+
+
+def _score_chunk(role_type: str, chunk: list, verbose: bool,
+                 provider: str = None, model: str = None, calls: list = None):
+    """One LLM call for a chunk of jobs. Returns {job_id: score_dict},
+    or None if the call itself failed (Ollama down, no API key, etc.).
+    If `calls` is a list, the call's LLMResult is appended to it."""
+    import llm
+    prompt = _build_prompt(role_type, "\n".join(_job_line(j) for j in chunk))
+    if provider is None:
+        provider = llm.get_provider()
+    if model is None and provider == "ollama":
+        model = llm.setting("TPM_OLLAMA_MODEL", MODEL)
+    res = llm.complete(prompt, provider, model, num_ctx=NUM_CTX, json_schema=SCORE_SCHEMA)
+    res.extra["n_jobs"] = len(chunk)
+    if calls is not None:
+        calls.append(res)
+    if not res.ok:
         if verbose:
-            print(f"  Scorer: Ollama error ({role_type}, {len(chunk)} jobs) — {e}")
+            print(f"  Scorer: {res.provider} error ({role_type}, {len(chunk)} jobs) — {res.error}")
         return None
-    return parse_scores(raw, valid_ids={j["id"] for j in chunk})
+    if res.extra.get("fell_back") and verbose:
+        print(f"  Scorer: Claude failed ({res.extra.get('claude_error')}), used Ollama for this batch")
+    parsed = parse_scores(res.text, valid_ids={j["id"] for j in chunk})
+    res.extra["n_parsed"] = len(parsed)
+    return parsed
+
+
+def score_jobs(jobs: list, provider: str = None, model: str = None,
+               verbose: bool = False, calls: list = None) -> dict:
+    """
+    LLM scoring only, no database reads or writes. Returns {job_id: score_dict}
+    with the model's raw fit/want scores (before the location cap).
+
+    Scores TPM and PM jobs separately, each against its own role-appropriate
+    profile/rules (see _ROLE_BLOCKS). Jobs with no role_type classification
+    score against TPM (the app's original default) rather than being dropped.
+    First pass in BATCH_SIZE chunks, then anything the model skipped is
+    retried one job at a time.
+    """
+    groups: dict[str, list] = {}
+    for j in jobs:
+        rt = j.get("role_type") or "TPM"
+        groups.setdefault(rt, []).append(j)
+
+    score_map = {}
+    for role_type, group_jobs in groups.items():
+        pending = group_jobs
+        for attempt, size in enumerate([BATCH_SIZE] + [1] * MAX_RETRIES):
+            if not pending:
+                break
+            calls_ok = 0
+            for i in range(0, len(pending), size):
+                chunk = pending[i:i + size]
+                result = _score_chunk(role_type, chunk, verbose, provider, model, calls)
+                if result is not None:
+                    calls_ok += 1
+                    score_map.update(result)
+            if calls_ok == 0:
+                break  # the LLM is unreachable; retrying one by one won't help
+            pending = [j for j in pending if j["id"] not in score_map]
+            if pending and verbose and attempt == 0:
+                print(f"  Scorer: {len(pending)} {role_type} jobs missing from model output, retrying one at a time")
+    return score_map
 
 
 def get_db():
@@ -292,15 +385,21 @@ def score_new_jobs(limit: int = 50, score_all: bool = False,
         fetch_descriptions: Pre-fetch job descriptions to improve scoring accuracy
         verbose:            Print progress to stdout
     """
-    import ollama
-
     con = get_db()
     if score_all:
-        query = "SELECT * FROM jobs WHERE status='new' ORDER BY found_date DESC LIMIT ?"
+        query = "SELECT * FROM jobs WHERE status='new' AND {active} ORDER BY {agedate} DESC, found_date DESC LIMIT ?"
     else:
-        query = "SELECT * FROM jobs WHERE status='new' AND score IS NULL ORDER BY found_date DESC LIMIT ?"
+        query = "SELECT * FROM jobs WHERE status='new' AND score IS NULL AND {active} ORDER BY {agedate} DESC, found_date DESC LIMIT ?"
 
-    jobs = _rows_to_list(con.execute(query, (limit,)).fetchall())
+    # Archived jobs (untouched, not seen for ACTIVE_DAYS) are never scored.
+    # See lifecycle.py and docs/specs/job_lifecycle.md (R5).
+    from lifecycle import ensure_columns, tier_where
+    ensure_columns(con)
+    active_sql, active_params = tier_where(con, "active")
+    from lifecycle import age_date_sql
+    # Newest postings first, so fresh jobs get a Fit score inside the 48h window.
+    query = query.replace("{active}", active_sql).replace("{agedate}", age_date_sql(con))
+    jobs = _rows_to_list(con.execute(query, (*active_params, limit)).fetchall())
     con.close()
 
     if not jobs:
@@ -339,49 +438,7 @@ def score_new_jobs(limit: int = 50, score_all: bool = False,
     if verbose:
         print(f"  Scorer: scoring {len(jobs)} jobs...")
 
-    # Build job list — include description snippet if available
-    def _job_line(j):
-        base = f"[{j['id']}] {j['company']} | {j['title']} | {j.get('location') or 'Remote'}"
-        if j.get("salary_raw"):
-            base += f" | Salary: {j['salary_raw']}"
-        else:
-            base += " [NEEDS SALARY ESTIMATE]"
-        desc = j.get("description") or ""
-        if desc:
-            # Include first 300 chars of description as context
-            snippet = desc[:300].replace("\n", " ").strip()
-            return f"{base}\n    Description: {snippet}"
-        return base
-
-    # Score TPM and PM jobs separately, each against its own role-appropriate
-    # profile/rules (see _ROLE_BLOCKS) — one Ollama call per role_type present
-    # in the batch. Jobs with no role_type classification score against TPM
-    # (the app's original default) rather than being silently dropped.
-    groups: dict[str, list] = {}
-    for j in jobs:
-        rt = j.get("role_type") or "TPM"
-        groups.setdefault(rt, []).append(j)
-
-    score_map = {}
-    for role_type, group_jobs in groups.items():
-        pending = group_jobs
-        # First pass in BATCH_SIZE chunks, then retry anything the model
-        # skipped one job at a time.
-        for attempt, size in enumerate([BATCH_SIZE] + [1] * MAX_RETRIES):
-            if not pending:
-                break
-            calls_ok = 0
-            for i in range(0, len(pending), size):
-                chunk = pending[i:i + size]
-                result = _score_chunk(ollama, role_type, chunk, _job_line, verbose)
-                if result is not None:
-                    calls_ok += 1
-                    score_map.update(result)
-            if calls_ok == 0:
-                break  # Ollama is unreachable; retrying one by one won't help
-            pending = [j for j in pending if j["id"] not in score_map]
-            if pending and verbose and attempt == 0:
-                print(f"  Scorer: {len(pending)} {role_type} jobs missing from model output, retrying one at a time")
+    score_map = score_jobs(jobs, verbose=verbose)
 
     unscored = [j for j in jobs if j["id"] not in score_map]
     if unscored and verbose:
@@ -476,7 +533,7 @@ def score_new_jobs(limit: int = 50, score_all: bool = False,
     con.close()
 
     if not digest:
-        # Don't overwrite today's digest with an empty list when Ollama is down.
+        # Don't overwrite today's digest with an empty list when the LLM is down.
         return digest
 
     # Save digest JSON

@@ -30,6 +30,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from common import parse_salary, classify_role_type
+from lifecycle import touch_seen
 
 DB_PATH = Path(__file__).parent / "jobs.db"
 
@@ -199,6 +200,7 @@ def save_job(job: dict, dry_run: bool = False) -> bool:
             # Update empty fields
             updates = {}
             row_id, old_sal, old_wt, old_desc = existing
+            touch_seen(con, job_pk=row_id)  # already stored: still posted
             if not old_sal and job.get("salary_raw"):
                 updates["salary_raw"]  = job["salary_raw"]
                 updates["salary_min"]  = job.get("salary_min")
@@ -211,7 +213,7 @@ def save_job(job: dict, dry_run: bool = False) -> bool:
                 set_clause = ", ".join(f"{k}=?" for k in updates)
                 con.execute(f"UPDATE jobs SET {set_clause} WHERE id=?",
                             list(updates.values()) + [row_id])
-                con.commit()
+            con.commit()  # also saves the last_seen touch
             con.close()
             return False
     except Exception as e:

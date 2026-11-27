@@ -24,15 +24,18 @@
       "location_key": "PrimaryLocation",
       "url_template": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/{id}"
     },
-    "platform": "oracle"
+    "platform": "oracle",
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "nvidia": {
     "name": "Nvidia",
     "added": "2026-03-15",
     "scrape_fn": null,
     "career_url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
-    "last_scraped": "2026-09-25",
-    "job_count": 325,
+    "last_scraped": "2026-11-27",
+    "job_count": 345,
     "platform_cfg": {
       "platform": "workday",
       "api_url": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/nvidiaexternalcareersite/jobs",
@@ -50,7 +53,10 @@
       "location_key": "locationsText",
       "url_template": "https://nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite{id}"
     },
-    "platform": "workday"
+    "platform": "workday",
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "toast": {
     "name": "Toast",
@@ -70,7 +76,10 @@
       "location_key": "location.name",
       "url_template": "https://boards.greenhouse.io/toast/jobs/{id}"
     },
-    "platform": "greenhouse"
+    "platform": "greenhouse",
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "mathworks": {
     "name": "MathWorks",
@@ -88,7 +97,10 @@
       "sector": "Engineering Software",
       "hq": "Natick",
       "reason": "MA company in Natick"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "dell/emc": {
     "name": "Dell/EMC",
@@ -119,7 +131,10 @@
       "sector": "Storage / Cloud Infrastructure",
       "hq": "Hopkinton",
       "reason": "MA company in Hopkinton"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "staples": {
     "name": "Staples",
@@ -137,7 +152,10 @@
       "sector": "Retail / E-commerce",
       "hq": "Framingham",
       "reason": "MA company in Framingham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "raytheon": {
     "name": "Raytheon",
@@ -155,7 +173,10 @@
       "sector": "Defense / Aerospace",
       "hq": "Waltham",
       "reason": "MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "constant_contact": {
     "name": "Constant Contact",
@@ -173,14 +194,17 @@
       "location_key": "location.name",
       "url_template": "https://boards.greenhouse.io/constantcontact/jobs/{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 13,
+    "last_scraped": "2026-11-27",
+    "job_count": 15,
     "discovery": {
       "source": "known_ma_companies",
       "sector": "Marketing Tech",
       "hq": "Waltham",
       "reason": "MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "akamai": {
     "name": "Akamai",
@@ -198,7 +222,10 @@
       "sector": "CDN / Edge Computing",
       "hq": "Cambridge",
       "reason": "MA company in Cambridge"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "wayfair": {
     "name": "Wayfair",
@@ -216,7 +243,10 @@
       "sector": "E-commerce",
       "hq": "Boston",
       "reason": "MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "klaviyo": {
     "name": "Klaviyo",
@@ -241,7 +271,10 @@
       "sector": "Marketing Automation",
       "hq": "Boston",
       "reason": "MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "recorded_future": {
     "name": "Recorded Future",
@@ -259,14 +292,17 @@
       "location_key": "location.name",
       "url_template": "https://boards.greenhouse.io/recordedfuture/jobs/{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 6,
+    "last_scraped": "2026-11-27",
+    "job_count": 8,
     "discovery": {
       "source": "known_ma_companies",
       "sector": "Threat Intelligence",
       "hq": "Boston",
       "reason": "MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "pegasystems": {
     "name": "Pegasystems",
@@ -284,7 +320,10 @@
       "sector": "Process Automation",
       "hq": "Cambridge",
       "reason": "MA company in Cambridge"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "analog_devices": {
     "name": "Analog Devices",
@@ -308,14 +347,17 @@
       "location_key": "locationsText",
       "url_template": "https://analogdevices.wd1.myworkdayjobs.com/External{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 34,
+    "last_scraped": "2026-11-27",
+    "job_count": 36,
     "discovery": {
       "source": "known_ma_companies",
       "sector": "Semiconductors",
       "hq": "Wilmington",
       "reason": "MA company in Wilmington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "brooks_automation": {
     "name": "Brooks Automation",
@@ -333,7 +375,10 @@
       "sector": "Semiconductor Equipment",
       "hq": "Chelmsford",
       "reason": "MA company in Chelmsford"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cisco": {
     "name": "Cisco",
@@ -351,7 +396,10 @@
       "sector": "Networking / Telecom",
       "hq": "Boxborough",
       "reason": "MA company in Boxborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ibm": {
     "name": "IBM",
@@ -369,7 +417,10 @@
       "sector": "Enterprise / Cloud / AI",
       "hq": "Cambridge",
       "reason": "MA company in Cambridge"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "procter_&_gamble": {
     "name": "Procter & Gamble",
@@ -387,7 +438,10 @@
       "sector": "Consumer Goods / Tech",
       "hq": "Boston (office)",
       "reason": "MA company in Boston (office)"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "state_street_corporation": {
     "name": "State Street Corporation",
@@ -411,14 +465,17 @@
       "location_key": "locationsText",
       "url_template": "https://statestreet.wd1.myworkdayjobs.com/global{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 36,
+    "last_scraped": "2026-11-27",
+    "job_count": 42,
     "discovery": {
       "source": "llm_discovery",
       "sector": "Financial Services",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "thermo_fisher_scientific": {
     "name": "Thermo Fisher Scientific",
@@ -436,7 +493,10 @@
       "sector": "Biotech IT",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "athenahealth": {
     "name": "athenahealth",
@@ -467,7 +527,10 @@
       "sector": "SaaS",
       "hq": "Watertown",
       "reason": "LLM-suggested MA company in Watertown"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "eclinicalworks": {
     "name": "eClinicalWorks",
@@ -485,7 +548,10 @@
       "sector": "Healthcare IT",
       "hq": "Westborough",
       "reason": "LLM-suggested MA company in Westborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "isight_partners_(now_part_of_fireeye)": {
     "name": "iSIGHT Partners (now part of FireEye)",
@@ -503,7 +569,10 @@
       "sector": "Cybersecurity",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ciena": {
     "name": "Ciena",
@@ -521,7 +590,10 @@
       "sector": "Telecom",
       "hq": "Marlborough",
       "reason": "LLM-suggested MA company in Marlborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "extreme_networks": {
     "name": "Extreme Networks",
@@ -539,14 +611,17 @@
       "location_key": "categories.location",
       "url_template": "https://jobs.lever.co/extremenetworks/{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 6,
     "discovery": {
       "source": "llm_discovery",
       "sector": "Telecom",
       "hq": "Marlborough",
       "reason": "LLM-suggested MA company in Marlborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "guardant_health": {
     "name": "Guardant Health",
@@ -564,7 +639,10 @@
       "sector": "",
       "hq": "Waltham",
       "reason": "Recent acquisition and integration needs"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "globallogic": {
     "name": "GlobalLogic",
@@ -582,7 +660,10 @@
       "sector": "IT Services",
       "hq": "Cambridge",
       "reason": "LLM-suggested MA company in Cambridge"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "acquia": {
     "name": "Acquia",
@@ -600,7 +681,10 @@
       "sector": "SaaS",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "icims": {
     "name": "iCIMS",
@@ -618,7 +702,10 @@
       "sector": "HR Tech",
       "hq": "Mendon",
       "reason": "LLM-suggested MA company in Mendon"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "analogic": {
     "name": "Analogic",
@@ -636,7 +723,10 @@
       "sector": "Medical Imaging",
       "hq": "Peabody",
       "reason": "LLM-suggested MA company in Peabody"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sap": {
     "name": "SAP",
@@ -654,7 +744,10 @@
       "sector": "ERP/Suite",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "parexel": {
     "name": "Parexel",
@@ -665,14 +758,17 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-06-28",
-    "job_count": 20,
+    "last_scraped": "2026-11-27",
+    "job_count": 21,
     "discovery": {
       "source": "llm_discovery",
       "sector": "Life Sciences IT",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "sailpoint": {
     "name": "SailPoint",
@@ -696,14 +792,17 @@
       "location_key": "locationsText",
       "url_template": "https://sailpoint.wd1.myworkdayjobs.com/SailPoint{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 13,
+    "last_scraped": "2026-11-27",
+    "job_count": 16,
     "discovery": {
       "source": "llm_discovery",
       "sector": "Identity Management",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "endava": {
     "name": "Endava",
@@ -721,7 +820,10 @@
       "sector": "Digital Transformation",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ifs": {
     "name": "IFS",
@@ -732,14 +834,17 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 62,
+    "last_scraped": "2026-11-27",
+    "job_count": 68,
     "discovery": {
       "source": "llm_discovery",
       "sector": "ERP/Suite",
       "hq": "Marlborough",
       "reason": "LLM-suggested MA company in Marlborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "actifio": {
     "name": "Actifio",
@@ -757,7 +862,10 @@
       "sector": "SaaS",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "entegris": {
     "name": "Entegris",
@@ -775,7 +883,10 @@
       "sector": "Biotech IT",
       "hq": "Billerica",
       "reason": "LLM-suggested MA company in Billerica"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "everbridge": {
     "name": "Everbridge",
@@ -793,14 +904,17 @@
       "location_key": "categories.location",
       "url_template": "https://jobs.lever.co/everbridge/{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 3,
     "discovery": {
       "source": "llm_discovery",
       "sector": "SaaS",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "hewlett_packard_enterprise": {
     "name": "Hewlett Packard Enterprise",
@@ -818,7 +932,10 @@
       "sector": "Hardware",
       "hq": "Marlborough",
       "reason": "LLM-suggested MA company in Marlborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "microstrategy": {
     "name": "MicroStrategy",
@@ -843,7 +960,10 @@
       "sector": "Business Intelligence",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "netapp": {
     "name": "NetApp",
@@ -868,7 +988,10 @@
       "sector": "Enterprise Storage",
       "hq": "Billerica",
       "reason": "LLM-suggested MA company in Billerica"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "rsa_security": {
     "name": "RSA Security",
@@ -886,7 +1009,10 @@
       "sector": "Security",
       "hq": "Bedford",
       "reason": "LLM-suggested MA company in Bedford"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sun_life_financial": {
     "name": "Sun Life Financial",
@@ -904,7 +1030,10 @@
       "sector": "Fintech",
       "hq": "Wellesley",
       "reason": "LLM-suggested MA company in Wellesley"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "veracode": {
     "name": "Veracode",
@@ -929,7 +1058,10 @@
       "sector": "Security",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "endeca": {
     "name": "Endeca",
@@ -947,7 +1079,10 @@
       "sector": "",
       "hq": "Enterprise Software",
       "reason": "LLM-suggested MA company in Enterprise Software"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "openview_venture_partners": {
     "name": "OpenView Venture Partners",
@@ -965,7 +1100,10 @@
       "sector": "",
       "hq": "Venture Capital",
       "reason": "LLM-suggested MA company in Venture Capital"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "enernoc": {
     "name": "EnerNOC",
@@ -983,7 +1121,10 @@
       "sector": "",
       "hq": "Energy Management",
       "reason": "LLM-suggested MA company in Energy Management"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sita": {
     "name": "SITA",
@@ -1001,7 +1142,10 @@
       "sector": "",
       "hq": "Travel Technology",
       "reason": "LLM-suggested MA company in Travel Technology"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cogo_labs": {
     "name": "Cogo Labs",
@@ -1019,7 +1163,10 @@
       "sector": "",
       "hq": "Cambridge",
       "reason": "Growth in startup ecosystem requires TPMs to manage portfolio companies' growth"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "google": {
     "name": "Google",
@@ -1037,7 +1184,10 @@
       "sector": "SaaS",
       "hq": "Cambridge",
       "reason": "LLM-suggested MA company in Cambridge"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "amazon": {
     "name": "Amazon",
@@ -1055,7 +1205,10 @@
       "sector": "Cloud",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "akcelerate": {
     "name": "Akcelerate",
@@ -1073,7 +1226,10 @@
       "sector": "Fintech",
       "hq": "Marlborough",
       "reason": "LLM-suggested MA company in Marlborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "silverstream_systems": {
     "name": "SilverStream Systems",
@@ -1091,7 +1247,10 @@
       "sector": "SaaS",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sophos": {
     "name": "Sophos",
@@ -1116,7 +1275,10 @@
       "sector": "Cybersecurity",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "stratus_technologies": {
     "name": "Stratus Technologies",
@@ -1149,7 +1311,10 @@
       "sector": "SaaS",
       "hq": "Lexington",
       "reason": "LLM-suggested MA company in Lexington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "wepay": {
     "name": "WePay",
@@ -1174,7 +1339,10 @@
       "sector": "Fintech",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "xactly_corporation": {
     "name": "Xactly Corporation",
@@ -1192,7 +1360,10 @@
       "sector": "SaaS",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "formlabs": {
     "name": "Formlabs",
@@ -1217,7 +1388,10 @@
       "sector": "",
       "hq": "Somerville",
       "reason": "Rapid product launches and platform expansions in 3D printing space."
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "commvault": {
     "name": "Commvault",
@@ -1242,7 +1416,10 @@
       "sector": "Data Protection",
       "hq": "Tewksbury",
       "reason": "LLM-suggested MA company in Tewksbury"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "ifly_outdoor": {
     "name": "iFly Outdoor",
@@ -1260,7 +1437,10 @@
       "sector": "",
       "hq": "Woburn",
       "reason": "Office expansion in the I-495 corridor and recent funding round (Series B+)"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Microsoft": {
     "name": "Microsoft",
@@ -1274,7 +1454,10 @@
     "platform_cfg": {
       "platform": "generic",
       "needs_playwright": true
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "National Grid": {
     "name": "National Grid",
@@ -1300,7 +1483,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://nationalgrid.wd3.myworkdayjobs.com/External{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "OpenText": {
     "name": "OpenText",
@@ -1326,7 +1512,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://opentext.wd3.myworkdayjobs.com/Opentext_Careers{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Datadog": {
     "name": "Datadog",
@@ -1349,7 +1538,10 @@
       "location_key": "location.name",
       "url_template": "https://boards.greenhouse.io/datadoghq/jobs/{id}",
       "board_id": "datadoghq"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "HubSpot": {
     "name": "HubSpot",
@@ -1370,7 +1562,10 @@
       "id_key": "id",
       "location_key": "location.name",
       "url_template": "https://boards.greenhouse.io/hubspot/jobs/{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "DraftKings": {
     "name": "DraftKings",
@@ -1391,7 +1586,10 @@
       "id_key": "id",
       "location_key": "location.name",
       "url_template": "https://boards.greenhouse.io/draftkings/jobs/{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Bose": {
     "name": "Bose",
@@ -1418,7 +1616,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://bose.wd5.myworkdayjobs.com/bose{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Boston Scientific": {
     "name": "Boston Scientific",
@@ -1451,7 +1652,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://bostonscientific.wd1.myworkdayjobs.com/BostonScientific_External{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Fidelity Investments": {
     "name": "Fidelity Investments",
@@ -1471,7 +1675,10 @@
     "platform_cfg": {
       "platform": "generic",
       "needs_playwright": true
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Waters Corporation": {
     "name": "Waters Corporation",
@@ -1499,7 +1706,10 @@
       "url_template": "https://waters.wd5.myworkdayjobs.com/Waters_Careers{id}"
     },
     "last_scraped": "2026-04-18",
-    "job_count": 2
+    "job_count": 2,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Moderna": {
     "name": "Moderna",
@@ -1527,7 +1737,10 @@
       "url_template": "https://modernatx.wd1.myworkdayjobs.com/M_Careers{id}"
     },
     "last_scraped": "2026-08-25",
-    "job_count": 26
+    "job_count": 26,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Vertex Pharmaceuticals": {
     "name": "Vertex Pharmaceuticals",
@@ -1553,7 +1766,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://vrtx.wd5.myworkdayjobs.com/careers{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Mercury Systems": {
     "name": "Mercury Systems",
@@ -1579,7 +1795,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://mrcy.wd5.myworkdayjobs.com/External{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "MassMutual": {
     "name": "MassMutual",
@@ -1605,7 +1824,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://massmutual.wd5.myworkdayjobs.com/MassMutual_Careers{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "TJX Companies": {
     "name": "TJX Companies",
@@ -1618,7 +1840,10 @@
     "platform_cfg": {
       "platform": "generic",
       "needs_playwright": true
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Rocket Software": {
     "name": "Rocket Software",
@@ -1631,7 +1856,10 @@
     "platform_cfg": {
       "platform": "generic",
       "needs_playwright": true
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Cognex Corporation": {
     "name": "Cognex Corporation",
@@ -1657,7 +1885,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://cognex.wd1.myworkdayjobs.com/Cognex_Careers{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "F5 Networks": {
     "name": "F5 Networks",
@@ -1683,7 +1914,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://f5.wd5.myworkdayjobs.com/f5jobs{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Avid Technology": {
     "name": "Avid Technology",
@@ -1704,7 +1938,10 @@
       "id_key": "id",
       "location_key": "location.name",
       "url_template": "https://boards.greenhouse.io/avid/jobs/{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Insulet Corporation": {
     "name": "Insulet Corporation",
@@ -1730,7 +1967,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://insulet.wd5.myworkdayjobs.com/insulet_careers{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Sarepta Therapeutics": {
     "name": "Sarepta Therapeutics",
@@ -1756,7 +1996,10 @@
       "id_key": "externalPath",
       "location_key": "locationsText",
       "url_template": "https://sarepta.wd5.myworkdayjobs.com/Sarepta_Careers{id}"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Rapid7": {
     "name": "Rapid7",
@@ -1770,7 +2013,10 @@
     "platform_cfg": {
       "platform": "generic",
       "needs_playwright": true
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "iron_mountain": {
     "name": "Iron Mountain",
@@ -1788,7 +2034,10 @@
       "sector": "Data Storage and Protection",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "a10_networks": {
     "name": "A10 Networks",
@@ -1806,7 +2055,10 @@
       "sector": "Network Security",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "endurance_international_group": {
     "name": "Endurance International Group",
@@ -1824,7 +2076,10 @@
       "sector": "",
       "hq": "Burlington",
       "reason": "Office expansion and hiring spree to support growing e-commerce and digital marketing platforms."
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "gartner": {
     "name": "Gartner",
@@ -1842,7 +2097,10 @@
       "sector": "Research",
       "hq": "Stamford (MA office)",
       "reason": "LLM-suggested MA company in Stamford (MA office)"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "hologic": {
     "name": "Hologic",
@@ -1860,7 +2118,10 @@
       "sector": "Biotech IT",
       "hq": "Bedford",
       "reason": "LLM-suggested MA company in Bedford"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "splunk": {
     "name": "Splunk",
@@ -1878,7 +2139,10 @@
       "sector": "Log Management",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "talend": {
     "name": "Talend",
@@ -1896,7 +2160,10 @@
       "sector": "Data Integration",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "vmware": {
     "name": "VMware",
@@ -1920,14 +2187,17 @@
       "location_key": "locationsText",
       "url_template": "https://broadcom.wd1.myworkdayjobs.com/External_Career{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 21,
+    "last_scraped": "2026-11-27",
+    "job_count": 22,
     "discovery": {
       "source": "llm_discovery",
       "sector": "Cloud",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "carbon_robotics": {
     "name": "Carbon Robotics",
@@ -1953,7 +2223,10 @@
       "sector": "",
       "hq": "Somerville",
       "reason": "Growing demand for robotics and automation solutions"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "mastercard": {
     "name": "Mastercard",
@@ -1979,7 +2252,10 @@
       "sector": "FinTech",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "mindbody": {
     "name": "MindBody",
@@ -2005,7 +2281,10 @@
       "sector": "SaaS",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "monster_worldwide": {
     "name": "Monster Worldwide",
@@ -2023,7 +2302,10 @@
       "sector": "HR Tech",
       "hq": "Weston",
       "reason": "LLM-suggested MA company in Weston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "rackspace_technology": {
     "name": "Rackspace Technology",
@@ -2041,7 +2323,10 @@
       "sector": "Cloud",
       "hq": "Andover",
       "reason": "LLM-suggested MA company in Andover"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "schneider_electric": {
     "name": "Schneider Electric",
@@ -2085,7 +2370,10 @@
       "sector": "SaaS",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "silversky": {
     "name": "SilverSky",
@@ -2111,7 +2399,10 @@
       "sector": "Cybersecurity",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "i365": {
     "name": "i365",
@@ -2145,14 +2436,17 @@
       "url_template": "https://boards.greenhouse.io/smartsheet/jobs/{id}",
       "board_id": "smartsheet"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 32,
+    "last_scraped": "2026-11-27",
+    "job_count": 35,
     "discovery": {
       "source": "llm_discovery",
       "sector": "",
       "hq": "SaaS",
       "reason": "LLM-suggested MA company in SaaS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "bottomline_technologies": {
     "name": "Bottomline Technologies",
@@ -2171,14 +2465,17 @@
       "url_template": "https://boards.greenhouse.io/bottomlinetechnologies/jobs/{id}",
       "board_id": "bottomlinetechnologies"
     },
-    "last_scraped": "2026-07-11",
-    "job_count": 8,
+    "last_scraped": "2026-11-27",
+    "job_count": 9,
     "discovery": {
       "source": "llm_discovery",
       "sector": "",
       "hq": "SaaS",
       "reason": "LLM-suggested MA company in SaaS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "logmein_(now_part_of_kaseya)": {
     "name": "LogMeIn (now part of Kaseya)",
@@ -2196,7 +2493,10 @@
       "sector": "",
       "hq": "Waltham",
       "reason": "Integration program manager needed after acquisition"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "illumina": {
     "name": "Illumina",
@@ -2214,7 +2514,10 @@
       "sector": "Biotech IT",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "carbonite": {
     "name": "Carbonite",
@@ -2232,7 +2535,10 @@
       "sector": "Cloud backup and recovery",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "opensky": {
     "name": "OpenSky",
@@ -2250,7 +2556,10 @@
       "sector": "Cybersecurity and network management",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "kayak": {
     "name": "KAYAK",
@@ -2270,7 +2579,10 @@
       "board_id": "kayak"
     },
     "last_scraped": null,
-    "job_count": 0
+    "job_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "siemens": {
     "name": "Siemens",
@@ -2288,7 +2600,10 @@
       "sector": "Industrial Automation/Hardware",
       "hq": "Billerica",
       "reason": "LLM-suggested MA company in Billerica"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "informatica": {
     "name": "Informatica",
@@ -2306,7 +2621,10 @@
       "sector": "Data Management/SaaS",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "kofax": {
     "name": "Kofax",
@@ -2324,7 +2642,10 @@
       "sector": "Document Capture/SaaS",
       "hq": "Burlington",
       "reason": "LLM-suggested MA company in Burlington"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "marklogic": {
     "name": "MarkLogic",
@@ -2342,7 +2663,10 @@
       "sector": "NoSQL Database/SaaS",
       "hq": "Cambridge",
       "reason": "LLM-suggested MA company in Cambridge"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "morphotrust_usa": {
     "name": "MorphoTrust USA",
@@ -2360,7 +2684,10 @@
       "sector": "Biometrics/Security",
       "hq": "Billerica",
       "reason": "LLM-suggested MA company in Billerica"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "shutterstock": {
     "name": "Shutterstock",
@@ -2378,7 +2705,10 @@
       "sector": "",
       "hq": "Boston",
       "reason": "Expansion into AI-powered content creation platform"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "zipongo": {
     "name": "Zipongo",
@@ -2396,7 +2726,10 @@
       "sector": "",
       "hq": "Waltham",
       "reason": "Series B+ funding for digital health platform expansion"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "harmonic_inc.": {
     "name": "Harmonic Inc.",
@@ -2414,7 +2747,10 @@
       "sector": "MediaTech",
       "hq": "Maynard",
       "reason": "LLM-suggested MA company in Maynard"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "kaspersky_lab_north_america": {
     "name": "Kaspersky Lab North America",
@@ -2432,7 +2768,10 @@
       "sector": "Cybersecurity",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "snyk": {
     "name": "Snyk",
@@ -2458,7 +2797,10 @@
       "sector": "Developer Security",
       "hq": "Boston",
       "reason": "MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "datarobot": {
     "name": "DataRobot",
@@ -2484,7 +2826,10 @@
       "sector": "AI / ML Platform",
       "hq": "Boston",
       "reason": "MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "ptc": {
     "name": "PTC",
@@ -2515,7 +2860,10 @@
       "sector": "IoT / CAD / PLM",
       "hq": "Boston",
       "reason": "MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "irobot": {
     "name": "iRobot",
@@ -2546,7 +2894,10 @@
       "sector": "Hardware",
       "hq": "Bedford",
       "reason": "LLM-suggested MA company in Bedford"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "logmein": {
     "name": "LogMeIn",
@@ -2572,7 +2923,10 @@
       "sector": "SaaS",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "progress_software": {
     "name": "Progress Software",
@@ -2603,7 +2957,10 @@
       "sector": "SaaS",
       "hq": "Bedford",
       "reason": "LLM-suggested MA company in Bedford"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "mcafee": {
     "name": "McAfee",
@@ -2629,7 +2986,10 @@
       "sector": "Cybersecurity",
       "hq": "Bedford",
       "reason": "LLM-suggested MA company in Bedford"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "perkinelmer": {
     "name": "PerkinElmer",
@@ -2660,7 +3020,10 @@
       "sector": "Biotech IT",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sciencelogic": {
     "name": "Sciencelogic",
@@ -2678,7 +3041,10 @@
       "sector": "SaaS",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "synopsys": {
     "name": "Synopsys",
@@ -2696,7 +3062,10 @@
       "sector": "EDA/Design Automation",
       "hq": "Westford",
       "reason": "LLM-suggested MA company in Westford"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cloudflare": {
     "name": "Cloudflare",
@@ -2714,12 +3083,15 @@
       "url_template": "https://boards.greenhouse.io/cloudflare/jobs/{id}",
       "board_id": "cloudflare"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 37,
+    "last_scraped": "2026-11-27",
+    "job_count": 48,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "stripe": {
     "name": "Stripe",
@@ -2734,7 +3106,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "pagerduty": {
     "name": "Pagerduty",
@@ -2757,7 +3132,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "twilio": {
     "name": "Twilio",
@@ -2775,12 +3153,15 @@
       "url_template": "https://boards.greenhouse.io/twilio/jobs/{id}",
       "board_id": "twilio"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 41,
+    "last_scraped": "2026-11-27",
+    "job_count": 43,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "dell": {
     "name": "Dell",
@@ -2808,7 +3189,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "biogen": {
     "name": "Biogen",
@@ -2836,7 +3220,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cengage_learning": {
     "name": "Cengage Learning",
@@ -2864,7 +3251,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cyberark": {
     "name": "Cyberark",
@@ -2892,7 +3282,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sony_interactive_entertainment": {
     "name": "Sony Interactive Entertainment",
@@ -2910,12 +3303,15 @@
       "url_template": "https://boards.greenhouse.io/sonyinteractiveentertainmentglobal/jobs/{id}",
       "board_id": "sonyinteractiveentertainmentglobal"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 78,
+    "last_scraped": "2026-11-27",
+    "job_count": 88,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "nintendo": {
     "name": "Nintendo",
@@ -2930,7 +3326,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "activision_blizzard": {
     "name": "Activision Blizzard",
@@ -2945,7 +3344,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "electronic_arts": {
     "name": "Electronic Arts",
@@ -2960,7 +3362,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "take-two_interactive": {
     "name": "Take-Two Interactive",
@@ -2983,7 +3388,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "riot_games": {
     "name": "Riot Games",
@@ -2993,12 +3401,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 15,
+    "last_scraped": "2026-11-27",
+    "job_count": 16,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "epic_games": {
     "name": "Epic Games",
@@ -3016,12 +3427,15 @@
       "url_template": "https://boards.greenhouse.io/epicgames/jobs/{id}",
       "board_id": "epicgames"
     },
-    "last_scraped": null,
-    "job_count": 0,
+    "last_scraped": "2026-11-27",
+    "job_count": 1,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "roblox": {
     "name": "Roblox",
@@ -3036,7 +3450,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "unity_technologies": {
     "name": "Unity Technologies",
@@ -3051,7 +3468,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "bungie": {
     "name": "Bungie",
@@ -3074,7 +3494,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ubisoft": {
     "name": "Ubisoft",
@@ -3089,7 +3512,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "niantic": {
     "name": "Niantic",
@@ -3104,7 +3530,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "zynga": {
     "name": "Zynga",
@@ -3127,7 +3556,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "valve": {
     "name": "Valve",
@@ -3142,7 +3574,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "anthropic": {
     "name": "Anthropic",
@@ -3160,12 +3595,15 @@
       "url_template": "https://boards.greenhouse.io/anthropic/jobs/{id}",
       "board_id": "anthropic"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 75,
+    "last_scraped": "2026-11-27",
+    "job_count": 86,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "openai": {
     "name": "Openai",
@@ -3188,7 +3626,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "cohere": {
     "name": "Cohere",
@@ -3211,7 +3652,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "hugging_face": {
     "name": "Hugging Face",
@@ -3234,7 +3678,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "databricks": {
     "name": "Databricks",
@@ -3252,12 +3699,15 @@
       "url_template": "https://boards.greenhouse.io/databricks/jobs/{id}",
       "board_id": "databricks"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 114,
+    "last_scraped": "2026-11-27",
+    "job_count": 127,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "scale_ai": {
     "name": "Scale AI",
@@ -3275,12 +3725,15 @@
       "url_template": "https://boards.greenhouse.io/scaleai/jobs/{id}",
       "board_id": "scaleai"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 95,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "weights_&_biases": {
     "name": "Weights & Biases",
@@ -3303,7 +3756,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "runway": {
     "name": "Runway",
@@ -3326,7 +3782,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "perplexity_ai": {
     "name": "Perplexity AI",
@@ -3349,7 +3808,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "cerebras_systems": {
     "name": "Cerebras Systems",
@@ -3372,7 +3834,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "jasper_ai": {
     "name": "Jasper AI",
@@ -3395,7 +3860,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "replit": {
     "name": "Replit",
@@ -3418,7 +3886,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "character_ai": {
     "name": "Character AI",
@@ -3441,7 +3912,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "anduril": {
     "name": "Anduril",
@@ -3459,12 +3933,15 @@
       "url_template": "https://boards.greenhouse.io/andurilindustries/jobs/{id}",
       "board_id": "andurilindustries"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 675,
+    "last_scraped": "2026-11-27",
+    "job_count": 741,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "shield_ai": {
     "name": "Shield AI",
@@ -3487,7 +3964,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "figure_ai": {
     "name": "Figure AI",
@@ -3510,7 +3990,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "inflection_ai": {
     "name": "Inflection AI",
@@ -3533,7 +4016,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "stability_ai": {
     "name": "Stability AI",
@@ -3556,7 +4042,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "mistral_ai": {
     "name": "Mistral AI",
@@ -3571,7 +4060,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "dynatrace": {
     "name": "Dynatrace",
@@ -3581,12 +4073,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 14,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "dassault_systemes": {
     "name": "Dassault Systemes",
@@ -3601,7 +4096,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "care.com": {
     "name": "Care.Com",
@@ -3624,7 +4122,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "zoominfo": {
     "name": "Zoominfo",
@@ -3642,12 +4143,15 @@
       "url_template": "https://boards.greenhouse.io/zoominfo/jobs/{id}",
       "board_id": "zoominfo"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 85,
+    "last_scraped": "2026-11-27",
+    "job_count": 87,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "netcracker": {
     "name": "Netcracker",
@@ -3662,7 +4166,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "boston_dynamics": {
     "name": "Boston Dynamics",
@@ -3685,12 +4192,15 @@
       "location_key": "locationsText",
       "url_template": "https://bostondynamics.wd1.myworkdayjobs.com/Boston_Dynamics{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 29,
+    "last_scraped": "2026-11-27",
+    "job_count": 35,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "devoted_health": {
     "name": "Devoted Health",
@@ -3713,7 +4223,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "tripadvisor": {
     "name": "Tripadvisor",
@@ -3736,7 +4249,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "intuit": {
     "name": "Intuit",
@@ -3746,12 +4262,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 38,
+    "last_scraped": "2026-11-27",
+    "job_count": 39,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "bmc_software": {
     "name": "Bmc Software",
@@ -3779,7 +4298,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "elsevier": {
     "name": "Elsevier",
@@ -3802,12 +4324,15 @@
       "location_key": "locationsText",
       "url_template": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 29,
+    "last_scraped": "2026-11-27",
+    "job_count": 33,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "alkermes": {
     "name": "Alkermes",
@@ -3835,7 +4360,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "infosys": {
     "name": "Infosys",
@@ -3850,7 +4378,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "red_hat": {
     "name": "Red Hat",
@@ -3873,12 +4404,15 @@
       "location_key": "locationsText",
       "url_template": "https://redhat.wd5.myworkdayjobs.com/Jobs{id}"
     },
-    "last_scraped": "2026-09-06",
-    "job_count": 16,
+    "last_scraped": "2026-11-27",
+    "job_count": 17,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "salesforce": {
     "name": "Salesforce",
@@ -3906,7 +4440,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "workday": {
     "name": "Workday",
@@ -3929,12 +4466,15 @@
       "location_key": "locationsText",
       "url_template": "https://workday.wd5.myworkdayjobs.com/Workday{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 80,
+    "last_scraped": "2026-11-27",
+    "job_count": 86,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "palantir": {
     "name": "Palantir",
@@ -3957,7 +4497,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "crowdstrike": {
     "name": "Crowdstrike",
@@ -3985,7 +4528,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "okta": {
     "name": "Okta",
@@ -4013,7 +4559,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "palo_alto_networks": {
     "name": "Palo Alto Networks",
@@ -4028,7 +4577,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "hashicorp": {
     "name": "Hashicorp",
@@ -4051,7 +4603,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "mongodb": {
     "name": "Mongodb",
@@ -4069,12 +4624,15 @@
       "url_template": "https://boards.greenhouse.io/mongodb/jobs/{id}",
       "board_id": "mongodb"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 96,
+    "last_scraped": "2026-11-27",
+    "job_count": 111,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "elastic": {
     "name": "Elastic",
@@ -4089,7 +4647,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "confluent": {
     "name": "Confluent",
@@ -4112,7 +4673,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "snowflake": {
     "name": "Snowflake",
@@ -4140,7 +4704,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "zendesk": {
     "name": "Zendesk",
@@ -4155,7 +4722,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "docusign": {
     "name": "Docusign",
@@ -4178,7 +4748,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "veeva_systems": {
     "name": "Veeva Systems",
@@ -4201,7 +4774,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "qualtrics": {
     "name": "Qualtrics",
@@ -4219,12 +4795,15 @@
       "url_template": "https://boards.greenhouse.io/qualtrics/jobs/{id}",
       "board_id": "qualtrics"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 8,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "coupa_software": {
     "name": "Coupa Software",
@@ -4247,7 +4826,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "medallia": {
     "name": "Medallia",
@@ -4270,7 +4852,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "sprinklr": {
     "name": "Sprinklr",
@@ -4293,7 +4878,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "cloudera": {
     "name": "Cloudera",
@@ -4316,12 +4904,15 @@
       "location_key": "locationsText",
       "url_template": "https://cloudera.wd5.myworkdayjobs.com/External_Career{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 12,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "nutanix": {
     "name": "Nutanix",
@@ -4336,7 +4927,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "pure_storage": {
     "name": "Pure Storage",
@@ -4354,12 +4948,15 @@
       "url_template": "https://boards.greenhouse.io/purestorage/jobs/{id}",
       "board_id": "purestorage"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 77,
+    "last_scraped": "2026-11-27",
+    "job_count": 89,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "rubrik": {
     "name": "Rubrik",
@@ -4377,12 +4974,15 @@
       "url_template": "https://boards.greenhouse.io/rubrik/jobs/{id}",
       "board_id": "rubrik"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 30,
+    "last_scraped": "2026-11-27",
+    "job_count": 35,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "cohesity": {
     "name": "Cohesity",
@@ -4405,7 +5005,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "veeam": {
     "name": "Veeam",
@@ -4420,7 +5023,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "commscope": {
     "name": "Commscope",
@@ -4448,7 +5054,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "juniper_networks": {
     "name": "Juniper Networks",
@@ -4476,7 +5085,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "fortinet": {
     "name": "Fortinet",
@@ -4504,7 +5116,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "qualcomm": {
     "name": "Qualcomm",
@@ -4532,7 +5147,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "broadcom": {
     "name": "Broadcom",
@@ -4555,12 +5173,15 @@
       "location_key": "locationsText",
       "url_template": "https://broadcom.wd1.myworkdayjobs.com/External_Career{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 0,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "marvell_technology": {
     "name": "Marvell Technology",
@@ -4583,12 +5204,15 @@
       "location_key": "locationsText",
       "url_template": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 21,
+    "last_scraped": "2026-11-27",
+    "job_count": 23,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "twitch": {
     "name": "Twitch",
@@ -4606,12 +5230,15 @@
       "url_template": "https://boards.greenhouse.io/twitch/jobs/{id}",
       "board_id": "twitch"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 147,
+    "last_scraped": "2026-11-27",
+    "job_count": 153,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "netflix": {
     "name": "Netflix",
@@ -4626,7 +5253,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "spotify": {
     "name": "Spotify",
@@ -4643,12 +5273,15 @@
       "location_key": "categories.location",
       "url_template": "https://jobs.lever.co/spotify/{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 53,
+    "last_scraped": "2026-11-27",
+    "job_count": 54,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "hulu": {
     "name": "Hulu",
@@ -4671,7 +5304,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "roku": {
     "name": "Roku",
@@ -4689,12 +5325,15 @@
       "url_template": "https://boards.greenhouse.io/roku/jobs/{id}",
       "board_id": "roku"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 216,
+    "last_scraped": "2026-11-27",
+    "job_count": 229,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "peacock": {
     "name": "Peacock",
@@ -4709,7 +5348,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "disney_streaming": {
     "name": "Disney Streaming",
@@ -4724,7 +5366,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "paramount": {
     "name": "Paramount",
@@ -4734,12 +5379,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-22",
-    "job_count": 5,
+    "last_scraped": "2026-11-27",
+    "job_count": 6,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "discovery_plus": {
     "name": "Discovery Plus",
@@ -4754,7 +5402,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "reddit": {
     "name": "Reddit",
@@ -4772,12 +5423,15 @@
       "url_template": "https://boards.greenhouse.io/reddit/jobs/{id}",
       "board_id": "reddit"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 48,
+    "last_scraped": "2026-11-27",
+    "job_count": 54,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "discord": {
     "name": "Discord",
@@ -4795,12 +5449,15 @@
       "url_template": "https://boards.greenhouse.io/discord/jobs/{id}",
       "board_id": "discord"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 21,
+    "last_scraped": "2026-11-27",
+    "job_count": 22,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "pinterest": {
     "name": "Pinterest",
@@ -4818,12 +5475,15 @@
       "url_template": "https://boards.greenhouse.io/pinterest/jobs/{id}",
       "board_id": "pinterest"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 59,
+    "last_scraped": "2026-11-27",
+    "job_count": 71,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "snap": {
     "name": "Snap",
@@ -4851,7 +5511,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "tiktok": {
     "name": "Tiktok",
@@ -4866,7 +5529,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "bethesda_softworks": {
     "name": "Bethesda Softworks",
@@ -4881,7 +5547,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "zenimax_media": {
     "name": "Zenimax Media",
@@ -4896,7 +5565,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "2k_games": {
     "name": "2K Games",
@@ -4911,7 +5583,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "naughty_dog": {
     "name": "Naughty Dog",
@@ -4934,7 +5609,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "insomniac_games": {
     "name": "Insomniac Games",
@@ -4957,7 +5635,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "respawn_entertainment": {
     "name": "Respawn Entertainment",
@@ -4972,7 +5653,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "bioware": {
     "name": "Bioware",
@@ -4987,7 +5671,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "rockstar_games": {
     "name": "Rockstar Games",
@@ -5002,7 +5689,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "343_industries": {
     "name": "343 Industries",
@@ -5017,7 +5707,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "obsidian_entertainment": {
     "name": "Obsidian Entertainment",
@@ -5032,7 +5725,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "double_fine_productions": {
     "name": "Double Fine Productions",
@@ -5055,7 +5751,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "wbgames": {
     "name": "Wbgames",
@@ -5065,12 +5764,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 0,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "blizzard_entertainment": {
     "name": "Blizzard Entertainment",
@@ -5085,7 +5787,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "supercell": {
     "name": "Supercell",
@@ -5095,12 +5800,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 13,
+    "last_scraped": "2026-11-27",
+    "job_count": 14,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "king": {
     "name": "King",
@@ -5123,7 +5831,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "getronics": {
     "name": "Getronics",
@@ -5138,7 +5849,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "chewy": {
     "name": "Chewy",
@@ -5161,7 +5875,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "localiq": {
     "name": "Localiq",
@@ -5176,7 +5893,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "brightcove": {
     "name": "Brightcove",
@@ -5199,7 +5919,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "globalink": {
     "name": "Globalink",
@@ -5222,7 +5945,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "drizly": {
     "name": "Drizly",
@@ -5245,7 +5971,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "teikametrics": {
     "name": "Teikametrics",
@@ -5268,7 +5997,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "localytics": {
     "name": "Localytics",
@@ -5291,7 +6023,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "ziprecruiter": {
     "name": "Ziprecruiter",
@@ -5314,7 +6049,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "draftkings_boston": {
     "name": "Draftkings Boston",
@@ -5337,7 +6075,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "wellframe": {
     "name": "Wellframe",
@@ -5360,7 +6101,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "flywire": {
     "name": "Flywire",
@@ -5383,7 +6127,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "kyruus": {
     "name": "Kyruus",
@@ -5406,7 +6153,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "turbonomic": {
     "name": "Turbonomic",
@@ -5421,7 +6171,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "optum": {
     "name": "Optum",
@@ -5436,7 +6189,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "john_hancock": {
     "name": "John Hancock",
@@ -5464,7 +6220,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "liberty_mutual": {
     "name": "Liberty Mutual",
@@ -5492,7 +6251,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "travelers": {
     "name": "Travelers",
@@ -5515,12 +6277,15 @@
       "location_key": "locationsText",
       "url_template": "https://travelers.wd5.myworkdayjobs.com/External{id}"
     },
-    "last_scraped": "2026-05-08",
-    "job_count": 2,
+    "last_scraped": "2026-11-27",
+    "job_count": 3,
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "putnam_investments": {
     "name": "Putnam Investments",
@@ -5543,7 +6308,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "wellington_management": {
     "name": "Wellington Management",
@@ -5571,7 +6339,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "gmr_marketing": {
     "name": "Gmr Marketing",
@@ -5594,7 +6365,10 @@
     "added": "2026-04-18",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "glassdoor": {
     "name": "Glassdoor",
@@ -5620,7 +6394,10 @@
       "sector": "HR Tech",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "logility": {
     "name": "Logility",
@@ -5638,7 +6415,10 @@
       "sector": "Supply Chain",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "netezza": {
     "name": "Netezza",
@@ -5656,7 +6436,10 @@
       "sector": "Analytics",
       "hq": "Marlborough",
       "reason": "LLM-suggested MA company in Marlborough"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "onshape": {
     "name": "Onshape",
@@ -5674,7 +6457,10 @@
       "sector": "CAD/PLM",
       "hq": "Boston",
       "reason": "LLM-suggested MA company in Boston"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "qlik": {
     "name": "Qlik",
@@ -5692,7 +6478,10 @@
       "sector": "Business Intelligence",
       "hq": "Maynard",
       "reason": "LLM-suggested MA company in Maynard"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "rev.com": {
     "name": "Rev.com",
@@ -5710,7 +6499,10 @@
       "sector": "AI/Machine Learning",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "harvey": {
     "name": "Harvey",
@@ -5723,14 +6515,17 @@
       "ashby_slug": "harvey",
       "url_template": "https://jobs.ashbyhq.com/harvey/{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 77,
+    "last_scraped": "2026-11-27",
+    "job_count": 79,
     "discovery": {
       "source": "ashby_api",
       "sector": "AI/Legal Tech",
       "hq": "San Francisco/Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "ramp": {
     "name": "Ramp",
@@ -5743,14 +6538,17 @@
       "ashby_slug": "ramp",
       "url_template": "https://jobs.ashbyhq.com/ramp/{id}"
     },
-    "last_scraped": "2026-09-09",
+    "last_scraped": "2026-11-27",
     "job_count": 3,
     "discovery": {
       "source": "ashby_api",
       "sector": "Fintech",
       "hq": "New York/Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "supabase": {
     "name": "Supabase",
@@ -5763,14 +6561,17 @@
       "ashby_slug": "supabase",
       "url_template": "https://jobs.ashbyhq.com/supabase/{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 3,
     "discovery": {
       "source": "ashby_api",
       "sector": "Dev Tools",
       "hq": "Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "elevenlabs": {
     "name": "ElevenLabs",
@@ -5790,7 +6591,10 @@
       "sector": "AI/Voice",
       "hq": "Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "temporal": {
     "name": "Temporal Technologies",
@@ -5803,14 +6607,17 @@
       "ashby_slug": "temporal",
       "url_template": "https://jobs.ashbyhq.com/temporal/{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 11,
     "discovery": {
       "source": "ashby_api",
       "sector": "Dev Infrastructure",
       "hq": "Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "vanta": {
     "name": "Vanta",
@@ -5823,14 +6630,17 @@
       "ashby_slug": "vanta",
       "url_template": "https://jobs.ashbyhq.com/vanta/{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 14,
     "discovery": {
       "source": "ashby_api",
       "sector": "Security/Compliance",
       "hq": "Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "anyscale": {
     "name": "Anyscale",
@@ -5843,14 +6653,17 @@
       "ashby_slug": "anyscale",
       "url_template": "https://jobs.ashbyhq.com/anyscale/{id}"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 4,
     "discovery": {
       "source": "ashby_api",
       "sector": "AI Infrastructure",
       "hq": "San Francisco/Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "airbyte": {
     "name": "Airbyte",
@@ -5870,7 +6683,10 @@
       "sector": "Data Integration",
       "hq": "Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "prefect": {
     "name": "Prefect",
@@ -5890,7 +6706,10 @@
       "sector": "Data Orchestration",
       "hq": "Remote",
       "reason": "Confirmed on Ashby ATS"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ericsson": {
     "name": "Ericsson",
@@ -5905,7 +6724,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "nokia": {
     "name": "Nokia",
@@ -5933,7 +6755,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "mavenir": {
     "name": "Mavenir",
@@ -5956,7 +6781,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "att": {
     "name": "Att",
@@ -5971,7 +6799,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "verizon": {
     "name": "Verizon",
@@ -5986,7 +6817,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "fastly": {
     "name": "Fastly",
@@ -6004,12 +6838,15 @@
       "url_template": "https://boards.greenhouse.io/fastly/jobs/{id}",
       "board_id": "fastly"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 6,
+    "last_scraped": "2026-11-27",
+    "job_count": 8,
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "spacex": {
     "name": "Spacex",
@@ -6032,7 +6869,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "waymo": {
     "name": "Waymo",
@@ -6047,7 +6887,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "xai": {
     "name": "Xai",
@@ -6065,12 +6908,15 @@
       "url_template": "https://boards.greenhouse.io/xai/jobs/{id}",
       "board_id": "xai"
     },
-    "last_scraped": "2026-08-17",
-    "job_count": 2,
+    "last_scraped": "2026-11-27",
+    "job_count": 4,
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "together_ai": {
     "name": "Together AI",
@@ -6088,12 +6934,15 @@
       "url_template": "https://boards.greenhouse.io/togetherai/jobs/{id}",
       "board_id": "togetherai"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 6,
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "modal": {
     "name": "Modal",
@@ -6108,7 +6957,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "groq": {
     "name": "Groq",
@@ -6123,7 +6975,10 @@
     "added": "2026-06-06",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "philips_healthcare": {
     "name": "Philips Healthcare",
@@ -6141,7 +6996,10 @@
       "sector": "Medical IT/Biotech",
       "hq": "Andover",
       "reason": "LLM-suggested MA company in Andover"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "check_point": {
     "name": "Check Point",
@@ -6159,7 +7017,10 @@
       "sector": "Cybersecurity",
       "hq": "Billerica",
       "reason": "LLM-suggested MA company in Billerica"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "akili_interactive_labs": {
     "name": "Akili Interactive Labs",
@@ -6192,7 +7053,10 @@
       "sector": "",
       "hq": "Waltham",
       "reason": "Series B+ funding and expansion of cybersecurity offerings require TPMs to oversee technical programs and integrations."
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Raytheon Technologies": {
     "name": "Raytheon Technologies",
@@ -6207,7 +7071,10 @@
       "org": "rtx",
       "site": "RTX"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "L3Harris Technologies": {
     "name": "L3Harris Technologies",
@@ -6219,7 +7086,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Leidos": {
     "name": "Leidos",
@@ -6231,31 +7101,40 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "MITRE": {
     "name": "MITRE",
     "added": "2026-06-08",
     "scrape_fn": null,
     "career_url": "https://careers.mitre.org/us/en/search-results?keywords=program+manager",
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 2,
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "BAE Systems": {
     "name": "BAE Systems",
     "added": "2026-06-08",
     "scrape_fn": null,
     "career_url": "https://jobs.baesystems.com/global/en/search-results?keywords=program+manager",
-    "last_scraped": null,
-    "job_count": 0,
+    "last_scraped": "2026-11-27",
+    "job_count": 1,
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "General Dynamics": {
     "name": "General Dynamics",
@@ -6270,7 +7149,10 @@
       "org": "gdmissionsystems",
       "site": "gdms_careers"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "workday_playwright_error: Page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL"
   },
   "Draper Laboratory": {
     "name": "Draper Laboratory",
@@ -6282,7 +7164,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "MIT Lincoln Laboratory": {
     "name": "MIT Lincoln Laboratory",
@@ -6294,7 +7179,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Eaton Vance": {
     "name": "Eaton Vance (Morgan Stanley IM)",
@@ -6309,7 +7197,10 @@
       "org": "morganstanley",
       "site": "MS_External_Career_Site"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Putnam": {
     "name": "Putnam",
@@ -6321,7 +7212,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Genentech": {
     "name": "Genentech",
@@ -6336,7 +7230,10 @@
       "org": "roche",
       "site": "genentech"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Blueprint Medicines": {
     "name": "Blueprint Medicines",
@@ -6348,7 +7245,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Agenus": {
     "name": "Agenus",
@@ -6360,7 +7260,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Editas Medicine": {
     "name": "Editas Medicine",
@@ -6372,7 +7275,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Takeda": {
     "name": "Takeda",
@@ -6387,7 +7293,10 @@
       "org": "takeda",
       "site": "takedacareers"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Shire / Takeda Rare": {
     "name": "Shire / Takeda Rare",
@@ -6399,7 +7308,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Ipsen": {
     "name": "Ipsen",
@@ -6414,7 +7326,10 @@
       "org": "ipsen",
       "site": "Ipsen"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Accenture": {
     "name": "Accenture",
@@ -6426,7 +7341,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Deloitte": {
     "name": "Deloitte",
@@ -6441,7 +7359,10 @@
       "org": "deloitte",
       "site": "DTUSACareers"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "McKinsey Digital": {
     "name": "McKinsey Digital",
@@ -6453,7 +7374,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "BCG": {
     "name": "BCG",
@@ -6465,7 +7389,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ThoughtWorks": {
     "name": "ThoughtWorks",
@@ -6477,7 +7404,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Slalom": {
     "name": "Slalom",
@@ -6489,7 +7419,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Grafana Labs": {
     "name": "Grafana Labs",
@@ -6501,7 +7434,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Cockroach Labs": {
     "name": "Cockroach Labs",
@@ -6513,7 +7449,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Astronomer": {
     "name": "Astronomer",
@@ -6525,7 +7464,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Fivetran": {
     "name": "Fivetran",
@@ -6537,7 +7479,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "dbt Labs": {
     "name": "dbt Labs",
@@ -6549,7 +7494,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Cybereason": {
     "name": "Cybereason",
@@ -6561,7 +7509,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Trellix": {
     "name": "Trellix",
@@ -6576,7 +7527,10 @@
       "org": "trellix",
       "site": "Trellix"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Semgrep": {
     "name": "Semgrep",
@@ -6588,7 +7542,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Vectra AI": {
     "name": "Vectra AI",
@@ -6600,14 +7557,17 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "T-Mobile": {
     "name": "T-Mobile",
     "added": "2026-06-08",
     "scrape_fn": null,
     "career_url": "https://tmobile.wd1.myworkdayjobs.com/External",
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 2,
     "platform_cfg": {
       "platform": "workday",
@@ -6615,7 +7575,10 @@
       "org": "tmobile",
       "site": "External"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "NXP Semiconductors": {
     "name": "NXP Semiconductors",
@@ -6630,7 +7593,10 @@
       "org": "nxp",
       "site": "careers"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Silicon Labs": {
     "name": "Silicon Labs",
@@ -6645,7 +7611,10 @@
       "org": "siliconlabs",
       "site": "SiliconLabs"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Sonos": {
     "name": "Sonos",
@@ -6657,7 +7626,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Zebra Technologies": {
     "name": "Zebra Technologies",
@@ -6672,7 +7644,10 @@
       "org": "zebra",
       "site": "Zebra"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "EA (Electronic Arts)": {
     "name": "EA (Electronic Arts)",
@@ -6684,7 +7659,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Warner Bros Games": {
     "name": "Warner Bros Games",
@@ -6699,7 +7677,10 @@
       "org": "warnerbros",
       "site": "global"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "workday_playwright_error: Page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL"
   },
   "Workiva": {
     "name": "Workiva",
@@ -6711,7 +7692,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Gusto": {
     "name": "Gusto",
@@ -6723,7 +7707,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Rippling": {
     "name": "Rippling",
@@ -6735,7 +7722,10 @@
     "platform_cfg": {
       "platform": "generic"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "Brex": {
     "name": "Brex",
@@ -6747,7 +7737,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Carta": {
     "name": "Carta",
@@ -6759,7 +7752,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Plaid": {
     "name": "Plaid",
@@ -6771,7 +7767,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Affirm": {
     "name": "Affirm",
@@ -6783,7 +7782,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "CircleCI": {
     "name": "CircleCI",
@@ -6795,7 +7797,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "LaunchDarkly": {
     "name": "LaunchDarkly",
@@ -6807,7 +7812,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Harness": {
     "name": "Harness",
@@ -6819,7 +7827,10 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Buildkite": {
     "name": "Buildkite",
@@ -6831,19 +7842,25 @@
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "Sumo Logic": {
     "name": "Sumo Logic",
     "added": "2026-06-08",
     "scrape_fn": null,
     "career_url": "https://boards.greenhouse.io/sumologic",
-    "last_scraped": "2026-09-25",
-    "job_count": 7,
+    "last_scraped": "2026-11-27",
+    "job_count": 9,
     "platform_cfg": {
       "platform": "greenhouse"
     },
-    "fail_count": 0
+    "fail_count": 0,
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "appian": {
     "name": "Appian",
@@ -6862,14 +7879,17 @@
       "url_template": "https://boards.greenhouse.io/appian/jobs/{id}",
       "board_id": "appian"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 68,
+    "last_scraped": "2026-11-27",
+    "job_count": 70,
     "discovery": {
       "source": "llm_discovery",
       "sector": "Low-Code SaaS",
       "hq": "Waltham",
       "reason": "LLM-suggested MA company in Waltham"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "akur8": {
     "name": "Akur8",
@@ -6887,7 +7907,10 @@
       "sector": "",
       "hq": "Cambridge",
       "reason": "Recent funding rounds (Series B+) and platform expansion in AI/ML require TPM expertise."
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ginkgo_bioworks": {
     "name": "Ginkgo Bioworks",
@@ -6906,12 +7929,15 @@
       "url_template": "https://boards.greenhouse.io/ginkgobioworks/jobs/{id}",
       "board_id": "ginkgobioworks"
     },
-    "last_scraped": "2026-09-25",
+    "last_scraped": "2026-11-27",
     "job_count": 3,
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "cargurus": {
     "name": "CarGurus",
@@ -6935,7 +7961,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "wistia": {
     "name": "Wistia",
@@ -6951,7 +7980,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "panorama_education": {
     "name": "Panorama Education",
@@ -6975,7 +8007,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "tulip_interfaces": {
     "name": "Tulip Interfaces",
@@ -6999,7 +8034,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "pathai": {
     "name": "PathAI",
@@ -7018,12 +8056,15 @@
       "url_template": "https://boards.greenhouse.io/pathai/jobs/{id}",
       "board_id": "pathai"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 3,
+    "last_scraped": "2026-11-27",
+    "job_count": 4,
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "simplisafe": {
     "name": "SimpliSafe",
@@ -7042,12 +8083,15 @@
       "url_template": "https://boards.greenhouse.io/simplisafe/jobs/{id}",
       "board_id": "simplisafe"
     },
-    "last_scraped": null,
-    "job_count": 0,
+    "last_scraped": "2026-11-27",
+    "job_count": 1,
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "rue_gilt_groupe": {
     "name": "Rue Gilt Groupe",
@@ -7063,7 +8107,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "amica_insurance": {
     "name": "Amica Insurance",
@@ -7092,7 +8139,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "hasbro": {
     "name": "Hasbro",
@@ -7116,7 +8166,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "virgin_pulse": {
     "name": "Virgin Pulse",
@@ -7179,7 +8232,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "datto": {
     "name": "Datto",
@@ -7195,7 +8251,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "aetion": {
     "name": "Aetion",
@@ -7211,7 +8270,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "indigo_ag": {
     "name": "Indigo Ag",
@@ -7227,7 +8289,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "zapata_ai": {
     "name": "Zapata AI",
@@ -7251,7 +8316,10 @@
     "discovery": {
       "source": "manual:boston_providence_pm_research",
       "reason": "PM-heavy employer near Boston/Providence"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "apple": {
     "name": "Apple",
@@ -7267,7 +8335,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "alphabet": {
     "name": "Alphabet",
@@ -7283,7 +8354,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "meta_platforms": {
     "name": "Meta Platforms",
@@ -7299,7 +8373,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "tesla": {
     "name": "Tesla",
@@ -7341,7 +8418,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "jpmorgan_chase": {
     "name": "JPMorgan Chase",
@@ -7357,7 +8437,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "walmart": {
     "name": "Walmart",
@@ -7373,7 +8456,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "advanced_micro_devices": {
     "name": "Advanced Micro Devices",
@@ -7397,7 +8483,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "visa": {
     "name": "Visa",
@@ -7413,7 +8502,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "johnson_johnson": {
     "name": "Johnson & Johnson",
@@ -7442,7 +8534,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "intel": {
     "name": "Intel",
@@ -7458,7 +8553,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "costco_wholesale": {
     "name": "Costco Wholesale",
@@ -7474,7 +8572,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "coca_cola": {
     "name": "Coca-Cola",
@@ -7503,7 +8604,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "merck_co": {
     "name": "Merck & Co",
@@ -7558,7 +8662,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "home_depot": {
     "name": "Home Depot",
@@ -7574,7 +8681,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "goldman_sachs": {
     "name": "Goldman Sachs",
@@ -7590,7 +8700,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "rtx_corp": {
     "name": "RTX Corp",
@@ -7606,7 +8719,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "wells_fargo": {
     "name": "Wells Fargo",
@@ -7622,7 +8738,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "amgen": {
     "name": "Amgen",
@@ -7638,7 +8757,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "arista_networks": {
     "name": "Arista Networks",
@@ -7654,7 +8776,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "texas_instruments": {
     "name": "Texas Instruments",
@@ -7683,7 +8808,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "linde": {
     "name": "Linde",
@@ -7712,7 +8840,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sandisk": {
     "name": "Sandisk",
@@ -7728,7 +8859,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "abbott_laboratories": {
     "name": "Abbott Laboratories",
@@ -7783,7 +8917,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "walt_disney": {
     "name": "Walt Disney",
@@ -7799,7 +8936,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "mcdonald_s": {
     "name": "McDonald's",
@@ -7854,7 +8994,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "blackrock": {
     "name": "Blackrock",
@@ -7870,7 +9013,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "deere_co": {
     "name": "Deere & Co",
@@ -7899,7 +9045,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "uber_technologies": {
     "name": "Uber Technologies",
@@ -7915,7 +9064,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "pfizer": {
     "name": "Pfizer",
@@ -7931,7 +9083,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "western_digital": {
     "name": "Western Digital",
@@ -7947,7 +9102,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "booking_holdings": {
     "name": "Booking Holdings",
@@ -7976,7 +9134,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "bristol_myers_squibb": {
     "name": "Bristol-Myers Squibb",
@@ -7992,7 +9153,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "capital_one_financial": {
     "name": "Capital One Financial",
@@ -8030,12 +9194,15 @@
       "location_key": "PrimaryLocation",
       "url_template": "https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions/{id}"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 2,
+    "last_scraped": "2026-11-27",
+    "job_count": 3,
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "intuitive_surgical": {
     "name": "Intuitive Surgical",
@@ -8051,7 +9218,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "progressive_corp": {
     "name": "Progressive Corp",
@@ -8080,7 +9250,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "parker_hannifin": {
     "name": "Parker-Hannifin",
@@ -8096,7 +9269,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "stryker": {
     "name": "Stryker",
@@ -8112,7 +9288,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "corning": {
     "name": "Corning",
@@ -8141,7 +9320,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "starbucks": {
     "name": "Starbucks",
@@ -8157,7 +9339,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cvs_health": {
     "name": "CVS Health",
@@ -8173,7 +9358,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "medtronic": {
     "name": "Medtronic",
@@ -8202,7 +9390,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "automatic_data_processing": {
     "name": "Automatic Data Processing",
@@ -8234,12 +9425,15 @@
       "url_template": "https://boards.greenhouse.io/airbnb/jobs/{id}",
       "board_id": "airbnb"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 4,
+    "last_scraped": "2026-11-27",
+    "job_count": 8,
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "adobe": {
     "name": "Adobe",
@@ -8268,7 +9462,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "equinix": {
     "name": "Equinix",
@@ -8284,7 +9481,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "howmet_aerospace": {
     "name": "Howmet Aerospace",
@@ -8300,7 +9500,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "mckesson": {
     "name": "McKesson",
@@ -8316,7 +9519,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "applovin": {
     "name": "AppLovin",
@@ -8340,7 +9546,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "doordash": {
     "name": "DoorDash",
@@ -8356,7 +9565,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "robinhood_markets": {
     "name": "Robinhood Markets",
@@ -8367,12 +9579,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-10",
+    "last_scraped": "2026-11-27",
     "job_count": 8,
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "cme_group": {
     "name": "CME Group",
@@ -8401,7 +9616,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "vertiv_holdings": {
     "name": "Vertiv Holdings",
@@ -8430,7 +9648,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "comcast": {
     "name": "Comcast",
@@ -8446,7 +9667,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "kkr_co": {
     "name": "KKR & Co",
@@ -8475,7 +9699,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "marriott_international": {
     "name": "Marriott International",
@@ -8491,7 +9718,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "3m_co": {
     "name": "3M Co",
@@ -8507,7 +9737,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "marsh_mclennan": {
     "name": "Marsh & McLennan",
@@ -8536,7 +9769,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cadence_design_systems": {
     "name": "Cadence Design Systems",
@@ -8565,7 +9801,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "united_parcel_service": {
     "name": "United Parcel Service",
@@ -8602,12 +9841,15 @@
       "platform": "generic",
       "needs_playwright": true
     },
-    "last_scraped": "2026-09-22",
-    "job_count": 1,
+    "last_scraped": "2026-11-27",
+    "job_count": 3,
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "emerson_electric": {
     "name": "Emerson Electric",
@@ -8636,7 +9878,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "regeneron_pharmaceuticals": {
     "name": "Regeneron Pharmaceuticals",
@@ -8652,7 +9897,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "johnson_controls": {
     "name": "Johnson Controls",
@@ -8668,7 +9916,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "sherwin_williams": {
     "name": "Sherwin-Williams",
@@ -8684,7 +9935,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "american_tower": {
     "name": "American Tower",
@@ -8716,12 +9970,15 @@
       "url_template": "https://boards.greenhouse.io/carvana/jobs/{id}",
       "board_id": "carvana"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 165,
+    "last_scraped": "2026-11-27",
+    "job_count": 183,
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "cintas": {
     "name": "Cintas",
@@ -8737,7 +9994,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "mondelez_international": {
     "name": "Mondelez International",
@@ -8753,7 +10013,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "motorola_solutions": {
     "name": "Motorola Solutions",
@@ -8769,7 +10032,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ecolab": {
     "name": "Ecolab",
@@ -8785,7 +10051,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "illinois_tool_works": {
     "name": "Illinois Tool Works",
@@ -8801,7 +10070,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "slb": {
     "name": "SLB",
@@ -8817,7 +10089,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "norfolk_southern": {
     "name": "Norfolk Southern",
@@ -8833,7 +10108,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cummins": {
     "name": "Cummins",
@@ -8849,7 +10127,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "fedex": {
     "name": "FedEx",
@@ -8891,7 +10172,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "royal_caribbean_cruises": {
     "name": "Royal Caribbean Cruises",
@@ -8907,7 +10191,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ross_stores": {
     "name": "Ross Stores",
@@ -8923,7 +10210,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "northrop_grumman": {
     "name": "Northrop Grumman",
@@ -8939,7 +10229,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "aon": {
     "name": "Aon",
@@ -8955,7 +10248,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "hilton_worldwide_holdings": {
     "name": "Hilton Worldwide Holdings",
@@ -8984,7 +10280,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cigna_group": {
     "name": "Cigna Group",
@@ -9007,7 +10306,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "colgate_palmolive": {
     "name": "Colgate-Palmolive",
@@ -9062,7 +10364,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "republic_services": {
     "name": "Republic Services",
@@ -9078,7 +10383,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "transdigm_group": {
     "name": "TransDigm Group",
@@ -9094,7 +10402,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "united_rentals": {
     "name": "United Rentals",
@@ -9110,7 +10421,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "allstate_corp": {
     "name": "Allstate Corp",
@@ -9126,7 +10440,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "monolithic_power_systems": {
     "name": "Monolithic Power Systems",
@@ -9142,7 +10459,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "crh": {
     "name": "CRH",
@@ -9158,7 +10478,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cencora": {
     "name": "Cencora",
@@ -9174,20 +10497,29 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "truist_financial": {
     "name": "Truist Financial",
     "added": "2026-08-25",
-    "career_url": null,
-    "platform": null,
-    "platform_cfg": null,
+    "career_url": "https://careers.truist.com/",
+    "platform": "generic",
+    "platform_cfg": {
+      "platform": "generic",
+      "needs_playwright": true
+    },
     "last_scraped": null,
     "job_count": 0,
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "ww_grainger": {
     "name": "WW Grainger",
@@ -9203,7 +10535,10 @@
     "discovery": {
       "source": "manual:sp500_top200",
       "reason": "S&P 500 top-200 by weight, remote/MA-relevant"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cognex": {
     "name": "Cognex",
@@ -9226,7 +10561,10 @@
     "added": "2026-08-25",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "toast_inc": {
     "name": "Toast Inc.",
@@ -9249,7 +10587,10 @@
     "added": "2026-08-25",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "nuance_microsoft": {
     "name": "Nuance/Microsoft",
@@ -9312,7 +10653,10 @@
       "sector": "",
       "hq": "Telecommunications",
       "reason": "LLM-suggested MA company in Telecommunications"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "cogmedix": {
     "name": "Cogmedix",
@@ -9330,7 +10674,10 @@
       "sector": "",
       "hq": "Defense",
       "reason": "LLM-suggested MA company in Defense"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "samsara": {
     "name": "Samsara",
@@ -9349,109 +10696,189 @@
       "url_template": "https://boards.greenhouse.io/samsara/jobs/{id}",
       "board_id": "samsara"
     },
-    "last_scraped": "2026-09-25",
-    "job_count": 18,
+    "last_scraped": "2026-11-27",
+    "job_count": 20,
     "discovery": {
       "source": "market_signals",
       "sector": "",
       "hq": "Cambridge",
       "reason": "Series C funding for IoT and fleet management platform expansion"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "sharkninja": {
     "name": "Sharkninja",
     "career_url": "https://boards.greenhouse.io/sharkninja",
     "platform": "greenhouse",
-    "platform_cfg": null,
+    "platform_cfg": {
+      "platform": "greenhouse",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/sharkninja/jobs?content=true",
+      "api_method": "GET",
+      "api_body": null,
+      "job_path": "jobs[]",
+      "title_key": "title",
+      "id_key": "id",
+      "location_key": "location.name",
+      "url_template": "https://boards.greenhouse.io/sharkninja/jobs/{id}",
+      "board_id": "sharkninja"
+    },
     "last_scraped": null,
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "imprivata": {
     "name": "Imprivata",
     "career_url": "https://boards.greenhouse.io/imprivata",
     "platform": "greenhouse",
-    "platform_cfg": null,
+    "platform_cfg": {
+      "platform": "greenhouse",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/imprivata/jobs?content=true",
+      "api_method": "GET",
+      "api_body": null,
+      "job_path": "jobs[]",
+      "title_key": "title",
+      "id_key": "id",
+      "location_key": "location.name",
+      "url_template": "https://boards.greenhouse.io/imprivata/jobs/{id}",
+      "board_id": "imprivata"
+    },
     "last_scraped": null,
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "greenhouse_404: board not found"
   },
   "virtusa": {
     "name": "Virtusa",
     "career_url": "https://www.virtusa.com/careers",
     "platform": "generic",
-    "platform_cfg": null,
+    "platform_cfg": {
+      "platform": "generic",
+      "needs_playwright": true
+    },
     "last_scraped": null,
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "carbon_black/vmware": {
     "name": "Carbon Black / Vmware",
     "career_url": "https://broadcom.wd1.myworkdayjobs.com/External_Career",
     "platform": "workday",
-    "platform_cfg": null,
-    "last_scraped": null,
+    "platform_cfg": {
+      "platform": "workday",
+      "api_url": "https://broadcom.wd1.myworkdayjobs.com/wday/cxs/broadcom/External_Career/jobs",
+      "api_method": "POST",
+      "api_body": {
+        "appliedFacets": {},
+        "limit": 20,
+        "offset": 0,
+        "searchText": "technical program manager"
+      },
+      "session_url": "https://broadcom.wd1.myworkdayjobs.com/External_Career",
+      "job_path": "jobPostings[]",
+      "title_key": "title",
+      "id_key": "externalPath",
+      "location_key": "locationsText",
+      "url_template": "https://broadcom.wd1.myworkdayjobs.com/External_Career{id}"
+    },
+    "last_scraped": "2026-11-27",
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "last_ok": "2026-11-27",
+    "consecutive_empty": 0
   },
   "cd_projekt_red": {
     "name": "Cd Projekt Red",
     "career_url": "https://jobs.cdprojektred.com",
     "platform": "generic",
-    "platform_cfg": null,
+    "platform_cfg": {
+      "platform": "generic",
+      "needs_playwright": true
+    },
     "last_scraped": null,
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "square_enix": {
     "name": "Square Enix",
     "career_url": "https://careers.square-enix-games.com/en",
     "platform": "generic",
-    "platform_cfg": null,
+    "platform_cfg": {
+      "platform": "generic",
+      "needs_playwright": true
+    },
     "last_scraped": null,
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "bandai_namco": {
     "name": "Bandai Namco",
     "career_url": "https://www.bandainamcous.com/careers",
     "platform": "generic",
-    "platform_cfg": null,
+    "platform_cfg": {
+      "platform": "generic",
+      "needs_playwright": true
+    },
     "last_scraped": null,
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   },
   "turbine": {
     "name": "Turbine",
     "career_url": "https://www.turbine.com/careers",
     "platform": "generic",
-    "platform_cfg": null,
+    "platform_cfg": {
+      "platform": "generic",
+      "needs_playwright": true
+    },
     "last_scraped": null,
     "job_count": 0,
-    "added": "2026-11-26",
+    "added": "2026-11-27",
     "discovery": {
       "source": "run_full_pipeline:FIXES"
-    }
+    },
+    "last_attempt": "2026-11-27",
+    "consecutive_empty": 1,
+    "last_error": "0 matching jobs"
   }
 }

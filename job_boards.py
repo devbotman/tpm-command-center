@@ -33,6 +33,7 @@ except ImportError:
     PLAYWRIGHT_OK = False
 
 from common import parse_salary, classify_role_type
+from lifecycle import touch_seen
 
 # ── config ─────────────────────────────────────────────────────────────────────
 DB_PATH = Path(__file__).parent / "jobs.db"
@@ -136,6 +137,8 @@ def upsert_job(con, title, company, location, url, salary_raw,
         con.commit()
         return True
     except sqlite3.IntegrityError:
+        touch_seen(con, clean_url)  # already stored: still posted
+        con.commit()
         return False
 
 

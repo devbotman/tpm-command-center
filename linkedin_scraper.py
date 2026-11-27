@@ -21,6 +21,7 @@ except ImportError:
     print("[!] pip install playwright beautifulsoup4"); sys.exit(1)
 
 from common import classify_role_type
+from lifecycle import touch_seen
 
 DB_PATH      = Path(__file__).parent / "jobs.db"
 SESSION_FILE = Path(__file__).parent / "linkedin_session.json"
@@ -306,6 +307,7 @@ def save_jobs(jobs):
                 new += 1
             else:
                 row_id, old_co, old_loc, old_wt, old_sal = existing
+                touch_seen(con, job_pk=row_id)  # already stored: still posted
                 updates = {}
                 # Update fields that were missing/Unknown before
                 if (not old_co or old_co == "Unknown") and j["company"] and j["company"] != "Unknown":

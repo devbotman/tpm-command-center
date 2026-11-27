@@ -4,8 +4,10 @@ dedup.py — Job deduplication
 Finds and removes duplicate jobs in jobs.db.
 
 Two jobs are considered duplicates if they share the same
-(company, title) case-insensitively and both have status='new'.
-When merging, the kept row is the one with:
+(company, title) case-insensitively. Only untouched Active jobs are ever
+deleted (see lifecycle.py); older rows are kept and a new posting that
+matches one is linked as a repost. Among Active duplicates, the kept row is
+the one with:
   - the best source (custom: ATS > linkedin > other)
   - the highest score (if scored)
   - the fullest description
@@ -63,6 +65,17 @@ _SOURCE_PRIORITY = {
 }
 
 
+# A same-title job last seen less than this many days before a new posting
+# is the same live posting (another source), not a repost.
+REPOST_GAP_DAYS = 14
+
+
+def _days_between(earlier: str, later: str) -> int:
+    from datetime import date
+    try:
+        return (date.fromisoformat(later[:10]) - date.fromisoformat(earlier[:10])).days
+    except (TypeError, ValueError):
+        return REPOST_GAP_DAYS  # unknown dates: treat as a repost, never delete Kept rows
 def _source_score(source: str) -> int:
     return _SOURCE_PRIORITY.get(source or "", 1)
 
@@ -73,69 +86,102 @@ def get_db():
     return con
 
 
-def find_duplicates(con: sqlite3.Connection) -> list[dict]:
+def find_duplicates(con: sqlite3.Connection, today=None) -> list[dict]:
     """
     Return list of duplicate groups.
-    Each group: {'keep': row_id, 'delete': [row_id, ...], 'company': str, 'title': str}
+    Each group: {'keep_id', 'delete_ids', 'migrate', 'company', 'title', ...}
 
-    Considers jobs across ALL statuses (not just 'new') so that a repost of an
-    already-actioned job (applied/interview/etc.) is still recognized as a
-    duplicate — but a non-'new' row is NEVER deleted (protects application
-    history). If a group contains an actioned row, it's always kept regardless
-    of source priority, and only 'new' rows in that group are candidates for
-    deletion.
+    Tier-aware (docs/specs/job_lifecycle.md, R4 and R8):
+      * Only untouched Active jobs can ever be deleted, and only as duplicates
+        of another Active job in the same group.
+      * Kept (touched), Archive and Cold rows are never deleted. They are the
+        memory that repost detection needs.
+      * When the surviving Active job matches an older row in another tier,
+        it is a repost: it gets reposted_from = that row's id and
+        repost_count = that row's repost_count + 1.
     """
-    rows = con.execute("""
-        SELECT id, company, title, source, score, description, url, found_date,
-               status, salary_min, salary_max, salary_raw
-        FROM jobs
-        ORDER BY company, title
-    """).fetchall()
+    from lifecycle import ensure_columns, linked_job_ids, tier_of
+    ensure_columns(con)
+    linked = linked_job_ids(con)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
+    want = ["id", "company", "title", "source", "score", "description", "url", "found_date",
+            "last_seen", "posted_date", "status", "notes", "status_changed_date", "reposted_from",
+            "repost_count", "salary_min", "salary_max", "salary_raw"]
+    rows = con.execute(
+        f"SELECT {', '.join(c for c in want if c in cols)} FROM jobs ORDER BY company, title"
+    ).fetchall()
 
     # Group by (lower(company), normalized title)
     groups: dict[tuple, list] = {}
     for row in rows:
-        key = (row["company"].lower().strip(), _normalize_title(row["title"]))
+        key = ((row["company"] or "").lower().strip(), _normalize_title(row["title"]))
         groups.setdefault(key, []).append(dict(row))
+
+    def seen(r):
+        return r.get("last_seen") or r.get("found_date") or ""
+
+    def rank(r):
+        # source priority > score > description > recency
+        return (
+            _source_score(r.get("source", "")),
+            r.get("score") or 0,
+            len(r.get("description") or ""),
+            seen(r),
+        )
 
     duplicates = []
     for key, group in groups.items():
         if len(group) <= 1:
             continue
+        for r in group:
+            r["tier"] = tier_of(r, linked, today)
+        active = [r for r in group if r["tier"] == "active"]
+        older = [r for r in group if r["tier"] != "active"]
+        if not active:
+            continue  # nothing deletable; archive/kept rows are left alone
 
-        actioned = [r for r in group if r["status"] != "new"]
-        candidates = [r for r in group if r["status"] == "new"]
+        active.sort(key=rank, reverse=True)
+        keep = active[0]
+        delete_ids = [r["id"] for r in active[1:]]
 
-        if actioned:
-            # Always keep the (most recently found) actioned row; every 'new'
-            # row in the group is a repost and can be deleted outright.
-            actioned.sort(key=lambda r: r.get("found_date") or "", reverse=True)
-            keep = actioned[0]
-            delete_ids = [r["id"] for r in candidates]
-            if not delete_ids:
-                continue  # nothing to remove — just multiple actioned rows, leave alone
-        else:
-            # No actioned row — rank by source priority > score > description > recency
-            def rank(r):
-                return (
-                    _source_score(r.get("source", "")),
-                    r.get("score") or 0,
-                    len(r.get("description") or ""),
-                    r.get("found_date") or "",
-                )
+        # A Kept (touched) row seen within REPOST_GAP_DAYS of this posting is
+        # the same live job seen through another source, not a repost: the
+        # untouched copies are redundant, so they go (as dedup always did).
+        recent_kept = [r for r in older if r["tier"] == "kept"
+                       and _days_between(seen(r), keep.get("found_date") or seen(keep)) < REPOST_GAP_DAYS]
+        if recent_kept:
+            if not keep.get("reposted_from"):
+                delete_ids = [r["id"] for r in active]
+                duplicates.append({
+                    "company": keep["company"], "title": keep["title"],
+                    "keep_id": recent_kept[0]["id"], "keep_source": recent_kept[0].get("source", ""),
+                    "delete_ids": delete_ids, "migrate": {}, "repost_of": None,
+                    "count": len(group),
+                })
+            continue
 
-            candidates.sort(key=rank, reverse=True)
-            keep = candidates[0]
-            delete_ids = [r["id"] for r in candidates[1:]]
+        migrate = {}
+        # Repost link (spec R4). Prefer the newest touched match, so the card
+        # can say "you applied to this"; otherwise the newest earlier match.
+        # Matches seen within REPOST_GAP_DAYS are the same live posting.
+        earlier = [r for r in older
+                   if _days_between(seen(r), keep.get("found_date") or seen(keep)) >= REPOST_GAP_DAYS]
+        if earlier and not keep.get("reposted_from"):
+            kept_rows = [r for r in earlier if r["tier"] == "kept"]
+            prev = max(kept_rows or earlier, key=seen)
+            migrate["reposted_from"] = prev["id"]
+            migrate["repost_count"] = max((r.get("repost_count") or 0) for r in earlier) + 1
 
         # Migrate richer fields from rows about to be deleted onto the kept row
-        migrate = {}
         for field in ("salary_min", "salary_max", "salary_raw", "description"):
             if not keep.get(field):
-                for r in group:
-                    if r["id"] in delete_ids and r.get(field):
+                for r in active[1:]:
+                    if r.get(field):
                         migrate[field] = r[field]
                         break
+
+        if not delete_ids and not migrate:
+            continue
 
         duplicates.append({
             "company": keep["company"],
@@ -144,6 +190,7 @@ def find_duplicates(con: sqlite3.Connection) -> list[dict]:
             "keep_source": keep.get("source", ""),
             "delete_ids": delete_ids,
             "migrate": migrate,
+            "repost_of": migrate.get("reposted_from"),
             "count": len(group),
         })
 
@@ -167,7 +214,9 @@ def run_dedup(apply: bool = False, verbose: bool = True) -> dict:
     total_removable = sum(len(d["delete_ids"]) for d in duplicates)
 
     if verbose:
-        print(f"  Dedup: found {len(duplicates)} duplicate groups ({total_removable} redundant rows)")
+        reposts = sum(1 for d in duplicates if d.get("repost_of"))
+        print(f"  Dedup: found {len(duplicates)} duplicate groups ({total_removable} redundant rows, "
+              f"{reposts} reposts linked)")
         for d in duplicates[:10]:
             print(f"    [{d['count']}x] {d['company']} — {d['title'][:50]}")
             print(f"         keep={d['keep_id']} ({d['keep_source']}), remove={d['delete_ids']}")

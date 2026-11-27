@@ -33,6 +33,7 @@ except ImportError as e:
     print(f"[!] Missing: {e}")
     sys.exit(1)
 
+from lifecycle import touch_seen, normalize_date
 from target_health import (
     record_attempt, is_paused, write_report, PAUSE_AFTER, PAUSE_DAYS,
 )
@@ -517,6 +518,8 @@ def scrape_greenhouse(company_name: str, cfg: dict) -> list[dict]:
                 "source":     "custom:greenhouse",
                 "job_id":     job_id,
                 "found_date": datetime.now().strftime("%Y-%m-%d"),
+                # first_published is when the job went live; updated_at changes on every edit
+                "posted_date": item.get("first_published") or "",
                 "level":      _detect_level(title),
                 # Greenhouse's API double-HTML-escapes content (e.g. "&amp;mdash;"
                 # instead of a real em-dash) — must unescape before parsing, or
@@ -562,6 +565,7 @@ def scrape_lever(company_name: str, cfg: dict) -> list[dict]:
                 "source":     f"custom:lever",
                 "job_id":     job_id,
                 "found_date": datetime.now().strftime("%Y-%m-%d"),
+                "posted_date": item.get("createdAt") or "",   # epoch ms; normalized on save
                 "level":      _detect_level(title),
                 "description": desc[:2000],
             })
@@ -1299,16 +1303,17 @@ def save_jobs(jobs: list[dict]) -> int:
             sal_min, sal_max, sal_raw = parse_salary(j.get("description", ""))
             con.execute(
                 "INSERT INTO jobs (company,title,location,work_type,level,url,source,job_id,found_date,"
-                "description,role_type,salary_min,salary_max,salary_raw) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "description,role_type,salary_min,salary_max,salary_raw,posted_date) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (company, title, j.get("location", ""),
                  j.get("work_type", ""), j.get("level", ""), j.get("url", ""),
                  j.get("source", ""), j.get("job_id", ""), j.get("found_date", ""),
-                 j.get("description", ""), role_type, sal_min, sal_max, sal_raw)
+                 j.get("description", ""), role_type, sal_min, sal_max, sal_raw,
+                 normalize_date(j.get("posted_date", ""), j.get("found_date") or None))
             )
             new += 1
         except sqlite3.IntegrityError:
-            pass  # duplicate URL
+            touch_seen(con, j.get("url", ""))  # already stored: still posted
         except Exception as e:
             print(f"    DB error: {e}")
     con.commit()

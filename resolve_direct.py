@@ -257,13 +257,17 @@ def verify_linkedin_jobs(limit: int = 100, verbose: bool = True) -> int:
     """
     con = sqlite3.connect(str(DB_PATH))
     con.row_factory = sqlite3.Row
+    # Active jobs only: archived ones aren't worth network calls (lifecycle.py).
+    from lifecycle import ensure_columns, tier_where
+    ensure_columns(con)
+    act_sql, act_params = tier_where(con, "active")
     rows = con.execute(
-        """SELECT id, company, title, salary_raw FROM jobs
+        f"""SELECT id, company, title, salary_raw FROM jobs
            WHERE source LIKE 'linkedin%'
            AND (direct_url IS NULL OR direct_url = '')
-           AND status = 'new'
+           AND status = 'new' AND {act_sql}
            ORDER BY found_date DESC LIMIT ?""",
-        (limit,)
+        (*act_params, limit)
     ).fetchall()
 
     if not rows:

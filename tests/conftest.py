@@ -82,4 +82,53 @@ def scorer_env(tmp_path, monkeypatch):
     digest_dir = tmp_path / "digests"
     monkeypatch.setattr(scorer, "DB_PATH", db)
     monkeypatch.setattr(scorer, "DIGEST_DIR", digest_dir)
+    # Never read the real .env (it may say TPM_LLM_PROVIDER=claude) and never
+    # spend API money from a test: default to the faked Ollama module.
+    import llm
+    monkeypatch.setattr(llm, "_ENV_FILE", tmp_path / "no.env")
+    monkeypatch.setattr(llm, "_SETTINGS_FILE", tmp_path / "llm_settings.json")
+    monkeypatch.setattr(llm, "_client", None)
+    for k in ("TPM_LLM_PROVIDER", "TPM_LLM_FALLBACK", "TPM_OLLAMA_MODEL",
+              "TPM_CLAUDE_MODEL", "ANTHROPIC_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
     return scorer, db, digest_dir
+
+
+class _Block:
+    def __init__(self, text):
+        self.type = "text"
+        self.text = text
+
+
+class _Usage:
+    def __init__(self, i, o):
+        self.input_tokens, self.output_tokens = i, o
+        self.cache_read_input_tokens = self.cache_creation_input_tokens = 0
+
+
+class FakeClaudeClient:
+    """Stand-in for anthropic.Anthropic(). `handler(call_kwargs, ids)` returns
+    the raw text or raises. Records every call in .calls."""
+
+    def __init__(self, handler, stop_reason="end_turn"):
+        self.handler = handler
+        self.stop_reason = stop_reason
+        self.calls = []
+        self.messages = self
+
+    def create(self, **kwargs):
+        ids = prompt_ids(kwargs)
+        self.calls.append({"kwargs": kwargs, "ids": ids})
+        text = self.handler(kwargs, ids)
+        return types.SimpleNamespace(content=[_Block(text)], usage=_Usage(3000, 600),
+                                     stop_reason=self.stop_reason)
+
+
+@pytest.fixture
+def fake_claude(monkeypatch):
+    def install(handler, stop_reason="end_turn"):
+        import llm
+        client = FakeClaudeClient(handler, stop_reason)
+        monkeypatch.setattr(llm, "_client", client)
+        return client
+    return install

@@ -65,6 +65,9 @@ job_search:
 
   # Salary floor — jobs below this are flagged (not removed)
   salary_floor: 130000
+  active_days: 30               # untouched jobs posted longer ago than this move to Archive (never scored)
+  archive_days: 360             # untouched jobs posted longer ago than this are purged
+  fresh_hours: 48               # jobs posted within this window get a "Fresh" badge and sort first
   salary_target_min: 150000
   salary_target_max: 200000
 
