@@ -1,0 +1,14 @@
+flask
+flask-cors
+crewai
+crewai-tools
+requests
+beautifulsoup4
+python-docx
+pdfplumber
+ollama
+anthropic
+schedule
+playwright
+pytest
+pyyaml
