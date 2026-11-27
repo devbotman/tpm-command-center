@@ -1,4 +1,4 @@
-"""LLM provider cases LP-01..LP-12 from qa/test_cases.md."""
+"""LLM provider cases LP-01..LP-15 from qa/test_cases.md."""
 import json
 import os
 import sqlite3
@@ -203,3 +203,78 @@ def test_LP_12_claude_structured_output_keeps_both_reasons(scorer_env, fake_clau
     digest = scorer.score_new_jobs(fetch_descriptions=False, verbose=False)
     assert digest[0]["want_reason"] == "Boston, good pay."
     assert fetch_job(db, 1)["salary_min"] == 170000
+
+
+def _usage_lines():
+    import llm
+    p = llm._USAGE_FILE
+    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
+
+
+def test_LP_13_claude_calls_logged_ollama_not(scorer_env, fake_claude, fake_ollama, monkeypatch):
+    import llm
+    scorer, db, _ = scorer_env
+    marker = "ZEBRAMARKER" * 20
+    jobs = [{"id": i, "description": marker} for i in range(1, scorer.BATCH_SIZE + 3)]
+    create_jobs_db(db, jobs)
+    monkeypatch.setenv("TPM_LLM_PROVIDER", "claude")
+    client = fake_claude(lambda kw, ids: _entries(ids))
+    scorer.score_new_jobs(fetch_descriptions=False, verbose=False)
+    lines = _usage_lines()
+    assert len(lines) == len(client.calls) >= 2                  # one line per call
+    assert {l["purpose"] for l in lines} == {"scoring"}
+    assert len({l["run_id"] for l in lines}) == 1 and lines[0]["run_id"]
+    assert all(l["cost_usd"] > 0 and l["model"] == "claude-haiku-5-5" and l["ok"] for l in lines)
+    text = llm._USAGE_FILE.read_text(encoding="utf-8")
+    assert "ZEBRAMARKER" not in text and "Acme" not in text and "sk-" not in text   # no prompt or key
+
+    llm._USAGE_FILE.unlink()
+    monkeypatch.setenv("TPM_LLM_PROVIDER", "ollama")
+    fake_ollama(lambda kw, ids: _entries(ids))
+    scorer.score_jobs([{"id": 99, "title": "TPM", "company": "X", "description": "y" * 200}])
+    assert not llm._USAGE_FILE.exists()                          # Ollama is free, not logged
+
+
+def test_LP_14_usage_summary_buckets_and_skips_bad_lines(scorer_env):
+    import llm
+    from datetime import datetime
+    now = datetime(2026, 11, 27, 15, 0, 0)
+    rows = [  # (ts, purpose, run_id, cost)
+        ("2026-11-27T10:00:00", "scoring", "r2", 0.002),
+        ("2026-11-27T10:00:05", "scoring", "r2", 0.003),
+        ("2026-11-22T09:00:00", "deep_eval", None, 0.05),     # 5 days ago: in 7 days
+        ("2026-11-03T09:00:00", "scoring", "r1", 0.01),       # this month, not 7 days
+        ("2026-10-30T09:00:00", "test", None, 1.0),           # last month: all time only
+    ]
+    with open(llm._USAGE_FILE, "w", encoding="utf-8") as f:
+        for ts, p, rid, c in rows:
+            f.write(json.dumps({"ts": ts, "purpose": p, "run_id": rid, "model": "claude-haiku-5-5",
+                                "input_tokens": 1000, "output_tokens": 100, "cost_usd": c,
+                                "ok": True, "seconds": 1.0}) + "\n")
+        f.write("not json\n")
+        f.write(json.dumps({"purpose": "scoring"}) + "\n")   # no ts
+    s = llm.usage_summary(now)
+    assert s["today"] == {"cost_usd": pytest.approx(0.005), "calls": 2}
+    assert s["last_7_days"] == {"cost_usd": pytest.approx(0.055), "calls": 3}
+    assert s["this_month"] == {"cost_usd": pytest.approx(0.065), "calls": 4}
+    assert s["all_time"] == {"cost_usd": pytest.approx(1.065), "calls": 5}
+    assert set(s["by_purpose_this_month"]) == {"scoring", "deep_eval"}
+    assert s["by_purpose_this_month"]["scoring"]["calls"] == 3
+    lr = s["last_scoring_run"]
+    assert (lr["run_id"], lr["calls"], lr["tokens"]) == ("r2", 2, 2200)
+    assert lr["cost_usd"] == pytest.approx(0.005) and lr["ts"] == "2026-11-27T10:00:00"
+
+
+def test_LP_15_usage_api_returns_summary(scorer_env):
+    import llm
+    flask = pytest.importorskip("flask")
+    import llm_settings_api
+    llm.log_usage(llm.LLMResult(provider="claude", model="claude-haiku-5-5", ok=True,
+                                input_tokens=3000, output_tokens=600, cost_usd=0.0006), "test")
+    app = flask.Flask(__name__)
+    app.register_blueprint(llm_settings_api.bp)
+    r = app.test_client().get("/api/llm/usage")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert d["all_time"]["calls"] == 1 and d["today"]["cost_usd"] == pytest.approx(0.0006)
+    assert d["by_purpose_this_month"]["test"]["calls"] == 1 and d["last_scoring_run"] is None

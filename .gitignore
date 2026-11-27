@@ -66,6 +66,7 @@ content_feed/
 # LLM provider comparison reports (contain job data)
 comparisons/
 llm_settings.json
+llm_usage.jsonl
 
 # Local Claude settings
 .claude/settings.local.json

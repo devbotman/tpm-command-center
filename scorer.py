@@ -301,7 +301,8 @@ def _job_line(j):
 
 
 def _score_chunk(role_type: str, chunk: list, verbose: bool,
-                 provider: str = None, model: str = None, calls: list = None):
+                 provider: str = None, model: str = None, calls: list = None,
+                 purpose: str = "scoring", run_id: str = None):
     """One LLM call for a chunk of jobs. Returns {job_id: score_dict},
     or None if the call itself failed (Ollama down, no API key, etc.).
     If `calls` is a list, the call's LLMResult is appended to it."""
@@ -311,7 +312,8 @@ def _score_chunk(role_type: str, chunk: list, verbose: bool,
         provider = llm.get_provider()
     if model is None and provider == "ollama":
         model = llm.setting("TPM_OLLAMA_MODEL", MODEL)
-    res = llm.complete(prompt, provider, model, num_ctx=NUM_CTX, json_schema=SCORE_SCHEMA)
+    res = llm.complete(prompt, provider, model, num_ctx=NUM_CTX, json_schema=SCORE_SCHEMA,
+                       purpose=purpose, run_id=run_id)
     res.extra["n_jobs"] = len(chunk)
     if calls is not None:
         calls.append(res)
@@ -327,7 +329,7 @@ def _score_chunk(role_type: str, chunk: list, verbose: bool,
 
 
 def score_jobs(jobs: list, provider: str = None, model: str = None,
-               verbose: bool = False, calls: list = None) -> dict:
+               verbose: bool = False, calls: list = None, purpose: str = "scoring") -> dict:
     """
     LLM scoring only, no database reads or writes. Returns {job_id: score_dict}
     with the model's raw fit/want scores (before the location cap).
@@ -338,6 +340,8 @@ def score_jobs(jobs: list, provider: str = None, model: str = None,
     First pass in BATCH_SIZE chunks, then anything the model skipped is
     retried one job at a time.
     """
+    import llm
+    run_id = llm.new_run_id()   # groups this run's Claude calls in llm_usage.jsonl
     groups: dict[str, list] = {}
     for j in jobs:
         rt = j.get("role_type") or "TPM"
@@ -352,7 +356,8 @@ def score_jobs(jobs: list, provider: str = None, model: str = None,
             calls_ok = 0
             for i in range(0, len(pending), size):
                 chunk = pending[i:i + size]
-                result = _score_chunk(role_type, chunk, verbose, provider, model, calls)
+                result = _score_chunk(role_type, chunk, verbose, provider, model, calls,
+                                      purpose=purpose, run_id=run_id)
                 if result is not None:
                     calls_ok += 1
                     score_map.update(result)

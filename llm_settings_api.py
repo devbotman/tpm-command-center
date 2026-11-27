@@ -7,6 +7,7 @@ Registered in server.py. Backs the "AI Model" page in dashboard.html.
   POST /api/llm/settings   {provider, claude_model, ollama_model, fallback}
   POST /api/llm/key        {api_key}   only from this computer (localhost), never from the phone
   POST /api/llm/test       {provider?} one tiny call to check the connection
+  GET  /api/llm/usage      Claude spend: today, 7 days, month, all time, last scoring run
 """
 import ipaddress
 
@@ -61,6 +62,12 @@ def llm_save_key():
     s = llm.get_settings()
     s["can_set_key"] = True
     return jsonify(s)
+
+
+@bp.route("/api/llm/usage", methods=["GET"])
+def llm_usage():
+    """Claude spend from llm_usage.jsonl (Ollama is free and not logged)."""
+    return jsonify(llm.usage_summary())
 
 
 @bp.route("/api/llm/test", methods=["POST"])

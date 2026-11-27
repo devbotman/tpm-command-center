@@ -149,7 +149,8 @@ def parse_spec(spec: str):
 def run_provider(jobs, provider, model, verbose=True) -> dict:
     calls: list = []
     t0 = time.perf_counter()
-    raw = scorer.score_jobs(jobs, provider=provider, model=model, verbose=verbose, calls=calls)
+    raw = scorer.score_jobs(jobs, provider=provider, model=model, verbose=verbose, calls=calls,
+                            purpose="comparison")
     wall = time.perf_counter() - t0
     in_tok = sum(c.input_tokens for c in calls)
     out_tok = sum(c.output_tokens for c in calls)

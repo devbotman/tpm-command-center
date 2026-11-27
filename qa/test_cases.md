@@ -33,6 +33,9 @@ These are the cases the [QA agent](qa-agent.md) follows. Every case needs a matc
 | LP-10 | `save_api_key` with a valid key, then an invalid one. | Only the `ANTHROPIC_API_KEY` line in `.env` changes. Settings show `api_key_set` and the last 4 characters, never the key. The invalid key is refused and `.env` is left alone. |
 | LP-11 | `/api/llm/key` from a phone (192.168.x) and from 127.0.0.1; `/api/llm/settings` from the phone. | Phone gets 403 and nothing is written. Localhost saves the key. Settings never include the key. The phone can still switch provider. Bad provider gets 400. |
 | LP-12 | Claude scoring with structured output. | The request carries a JSON schema that requires both reasons. A `{"scores": [...]}` reply is parsed and saved, including `want_reason` and salary estimates. |
+| LP-13 | Claude scoring run with enough jobs for 2+ calls, then an Ollama run. | `llm_usage.jsonl` gets one line per Claude call: purpose `scoring`, one shared `run_id`, cost > 0. No prompt text, job data or key in the file. The Ollama run writes nothing. |
+| LP-14 | `usage_summary` over hand-written lines from today, 5 days ago, earlier this month and last month, plus a malformed line. | Today / last 7 days / this month / all time totals and call counts are right. By-purpose covers this month only. The last scoring run is the newest `run_id`. Bad lines are skipped. |
+| LP-15 | `GET /api/llm/usage` after one logged call. | 200 with the same summary: totals, by-purpose and `last_scoring_run` (null when there are no scoring runs). |
 
 ## Placeholder reset (`scripts/reset_fake_scores.py`)
 

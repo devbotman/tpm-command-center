@@ -22,12 +22,19 @@ real numbers.
 import json
 import os
 import re
+import threading
 import time
+import uuid
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
 from pathlib import Path
 
 _ENV_FILE = Path(__file__).parent / ".env"
 _SETTINGS_FILE = Path(__file__).parent / "llm_settings.json"
+# One JSON line per Claude call (cost log). Local only, gitignored. Never holds
+# prompt text or the API key.
+_USAGE_FILE = Path(__file__).parent / "llm_usage.jsonl"
+_usage_lock = threading.Lock()
 
 DEFAULT_PROVIDER     = "ollama"
 DEFAULT_OLLAMA_MODEL = "llama3.1:8b"
@@ -204,9 +211,93 @@ def _call_claude(prompt: str, model: str, max_tokens: int, effort: str,
     return res
 
 
+def new_run_id() -> str:
+    """Groups the Claude calls of one scoring run in the cost log."""
+    return datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6]
+
+
+def log_usage(res: LLMResult, purpose: str = "other", run_id: str = None) -> None:
+    """Append one line for a Claude call to llm_usage.jsonl. Never raises."""
+    rec = {
+        "ts": datetime.now().isoformat(timespec="seconds"),
+        "purpose": purpose or "other",
+        "run_id": run_id,
+        "model": res.model,
+        "input_tokens": int(res.input_tokens or 0),
+        "output_tokens": int(res.output_tokens or 0),
+        "cost_usd": round(float(res.cost_usd or 0.0), 6),
+        "ok": bool(res.ok),
+        "seconds": round(float(res.seconds or 0.0), 2),
+    }
+    try:
+        line = json.dumps(rec) + "\n"
+        with _usage_lock:
+            with open(_USAGE_FILE, "a", encoding="utf-8") as f:
+                f.write(line)
+    except Exception:
+        pass
+
+
+def _read_usage() -> list:
+    out = []
+    try:
+        with open(_USAGE_FILE, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                    r["_ts"] = datetime.fromisoformat(r["ts"])
+                    r["cost_usd"] = float(r.get("cost_usd") or 0)
+                    out.append(r)
+                except (ValueError, KeyError, TypeError):
+                    continue   # skip malformed lines
+    except OSError:
+        pass
+    return out
+
+
+def usage_summary(now: datetime = None) -> dict:
+    """Claude spend for the dashboard: today, last 7 days, this month, all time,
+    this month by purpose, and the last scoring run."""
+    now = now or datetime.now()
+    rows = _read_usage()
+    day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    week0 = day0 - timedelta(days=6)
+    month0 = day0.replace(day=1)
+
+    def bucket(since):
+        sel = [r for r in rows if since is None or r["_ts"] >= since]
+        return {"cost_usd": round(sum(r["cost_usd"] for r in sel), 6), "calls": len(sel)}
+
+    by_purpose = {}
+    for r in rows:
+        if r["_ts"] >= month0:
+            b = by_purpose.setdefault(r.get("purpose") or "other", {"cost_usd": 0.0, "calls": 0})
+            b["cost_usd"] = round(b["cost_usd"] + r["cost_usd"], 6)
+            b["calls"] += 1
+
+    last_run = None
+    runs = [r for r in rows if r.get("purpose") == "scoring" and r.get("run_id")]
+    if runs:
+        rid = max(runs, key=lambda r: r["_ts"])["run_id"]
+        sel = [r for r in runs if r["run_id"] == rid]
+        last_run = {
+            "run_id": rid,
+            "ts": min(r["_ts"] for r in sel).isoformat(timespec="seconds"),
+            "calls": len(sel),
+            "tokens": sum(int(r.get("input_tokens") or 0) + int(r.get("output_tokens") or 0) for r in sel),
+            "cost_usd": round(sum(r["cost_usd"] for r in sel), 6),
+        }
+    return {
+        "today": bucket(day0), "last_7_days": bucket(week0),
+        "this_month": bucket(month0), "all_time": bucket(None),
+        "by_purpose_this_month": by_purpose, "last_scoring_run": last_run,
+    }
+
+
 def complete(prompt: str, provider: str = None, model: str = None, *,
              num_ctx: int = 8192, max_tokens: int = 8000, effort: str = "low",
-             allow_fallback: bool = None, json_schema: dict = None) -> LLMResult:
+             allow_fallback: bool = None, json_schema: dict = None,
+             purpose: str = "other", run_id: str = None) -> LLMResult:
     """
     One prompt in, one LLMResult out. Never raises: failures come back with
     ok=False and error set, so callers can count them.
@@ -230,6 +321,8 @@ def complete(prompt: str, provider: str = None, model: str = None, *,
         res = LLMResult(provider=provider, model=model, ok=False,
                         error=f"{type(e).__name__}: {e}")
     res.seconds = time.perf_counter() - t0
+    if provider == "claude":
+        log_usage(res, purpose, run_id)   # Ollama is free, so it isn't logged
 
     if not res.ok and provider == "claude" and allow_fallback:
         fb = complete(prompt, "ollama", None, num_ctx=num_ctx, allow_fallback=False)
@@ -313,7 +406,7 @@ def test_connection(provider: str = None) -> dict:
     """One tiny call with the current settings. Returns ok, seconds, error."""
     provider = provider or get_provider()
     res = complete("Reply with the single word OK.", provider, max_tokens=300,
-                   num_ctx=2048, allow_fallback=False)
+                   num_ctx=2048, allow_fallback=False, purpose="test")
     return {"ok": res.ok, "provider": res.provider, "model": res.model,
             "seconds": round(res.seconds, 2), "error": res.error,
             "reply": res.text[:40], "cost_usd": round(res.cost_usd, 6)}

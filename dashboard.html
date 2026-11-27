@@ -396,7 +396,14 @@ body.drawer-open .drawer-scrim{display:block;}
 .llm-check input{width:auto;}
 .llm-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
 #llm-test-out{font-size:13px;color:var(--text2);}
+.llm-spend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px;}
+.llm-stat{background:var(--bg3);border-radius:8px;padding:10px 12px;min-width:0;}
+.llm-stat-l{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;}
+.llm-stat-v{font-size:20px;font-weight:700;color:var(--text);margin-top:2px;font-variant-numeric:tabular-nums;}
+.llm-stat-s{font-size:12px;color:var(--text2);}
+.llm-purpose{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text2);margin-top:6px;}
 @media (max-width:820px){
+  .llm-spend{grid-template-columns:repeat(2,minmax(0,1fr));}
   .llm-opts{grid-template-columns:1fr;}
   .llm-key-row{flex-direction:column;}
   .llm-actions .btn{flex:1;}
@@ -1191,6 +1198,19 @@ body.drawer-open .drawer-scrim{display:block;}
     <div class="card-hd">Ollama</div>
     <div class="field" style="margin:0"><label>Model</label><select id="llm-ollama-model"></select>
     <div class="llm-note" id="llm-ollama-note"></div></div>
+  </div>
+
+  <div class="card mb" id="llm-spend-card">
+    <div class="card-hd">Spend</div>
+    <div class="llm-spend">
+      <div class="llm-stat"><div class="llm-stat-l">Today</div><div class="llm-stat-v" id="llm-sp-today">—</div><div class="llm-stat-s" id="llm-sp-today-n"></div></div>
+      <div class="llm-stat"><div class="llm-stat-l">Last 7 days</div><div class="llm-stat-v" id="llm-sp-week">—</div><div class="llm-stat-s" id="llm-sp-week-n"></div></div>
+      <div class="llm-stat"><div class="llm-stat-l">This month</div><div class="llm-stat-v" id="llm-sp-month">—</div><div class="llm-stat-s" id="llm-sp-month-n"></div></div>
+      <div class="llm-stat"><div class="llm-stat-l">All time</div><div class="llm-stat-v" id="llm-sp-all">—</div><div class="llm-stat-s" id="llm-sp-all-n"></div></div>
+    </div>
+    <div class="llm-note" id="llm-sp-run"></div>
+    <div class="llm-purpose" id="llm-sp-purpose"></div>
+    <div class="llm-note">Claude calls only (Ollama is free). Estimated from token counts and list prices; your bill is in the Anthropic Console.</div>
   </div>
 
   <div class="llm-actions">
@@ -3723,6 +3743,27 @@ async function loadLlmSettings() {
     llmRender(s);
     llmLoadOllamaModels(s.ollama_model);
   } catch { notify('Could not load AI model settings', 'error'); }
+  loadLlmUsage();
+}
+function llmMoney(v) { v = Number(v)||0; if (v > 0 && v < 0.0001) return '<$0.0001'; return '$' + (v < 1 ? v.toFixed(4) : v.toFixed(2)); }
+async function loadLlmUsage() {
+  try {
+    const u = await (await fetch(`${API}/api/llm/usage`)).json();
+    const calls = n => `${n} call${n===1?'':'s'}`;
+    [['today','today'],['week','last_7_days'],['month','this_month'],['all','all_time']].forEach(([id,k]) => {
+      document.getElementById('llm-sp-'+id).textContent = llmMoney(u[k].cost_usd);
+      document.getElementById('llm-sp-'+id+'-n').textContent = calls(u[k].calls);
+    });
+    const r = u.last_scoring_run;
+    document.getElementById('llm-sp-run').textContent = r
+      ? `Last scoring run: ${llmMoney(r.cost_usd)}, ${calls(r.calls)}, ${new Date(r.ts).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}`
+      : 'No Claude scoring runs yet.';
+    const names = {scoring:'Scoring', deep_eval:'Deep evals', comparison:'Comparisons', test:'Connection tests', other:'Other'};
+    const bp = Object.entries(u.by_purpose_this_month||{}).sort((a,b)=>b[1].cost_usd-a[1].cost_usd);
+    const el = document.getElementById('llm-sp-purpose');
+    el.textContent = '';
+    bp.forEach(([p,v]) => { const s = document.createElement('span'); s.textContent = `${names[p]||p}: ${llmMoney(v.cost_usd)}`; el.appendChild(s); });
+  } catch { document.getElementById('llm-sp-run').textContent = 'Could not load spend.'; }
 }
 async function llmSave() {
   const p = document.querySelector('input[name="llm-provider"]:checked')?.value || 'ollama';

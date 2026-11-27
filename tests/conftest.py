@@ -65,6 +65,13 @@ class FakeOllama(types.ModuleType):
         return {"message": {"content": self.handler(kwargs, ids)}}
 
 
+@pytest.fixture(autouse=True)
+def _no_real_usage_log(tmp_path, monkeypatch):
+    """No test ever writes to the real llm_usage.jsonl cost log."""
+    import llm
+    monkeypatch.setattr(llm, "_USAGE_FILE", tmp_path / "llm_usage.jsonl")
+
+
 @pytest.fixture
 def fake_ollama(monkeypatch):
     def install(handler):
@@ -87,6 +94,7 @@ def scorer_env(tmp_path, monkeypatch):
     import llm
     monkeypatch.setattr(llm, "_ENV_FILE", tmp_path / "no.env")
     monkeypatch.setattr(llm, "_SETTINGS_FILE", tmp_path / "llm_settings.json")
+    monkeypatch.setattr(llm, "_USAGE_FILE", tmp_path / "llm_usage.jsonl")
     monkeypatch.setattr(llm, "_client", None)
     for k in ("TPM_LLM_PROVIDER", "TPM_LLM_FALLBACK", "TPM_OLLAMA_MODEL",
               "TPM_CLAUDE_MODEL", "ANTHROPIC_API_KEY"):

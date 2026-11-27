@@ -29,6 +29,7 @@ Requires ANTHROPIC_API_KEY in C:\\TPM\\.env or the environment.
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 import llm
@@ -148,12 +149,28 @@ def run_deep_eval(job: dict, resume_text: str, comp_context: dict, model: str = 
     client = anthropic.Anthropic(api_key=api_key)
     # max_tokens covers thinking as well as the answer on current models, so
     # leave room; effort "medium" keeps a single eval to a few seconds.
-    resp = client.messages.create(
-        model=model,
-        max_tokens=16000,
-        output_config={"effort": "medium"},
-        messages=[{"role": "user", "content": prompt}],
-    )
+    t0 = time.perf_counter()
+    try:
+        resp = client.messages.create(
+            model=model,
+            max_tokens=16000,
+            output_config={"effort": "medium"},
+            messages=[{"role": "user", "content": prompt}],
+        )
+    except Exception as e:
+        llm.log_usage(llm.LLMResult(provider="claude", model=model, ok=False,
+                                    error=type(e).__name__, seconds=time.perf_counter() - t0),
+                      "deep_eval")
+        raise
+    u = resp.usage
+    in_tok = (u.input_tokens or 0) + (getattr(u, "cache_read_input_tokens", 0) or 0) \
+        + (getattr(u, "cache_creation_input_tokens", 0) or 0)
+    out_tok = u.output_tokens or 0
+    llm.log_usage(llm.LLMResult(provider="claude", model=model, ok=resp.stop_reason != "refusal",
+                                input_tokens=in_tok, output_tokens=out_tok,
+                                cost_usd=llm.cost_usd(model, in_tok, out_tok),
+                                seconds=time.perf_counter() - t0),
+                  "deep_eval")
     if resp.stop_reason == "refusal":
         raise ValueError("Deep eval: Claude declined this request")
     raw = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
