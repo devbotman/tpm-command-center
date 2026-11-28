@@ -68,6 +68,8 @@ job_search:
   active_days: 30               # untouched jobs posted longer ago than this move to Archive (never scored)
   archive_days: 360             # untouched jobs posted longer ago than this are purged
   fresh_hours: 48               # jobs posted within this window get a "Fresh" badge and sort first
+  direct_retry_days: 7          # board jobs with no company posting found are looked up again after this many days
+  direct_fail_cap: 3            # a careers site that fails this many times in a row is paused until the next run
   salary_target_min: 150000
   salary_target_max: 200000
 

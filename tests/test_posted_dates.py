@@ -28,6 +28,10 @@ EXTRA_COLUMNS = [
     ("last_seen", "TEXT"), ("reposted_from", "INTEGER"), ("repost_count", "INTEGER DEFAULT 0"),
     ("work_type", "TEXT"), ("level", "TEXT"), ("team", "TEXT"), ("posted_date", "TEXT"),
     ("job_id", "TEXT"), ("direct_url", "TEXT"), ("date_checked", "TEXT"),
+    # Apply direct columns (lifecycle.ensure_columns, docs/specs/direct_apply.md)
+    ("direct_source", "TEXT"), ("direct_checked", "TEXT"), ("alt_urls", "TEXT"),
+    ("board_description", "TEXT"), ("board_posted_date", "TEXT"),
+    ("board_salary_raw", "TEXT"), ("score_stale", "INTEGER"),
 ]
 
 

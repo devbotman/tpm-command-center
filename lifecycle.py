@@ -222,12 +222,18 @@ def freshness(row: dict, scrapes: set | None = None, today: date | None = None) 
 # ── Schema ────────────────────────────────────────────────────────────────────
 
 def ensure_columns(con: sqlite3.Connection) -> None:
-    """Add last_seen / reposted_from / repost_count if missing, backfill last_seen."""
+    """Add the lifecycle and apply-direct columns if missing (idempotent), backfill last_seen."""
     cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
     added = False
     for name, decl in (("last_seen", "TEXT"), ("reposted_from", "INTEGER"),
                        ("repost_count", "INTEGER DEFAULT 0"), ("posted_date", "TEXT"),
-                       ("date_checked", "TEXT")):
+                       ("date_checked", "TEXT"),
+                       # Apply direct (docs/specs/direct_apply.md): the company's
+                       # own posting, and the board's version kept alongside.
+                       ("direct_url", "TEXT"), ("direct_source", "TEXT"),
+                       ("direct_checked", "TEXT"), ("alt_urls", "TEXT"),
+                       ("board_description", "TEXT"), ("board_posted_date", "TEXT"),
+                       ("board_salary_raw", "TEXT"), ("score_stale", "INTEGER")):
         if name not in cols:
             con.execute(f"ALTER TABLE jobs ADD COLUMN {name} {decl}")
             added = True
@@ -249,6 +255,39 @@ def ensure_columns(con: sqlite3.Connection) -> None:
             if norm and norm != raw:
                 con.execute("UPDATE jobs SET posted_date=? WHERE id=?", (norm, jid))
     con.commit()
+
+
+def parse_alt_urls(value) -> list[dict]:
+    """jobs.alt_urls (a JSON list of {"url", "source"}) as a list. Other
+    postings of the same job (docs/specs/direct_apply.md, R4). Accepts a list,
+    plain URL strings and junk (-> [])."""
+    import json
+    if not value:
+        return []
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return []
+    out = []
+    for a in value if isinstance(value, list) else []:
+        if isinstance(a, str) and a:
+            out.append({"url": a, "source": ""})
+        elif isinstance(a, dict) and a.get("url"):
+            out.append({"url": a["url"], "source": a.get("source") or ""})
+    return out
+
+
+def merge_alt_urls(*values) -> str | None:
+    """Union of alt_urls values (by url, first one wins), as JSON; None if empty."""
+    import json
+    seen, out = set(), []
+    for v in values:
+        for a in parse_alt_urls(v):
+            if a["url"] not in seen:
+                seen.add(a["url"])
+                out.append(a)
+    return json.dumps(out) if out else None
 
 
 def touch_seen(con: sqlite3.Connection, url: str = "", today: str | None = None,

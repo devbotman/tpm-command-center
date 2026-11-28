@@ -304,6 +304,15 @@ textarea.edit-box{font-family:var(--mono);font-size:12px;line-height:1.8;min-hei
 .pr-acts .lnk.rm:hover{color:var(--red);background:var(--red-dim);border-color:transparent;}
 .next-step{border:1px solid var(--accent);color:#fff;background:var(--accent);border-radius:999px;padding:5px 13px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
 .next-step:hover{filter:brightness(0.92);}
+/* Apply direct (docs/specs/direct_apply.md R5): the company posting is the main action */
+.pr-acts .lnk.apply-direct{border-color:var(--accent);color:var(--accent);font-weight:600;max-width:100%;min-width:0;}
+.pr-acts .lnk.apply-direct span{overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.pr-acts .lnk.board-link{border-color:transparent;background:none;color:var(--text3);padding:4px 6px;}
+.pr-line .direct-ok{color:var(--green);font-weight:600;}
+#pv-direct-note{font-size:12px;color:var(--green);font-weight:600;text-align:center;margin:-4px 0 6px;}
+#pv-url-board{display:block;text-align:center;font-size:12px;margin-bottom:12px;}
+.jd-full .jd-text{font-size:12.5px;color:var(--text2);line-height:1.65;margin-top:8px;}
+.jd-full .jd-text p{margin:0 0 8px;}
 .more-btn{display:block;width:100%;margin:4px 0 20px;}
 .panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);position:sticky;top:12px;}
 .panel section{padding:12px 14px;border-bottom:1px solid var(--border);}
@@ -394,6 +403,7 @@ body.drawer-open .drawer-scrim{display:block;}
   .pr-top{flex-wrap:wrap;}
   .pr-acts{margin-left:0;width:100%;gap:8px;}
   .pr-acts .next-step{margin-left:auto;}
+  .pr-acts .lnk.apply-direct{flex:1 1 100%;justify-content:center;}
   .fw-bar{width:40px;}
   #job-preview.drawer{width:100vw;padding:16px;}
 }
@@ -896,9 +906,11 @@ body.drawer-open .drawer-scrim{display:block;}
       </div>
       <div id="pv-score" style="background:var(--bg3);border-radius:var(--r);padding:10px 12px;margin-bottom:14px;"></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="pv-tags"></div>
-      <a id="pv-url" href="#" target="_blank" class="btn btn-p btn-sm" style="display:block;text-align:center;margin-bottom:12px;text-decoration:none;">
+      <a id="pv-url" href="#" target="_blank" rel="noopener" class="btn btn-p btn-sm" style="display:block;text-align:center;margin-bottom:12px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
         Open full job posting ↗
       </a>
+      <div id="pv-direct-note" style="display:none"></div>
+      <a id="pv-url-board" class="lnk" href="#" target="_blank" rel="noopener" style="display:none"></a>
       <div style="display:flex;gap:8px;margin-bottom:12px;">
         <button class="btn btn-g btn-sm" style="flex:1" onclick="tailorFromPreview()">Tailor resume</button>
         <button class="btn btn-g btn-sm" style="flex:1" onclick="prepFromPreview()">Interview prep</button>
@@ -912,7 +924,8 @@ body.drawer-open .drawer-scrim{display:block;}
       <div class="sep"></div>
       <div class="card-hd" style="display:flex;align-items:center;gap:8px">The job in brief <button class="lnk" id="pv-resum" style="margin-left:auto;font-size:11px;text-transform:none;letter-spacing:0;font-weight:500" onclick="loadJobSummary(currentPreviewJob,true)">Redo summary</button></div>
       <div id="pv-brief" class="jd-brief"></div>
-      <details class="jd-full"><summary>Full posting text</summary><div id="pv-desc"></div></details>
+      <details class="jd-full"><summary id="pv-desc-sum">Full posting text</summary><div id="pv-desc"></div></details>
+      <details class="jd-full" id="pv-board-wrap" style="display:none"><summary id="pv-board-sum">Board version</summary><div id="pv-board-desc" class="jd-text"></div></details>
       <div class="sep"></div>
       <div class="card-hd">Notes</div>
       <textarea id="pv-notes" rows="3" style="font-size:12px;" placeholder="Add notes..." oninput="saveNotes()"></textarea>
@@ -1550,7 +1563,7 @@ async function loadInbox() {
           <div style="font-size:10px;color:var(--text3)">${esc(j.location||'')} ${j.fit_score?`· Fit ${j.fit_score} / Want ${j.want_score}`:j.score?`· Score ${j.score}`:''}</div>
         </div>
         <button class="btn btn-p btn-xs" onclick="updateJobStatus(${j.id},'applied');this.closest('.flex').remove()">Applied</button>
-        ${j.url?`<a href="${esc(j.direct_url||j.url)}" target="_blank" class="btn btn-g btn-xs">↗</a>`:''}
+        ${j.url?`<a href="${esc(j.direct_url||j.url)}" target="_blank" rel="noopener" class="btn btn-g btn-xs" title="${j.direct_url?'Apply on '+esc(coName(j.company))+' careers':'Job posting'}">${j.direct_url?'✓↗':'↗'}</a>`:''}
       </div>`).join('') : '<div class="empty-state" style="padding:12px 0;font-size:12px">Nothing new to review</div>';
 
     const quietCount = document.getElementById('inbox-quiet-count');
@@ -2279,9 +2292,35 @@ const PI = {
 
 const NEXT_STEP = {new:['applied','Mark applied'], applied:['interview','Got an interview'], interview:['offer','Got an offer']};
 
+// ── Apply direct (docs/specs/direct_apply.md R5) ──
+function boardName(url, source){
+  const s = ((source||'') + ' ' + (url||'')).toLowerCase();
+  for(const [k, n] of [['linkedin','LinkedIn'],['builtin','BuiltIn'],['indeed','Indeed'],['glassdoor','Glassdoor'],['dice','Dice'],['wellfound','Wellfound'],['ziprecruiter','ZipRecruiter']]) if(s.includes(k)) return n;
+  try { return new URL(url).hostname.replace(/^www\./,''); } catch(e) { return 'the board'; }
+}
+function altUrls(j){
+  let a = j.alt_urls;
+  try { if(typeof a === 'string') a = JSON.parse(a); } catch(e) { a = []; }
+  return Array.isArray(a) ? a.map(x => typeof x === 'string' ? {url:x, source:''} : x).filter(x => x && x.url) : [];
+}
+// null unless the company's own posting is linked. boards: where else the job is listed.
+function directInfo(j){
+  if(!j || !j.direct_url) return null;
+  const boards = [], seen = new Set([j.direct_url]);
+  const add = (url, src) => { if(url && !seen.has(url)){ seen.add(url); boards.push({url, name: boardName(url, src)}); } };
+  add(j.url, j.source);
+  altUrls(j).forEach(a => add(a.url, a.source));
+  return {url: j.direct_url, boards};
+}
+function directNote(di){
+  const names = [...new Set(di.boards.map(b => b.name))];
+  return 'Company posting ✓' + (names.length ? ' · also on ' + names.join(', ') : '');
+}
+
 function jobCardHTML(j){
   const vd = verdict(j);
   const open = j.direct_url || j.url;
+  const di = directInfo(j);
   const sep = '<span class="dot">·</span>';
   const bits = [];
   const boston = locScore(j) === 3;
@@ -2290,6 +2329,7 @@ function jobCardHTML(j){
   if(j.salary_raw) bits.push(j.salary_estimated ? `<span class="warn" title="Estimated by the LLM, not from the posting">${esc(j.salary_raw.replace(/^~+/,'').replace(/\s*\(est\.?\)\s*$/i,''))} (LLM estimate)</span>` : esc(j.salary_raw));
   else bits.push('<span class="muted">No salary listed</span>');
   if(j.level) bits.push(esc(j.level));
+  if(di) bits.push(`<span class="direct-ok" title="The company's own posting, verified">${esc(directNote(di))}</span>`);
   bits.push(`<span class="muted">scraped ${esc(fmtDate(j.found_date))}${j.source?' via '+esc(j.source):''}</span>`);
   const quiet = j.status_changed_date ? Math.floor((Date.now() - new Date(j.status_changed_date))/86400000) : null;
   if(quiet !== null && quiet > 14 && j.status === 'applied') bits.push(`<span class="warn">no reply in ${quiet} days</span>`);
@@ -2337,7 +2377,8 @@ function jobCardHTML(j){
         <button class="lnk" onclick="openPreviewById(${j.id})">${PI.doc}Details</button>
         <button class="lnk" onclick="jobAction(${j.id},'tailor')">${PI.pen}Tailor</button>
         <button class="lnk" onclick="jobAction(${j.id},'prep')">${PI.chat}Prep</button>
-        ${open?`<a class="lnk" href="${esc(open)}" target="_blank" rel="noopener" title="${j.direct_url?'Verified company posting':'Job posting'}">${PI.out}Posting${j.direct_url?' ✓':''}</a>`:''}
+        ${di ? `<a class="lnk apply-direct" href="${esc(di.url)}" target="_blank" rel="noopener" title="Verified company posting">${PI.out}<span>Apply on ${esc(coName(j.company))} careers</span></a>${di.boards.length?`<a class="lnk board-link" href="${esc(di.boards[0].url)}" target="_blank" rel="noopener">View on ${esc(di.boards[0].name)}</a>`:''}`
+          : open ? `<a class="lnk" href="${esc(open)}" target="_blank" rel="noopener" title="Job posting">${PI.out}Posting</a>` : ''}
         <button class="lnk rm" onclick="deleteJob(${j.id})">Remove</button>
         ${nx?`<button class="next-step" onclick="updateJobStatus(${j.id},'${nx[0]}')">${nx[1]}</button>`:''}
       </span>
@@ -2505,12 +2546,29 @@ function _openPreviewBase(job) {
   if(job.salary_raw) tags.push(`<span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--green-dim);color:var(--green)">${esc(job.salary_raw)}</span>`);
   if(job.posted_date) tags.push(`<span style="font-size:11px;padding:3px 10px;border-radius:20px;background:var(--bg4);color:var(--text3)">Posted ${esc(job.posted_date)}</span>`);
   document.getElementById('pv-tags').innerHTML = tags.join('');
-  // URL
+  // URL: the company's own posting is the main button when it's verified (direct_apply.md R5)
   const pvUrl = document.getElementById('pv-url');
-  if(job.url){ pvUrl.href=job.url; pvUrl.style.display='block'; }
+  const di = directInfo(job);
+  const open = job.direct_url || job.url;
+  if(open){ pvUrl.href=open; pvUrl.style.display='block'; pvUrl.textContent = di ? `Apply on ${coName(job.company)} careers ↗` : 'Open full job posting ↗'; }
   else { pvUrl.style.display='none'; }
-  // Description
+  const pvNote = document.getElementById('pv-direct-note');
+  const pvBoard = document.getElementById('pv-url-board');
+  pvNote.style.display = di ? 'block' : 'none';
+  pvNote.textContent = di ? directNote(di) : '';
+  if(di && di.boards.length){ pvBoard.href = di.boards[0].url; pvBoard.textContent = `View on ${di.boards[0].name} ↗`; pvBoard.style.display = 'block'; }
+  else pvBoard.style.display = 'none';
+  // Description: the company's text first, the board's version collapsed below it
   document.getElementById('pv-desc').innerHTML = readableParagraphs(job.description) || '<p>No description was scraped. Use "Open full job posting".</p>';
+  document.getElementById('pv-desc-sum').textContent = di ? 'Full posting text (company posting)' : 'Full posting text';
+  const boardWrap = document.getElementById('pv-board-wrap');
+  const boardDesc = di && (job.board_description||'').trim() && job.board_description !== job.description;
+  boardWrap.style.display = boardDesc ? '' : 'none';
+  boardWrap.open = false;
+  if(boardDesc){
+    document.getElementById('pv-board-sum').textContent = `${di.boards.length ? di.boards[0].name : 'Board'} version`;
+    document.getElementById('pv-board-desc').innerHTML = readableParagraphs(job.board_description) || `<p>${esc(job.board_description)}</p>`;
+  }
   document.querySelector('.jd-full').open = false;
   loadJobSummary(job, false);
   // Notes
@@ -2813,6 +2871,7 @@ function renderAppsTable(jobs) {
       const locColor = isMAMatch ? 'var(--green)' : 'var(--text3)';
       const locIcon  = locLower.includes('remote') ? '⟳ ' : locLower.includes('ma') || locLower.includes('boston') ? '★ ' : '';
       const openUrl = j.direct_url || j.url;
+      const tdi = directInfo(j);
       return `<tr style="cursor:pointer;${isSelected?'background:var(--accent-glow);':''}" onclick="openPreviewById(${j.id})">
         <td>
           <strong style="font-size:13px">${coName(j.company)}</strong>
@@ -2840,7 +2899,8 @@ function renderAppsTable(jobs) {
         </td>
         <td onclick="event.stopPropagation()">
           <div class="flex gap6">
-            ${openUrl ? `<a href="${esc(openUrl)}" target="_blank" class="btn btn-p btn-xs" title="${j.direct_url ? 'Open verified company posting' : 'Open job posting'}">${j.direct_url ? '✓↗' : '↗'}</a>` : ''}
+            ${openUrl ? `<a href="${esc(openUrl)}" target="_blank" rel="noopener" class="btn btn-p btn-xs" title="${j.direct_url ? 'Apply on '+esc(coName(j.company))+' careers (verified company posting)' : 'Open job posting'}">${j.direct_url ? '✓↗' : '↗'}</a>` : ''}
+            ${tdi && tdi.boards.length ? `<a href="${esc(tdi.boards[0].url)}" target="_blank" rel="noopener" class="btn btn-g btn-xs" title="View on ${esc(tdi.boards[0].name)}">${esc(tdi.boards[0].name)}</a>` : ''}
             <a href="https://www.google.com/search?q=${encodeURIComponent(j.company + ' ' + j.title)}" target="_blank" class="btn btn-g btn-xs" title="Google this role + company">🔍</a>
             <button class="btn btn-danger btn-xs" onclick="deleteJob(${j.id})">×</button>
           </div>

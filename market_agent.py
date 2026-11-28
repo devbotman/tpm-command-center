@@ -305,8 +305,20 @@ def analyze_trends_over_time() -> dict:
 
 
 def analyze_sources(jobs: list[dict]) -> dict:
-    """Which sources are producing the most jobs."""
-    sources = Counter(_s(j.get("source")) or "unknown" for j in jobs)
+    """Which sources are producing the most jobs.
+
+    A merged job (docs/specs/direct_apply.md R7) counts once for every source
+    it was found on: its own source plus the sources in alt_urls. Two rows
+    linked through alt_urls are the same job, so a source counts it once."""
+    from lifecycle import parse_alt_urls
+    groups: dict[str, set] = {}
+    for j in jobs:
+        alts = parse_alt_urls(j.get("alt_urls"))
+        urls = [u for u in [_s(j.get("url"))] + [a["url"] for a in alts] if u]
+        job_key = min(urls) if urls else f"id:{j.get('id')}"
+        for src in {_s(j.get("source")) or "unknown"} | {a.get("source") or "unknown" for a in alts}:
+            groups.setdefault(src, set()).add(job_key)
+    sources = Counter({src: len(keys) for src, keys in groups.items()})
     return dict(sources.most_common())
 
 

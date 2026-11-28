@@ -163,13 +163,18 @@ def main():
     except Exception as e:
         print(f"  ATS scraper error: {e}")
 
-    # Step 6.6: Resolve LinkedIn jobs to their company ATS listing (verifies
-    # the role is real and backfills salary when the company's own posting
-    # states one but the LinkedIn card didn't show it)
-    print("\n  Step 6.6: Resolving LinkedIn jobs to company ATS...\n")
+    # Step 6.6: Apply direct (docs/specs/direct_apply.md). Board jobs from every
+    # board source (LinkedIn, BuiltIn and other aggregators), Active and Kept
+    # only, are matched to the company's own posting and verified (R1, R2).
+    # Untouched rows take the company's details, with the board's versions
+    # kept (R3); touched rows only get the link. Jobs with no match are
+    # retried after direct_retry_days. Then rows that are the same posting as
+    # a company-ATS row are merged or linked (R4), after a backup of jobs.db
+    # (only when there is something to merge).
+    print("\n  Step 6.6: Apply direct: matching board jobs to company postings...\n")
     try:
-        from resolve_direct import verify_linkedin_jobs
-        verify_linkedin_jobs(limit=50 if args.fast else 150, verbose=True)
+        from resolve_direct import resolve_board_jobs
+        resolve_board_jobs(limit=50 if args.fast else 150, apply=True, verbose=True)
     except Exception as e:
         print(f"  Resolve error: {e}")
 

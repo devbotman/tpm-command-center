@@ -71,6 +71,11 @@ ACTIVE_DAYS         = int(_js.get("active_days", 30) or 30)
 ARCHIVE_DAYS        = int(_js.get("archive_days", 360) or 360)
 # Applications should go out within this many hours of a job being posted.
 FRESH_HOURS         = int(_js.get("fresh_hours", 48) or 48)
+# Apply direct (docs/specs/direct_apply.md, resolve_direct.py): a board job
+# with no company posting found is looked up again after DIRECT_RETRY_DAYS;
+# a site that fails DIRECT_FAIL_CAP times in a row is paused for the run.
+DIRECT_RETRY_DAYS   = int(_js.get("direct_retry_days", 7) or 7)
+DIRECT_FAIL_CAP     = int(_js.get("direct_fail_cap", 3) or 3)
 SALARY_TARGET_MIN   = _js.get("salary_target_min", 150000)
 SALARY_TARGET_MAX   = _js.get("salary_target_max", 200000)
 TARGET_COMPANIES    = _js.get("target_companies", [])

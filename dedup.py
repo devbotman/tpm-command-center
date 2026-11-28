@@ -86,6 +86,25 @@ def get_db():
     return con
 
 
+def _carry_direct(keep: dict, removed: list[dict]) -> dict:
+    """Apply direct fields (docs/specs/direct_apply.md R4) to carry from rows
+    about to be deleted onto the kept row: direct_url with its direct_source
+    when the kept row has no company link, and the union of alt_urls."""
+    from lifecycle import merge_alt_urls
+    out = {}
+    if not keep.get("direct_url"):
+        for r in removed:
+            if r.get("direct_url"):
+                out["direct_url"] = r["direct_url"]
+                out["direct_source"] = r.get("direct_source")
+                break
+    if any(r.get("alt_urls") for r in removed):
+        merged = merge_alt_urls(keep.get("alt_urls"), *[r.get("alt_urls") for r in removed])
+        if merged and merged != keep.get("alt_urls"):
+            out["alt_urls"] = merged
+    return out
+
+
 def find_duplicates(con: sqlite3.Connection, today=None) -> list[dict]:
     """
     Return list of duplicate groups.
@@ -106,7 +125,8 @@ def find_duplicates(con: sqlite3.Connection, today=None) -> list[dict]:
     cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
     want = ["id", "company", "title", "source", "score", "description", "url", "found_date",
             "last_seen", "posted_date", "status", "notes", "status_changed_date", "reposted_from",
-            "repost_count", "salary_min", "salary_max", "salary_raw"]
+            "repost_count", "salary_min", "salary_max", "salary_raw",
+            "direct_url", "direct_source", "alt_urls"]
     rows = con.execute(
         f"SELECT {', '.join(c for c in want if c in cols)} FROM jobs ORDER BY company, title"
     ).fetchall()
@@ -155,7 +175,11 @@ def find_duplicates(con: sqlite3.Connection, today=None) -> list[dict]:
                 duplicates.append({
                     "company": keep["company"], "title": keep["title"],
                     "keep_id": recent_kept[0]["id"], "keep_source": recent_kept[0].get("source", ""),
-                    "delete_ids": delete_ids, "migrate": {}, "repost_of": None,
+                    "delete_ids": delete_ids,
+                    # Only the company link carries over to the touched row
+                    # (docs/specs/direct_apply.md R3/R4); nothing else of it changes.
+                    "migrate": _carry_direct(recent_kept[0], active),
+                    "repost_of": None,
                     "count": len(group),
                 })
             continue
@@ -173,12 +197,16 @@ def find_duplicates(con: sqlite3.Connection, today=None) -> list[dict]:
             migrate["repost_count"] = max((r.get("repost_count") or 0) for r in earlier) + 1
 
         # Migrate richer fields from rows about to be deleted onto the kept row
+        # (and, below, the company link: direct_url, direct_source, alt_urls)
         for field in ("salary_min", "salary_max", "salary_raw", "description"):
             if not keep.get(field):
                 for r in active[1:]:
                     if r.get(field):
                         migrate[field] = r[field]
                         break
+
+        if delete_ids:
+            migrate.update(_carry_direct(keep, active[1:]))
 
         if not delete_ids and not migrate:
             continue

@@ -382,7 +382,7 @@ def _rows_to_list(rows):
 def score_new_jobs(limit: int = 50, score_all: bool = False,
                    fetch_descriptions: bool = True, verbose: bool = True) -> list[dict]:
     """
-    Score unscored new jobs. Returns sorted digest list.
+    Score unscored new jobs, and re-score ones marked score_stale. Returns sorted digest list.
 
     Args:
         limit:              Max jobs to score per run (default 50)
@@ -394,7 +394,11 @@ def score_new_jobs(limit: int = 50, score_all: bool = False,
     if score_all:
         query = "SELECT * FROM jobs WHERE status='new' AND {active} ORDER BY {agedate} DESC, found_date DESC LIMIT ?"
     else:
-        query = "SELECT * FROM jobs WHERE status='new' AND score IS NULL AND {active} ORDER BY {agedate} DESC, found_date DESC LIMIT ?"
+        # score_stale=1: the description changed (the company's own posting was
+        # merged in, docs/specs/direct_apply.md R6). The old score stays until
+        # the new one is saved.
+        query = ("SELECT * FROM jobs WHERE status='new' AND (score IS NULL OR COALESCE(score_stale, 0) = 1) "
+                 "AND {active} ORDER BY {agedate} DESC, found_date DESC LIMIT ?")
 
     # Archived jobs (untouched, not seen for ACTIVE_DAYS) are never scored.
     # See lifecycle.py and docs/specs/job_lifecycle.md (R5).
@@ -525,14 +529,14 @@ def score_new_jobs(limit: int = 50, score_all: bool = False,
         if item["est_salary_min"] and item["est_salary_max"]:
             con.execute(
                 "UPDATE jobs SET score=?, fit_score=?, want_score=?, salary_min=?, salary_max=?, "
-                "salary_raw=?, salary_estimated=1 WHERE id=?",
+                "salary_raw=?, salary_estimated=1, score_stale=0 WHERE id=?",
                 (item["score"], item["fit_score"], item["want_score"],
                  item["est_salary_min"], item["est_salary_max"],
                  f"~${item['est_salary_min']//1000}k-${item['est_salary_max']//1000}k (est.)",
                  item["id"])
             )
         else:
-            con.execute("UPDATE jobs SET score=?, fit_score=?, want_score=? WHERE id=?",
+            con.execute("UPDATE jobs SET score=?, fit_score=?, want_score=?, score_stale=0 WHERE id=?",
                         (item["score"], item["fit_score"], item["want_score"], item["id"]))
     con.commit()
     con.close()
