@@ -231,6 +231,7 @@ def ensure_columns(con: sqlite3.Connection) -> None:
                        # Apply direct (docs/specs/direct_apply.md): the company's
                        # own posting, and the board's version kept alongside.
                        ("direct_url", "TEXT"), ("direct_source", "TEXT"),
+                       ("company_checked", "TEXT"), ("board_company", "TEXT"),
                        ("direct_checked", "TEXT"), ("alt_urls", "TEXT"),
                        ("board_description", "TEXT"), ("board_posted_date", "TEXT"),
                        ("board_salary_raw", "TEXT"), ("score_stale", "INTEGER")):

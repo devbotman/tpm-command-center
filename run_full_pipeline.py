@@ -109,6 +109,14 @@ def main():
     except Exception as e:
         print(f"  Healer error: {e}")
 
+    # Step 3.9: Drop web addresses glued onto BuiltIn company names
+    # ("Clutch Withclutchcom") before dedup compares companies. No network.
+    try:
+        from describe import clean_squashed_company_names
+        clean_squashed_company_names(apply=True, verbose=True)
+    except Exception as e:
+        print(f"  Company name cleanup error: {e}")
+
     # Step 4: Deduplication (always runs — fast, no external deps)
     print("\n  Step 4: Deduplicating jobs...\n")
     try:
@@ -162,6 +170,19 @@ def main():
                 print(f"    {'ATS discovery TOTAL':24s} {disc_total:4d} new")
     except Exception as e:
         print(f"  ATS scraper error: {e}")
+
+    # Step 6.55: BuiltIn company check. BuiltIn's search cards sometimes show
+    # the wrong company or glue the web address on ("Clutch Withclutchcom").
+    # Each job page names the real employer; untouched jobs get that name
+    # before Step 6.6 looks for the company's own posting. Pages are read
+    # slowly so BuiltIn doesn't block the run.
+    print("\n  Step 6.55: Checking company names on BuiltIn jobs...\n")
+    try:
+        from describe import clean_squashed_company_names, verify_board_companies
+        clean_squashed_company_names(apply=True, verbose=True)
+        verify_board_companies(limit=60, apply=True, verbose=True)
+    except Exception as e:
+        print(f"  Company check error: {e}")
 
     # Step 6.6: Apply direct (docs/specs/direct_apply.md). Board jobs from every
     # board source (LinkedIn, BuiltIn and other aggregators), Active and Kept

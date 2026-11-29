@@ -514,6 +514,9 @@ def _get(url: str, **kw) -> tuple[int, str, str] | None:
     if host in _RUN.paused:
         _RUN.incomplete = True
         return None
+    if "builtin" in host or "linkedin.com" in host:
+        from describe import host_pace
+        host_pace(url)  # job boards block bursts; company ATS APIs are not paced
     status, body, final = _fetch(url, **kw)
     if status == 0 or status in (403, 429) or status >= 500 or (status == 200 and _is_block(body)):
         _RUN.fails[host] = _RUN.fails.get(host, 0) + 1

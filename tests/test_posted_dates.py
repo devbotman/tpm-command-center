@@ -32,6 +32,8 @@ EXTRA_COLUMNS = [
     ("direct_source", "TEXT"), ("direct_checked", "TEXT"), ("alt_urls", "TEXT"),
     ("board_description", "TEXT"), ("board_posted_date", "TEXT"),
     ("board_salary_raw", "TEXT"), ("score_stale", "INTEGER"),
+    # BuiltIn company check (describe.verify_board_companies)
+    ("company_checked", "TEXT"), ("board_company", "TEXT"),
 ]
 
 

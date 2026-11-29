@@ -450,6 +450,206 @@ def greenhouse_posted_date(url: str) -> str:
     return normalize_date(str(raw)[:10]) if raw else ""
 
 
+# ── Pacing: job boards block bursts of page reads ───────────────────────────
+# BuiltIn answers "429 Too Many Requests" or a Cloudflare check page after a few
+# dozen quick reads, so reads from the same board are spaced out.
+PACE_SECONDS = {"builtin": 5.0, "linkedin.com": 3.0}
+DEFAULT_PACE = 0.3
+_last_hit: dict = {}
+
+
+def host_pace(url: str) -> None:
+    """Sleep so reads from one board are at least its PACE_SECONDS apart."""
+    from urllib.parse import urlparse
+    host = urlparse(url or "").netloc.lower()
+    gap = next((v for k, v in PACE_SECONDS.items() if k in host), DEFAULT_PACE)
+    last = _last_hit.get(host)
+    if last is not None:
+        wait = gap - (time.monotonic() - last)
+        if wait > 0:
+            time.sleep(wait)
+    _last_hit[host] = time.monotonic()
+
+
+# ── Company check for board jobs ────────────────────────────────────────────
+# BuiltIn's search cards sometimes show the wrong company, or squash the
+# company's web address onto its name ("Clutch Withclutchcom"). The job page's
+# JSON-LD hiringOrganization is the company that actually posted it.
+
+def _is_builtin(url: str, source: str = "") -> bool:
+    from urllib.parse import urlparse
+    host = urlparse(url or "").netloc.lower()
+    return "builtin" in host or "builtin" in (source or "").lower()
+
+
+def _is_squashed(name: str) -> bool:
+    """True for a name with its web address glued on ("Clutch Withclutchcom")."""
+    from resolve_direct import _SQUASHED_DOMAIN, _ref_key
+    words = (name or "").split()
+    if len(words) < 2:
+        return False
+    m = _SQUASHED_DOMAIN.match(words[-1].lower())
+    first = _ref_key(words[0])
+    return bool(m and first and m.group(1).startswith(first))
+
+
+# Trailing words that don't make a different company ("Kensho" = "Kensho Technologies").
+_GENERIC_TAIL = {"technologies", "technology", "tech", "labs", "lab", "group", "software",
+                 "systems", "holdings", "solutions", "company", "co", "corporation", "global",
+                 "usa", "us", "international", "the"}
+
+
+def _norm_company(name: str) -> str:
+    try:
+        from resolve_direct import clean_company_name
+        name = clean_company_name(name)
+    except Exception:
+        pass
+    words = re.findall(r"[a-z0-9]+", (name or "").lower())
+    while len(words) > 1 and words[-1] in _GENERIC_TAIL:
+        words.pop()
+    return "".join(words)
+
+
+def _page_company_change(stored: str, page_co: str, touched: bool) -> str | None:
+    """The page's company when it should replace the stored one, else None.
+    Shared by the real run and the dry run so both report the same changes."""
+    if not page_co or touched:
+        return None
+    try:
+        from resolve_direct import clean_company_name
+        page_co = clean_company_name(page_co) or page_co
+    except Exception:
+        pass
+    if _norm_company(page_co) == _norm_company(stored) and not _is_squashed(stored):
+        return None  # same company, maybe written differently ("Docker" vs "Docker, Inc")
+    if _norm_company(page_co).startswith("builtin"):
+        return None  # the board itself ("Built In"), not the employer
+    return page_co
+
+
+def fix_company_from_page(con, job: dict, html: str, today: str, touched: bool) -> str | None:
+    """
+    Compare a board job's stored company with the job page's hiringOrganization.
+    Untouched jobs get the page's company (the old name is kept in board_company).
+    Jobs the user acted on are never changed. Sets company_checked=today.
+    Returns the new company name when it changed, else None.
+    """
+    page_co, _ = extract_company(html or "")
+    con.execute("UPDATE jobs SET company_checked=? WHERE id=?", (today, job["id"]))
+    stored = job.get("company") or ""
+    page_co = _page_company_change(stored, page_co, touched)
+    if not page_co:
+        return None
+    from lifecycle import touched_sql
+    # Re-checked in SQL: with board pacing a run takes minutes, and the user may
+    # keep the job in the dashboard after it was selected.
+    cur = con.execute(f"UPDATE jobs SET board_company=COALESCE(board_company, ?), company=? "
+                      f"WHERE id=? AND NOT {touched_sql(con)}", (stored, page_co, job["id"]))
+    if not cur.rowcount:
+        return None
+    if _norm_company(page_co) != _norm_company(stored):
+        # A different employer: a "no company posting found" answer was for the
+        # old name, so apply direct looks again on its next run.
+        cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
+        if {"direct_checked", "direct_url"} <= cols:
+            con.execute("UPDATE jobs SET direct_checked=NULL WHERE id=? AND COALESCE(direct_url,'')=''",
+                        (job["id"],))
+    return page_co
+
+
+def _db_for(apply: bool):
+    """Read-write connection with the new columns, or a read-only one for a dry run."""
+    from lifecycle import ensure_columns
+    if apply:
+        con = get_db()
+        ensure_columns(con)
+        return con
+    con = sqlite3.connect(f"file:{Path(DB_PATH).as_posix()}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+def verify_board_companies(limit: int = 60, apply: bool = True, verbose: bool = True,
+                           today: str | None = None) -> dict:
+    """
+    Check the company on BuiltIn jobs in To review (Active tier; jobs the user
+    acted on are never changed, so they aren't read) against each job page. Pages are read slowly (host_pace) and
+    a board that blocks 3 reads in a row is left for the next run.
+    apply=False is a dry run: it reads pages and reports, but writes nothing.
+    """
+    from datetime import date as _date
+    from lifecycle import tier_where, touched_sql
+    today = today or _date.today().isoformat()
+    con = _db_for(apply)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
+    unchecked = "company_checked IS NULL" if "company_checked" in cols else "1"
+    act, ap = tier_where(con, "active")
+    tch = touched_sql(con)
+    rows = [dict(r) for r in con.execute(
+        f"SELECT id, company, title, url, source, ({tch}) AS touched FROM jobs "
+        f"WHERE url LIKE 'http%' AND {unchecked} AND {act} "
+        f"AND (source LIKE '%builtin%' OR url LIKE '%builtin%') ORDER BY found_date DESC, id DESC LIMIT ?",
+        (*ap, limit)).fetchall()]
+    stats = {"checked": 0, "changed": [], "blocked": 0, "skipped": 0}
+    from urllib.parse import urlparse
+    fails = {}
+    for job in rows:
+        host = urlparse(job["url"]).netloc.lower()
+        if fails.get(host, 0) >= 3:
+            stats["skipped"] += 1
+            continue
+        host_pace(job["url"])
+        html = _fetch_html_requests(job["url"])
+        if not html or is_block_page(html):
+            fails[host] = fails.get(host, 0) + 1
+            stats["blocked"] += 1
+            continue
+        fails[host] = 0
+        stats["checked"] += 1
+        if apply:
+            new = fix_company_from_page(con, job, html, today, bool(job["touched"]))
+            con.commit()
+        else:
+            new = _page_company_change(job["company"] or "", extract_company(html)[0], bool(job["touched"]))
+        if new:
+            stats["changed"].append((job["id"], job["company"], new))
+    con.close()
+    if verbose:
+        mode = "" if apply else " (dry run)"
+        print(f"  Company check{mode}: {stats['checked']} BuiltIn pages read, "
+              f"{len(stats['changed'])} companies corrected, {stats['blocked']} blocked, "
+              f"{stats['skipped']} left for next run")
+        for jid, old, new in stats["changed"][:20]:
+            print(f"    #{jid}: {old!r} -> {new!r}")
+    return stats
+
+
+def clean_squashed_company_names(apply: bool = True, verbose: bool = True) -> list:
+    """
+    No network. Untouched board jobs whose company has a web address squashed
+    on ("Clutch Withclutchcom") get the clean name; the old one goes to
+    board_company. Returns [(id, old, new)].
+    """
+    from lifecycle import touched_sql
+    con = _db_for(apply)
+    tch = touched_sql(con)
+    out = []
+    for r in con.execute(f"SELECT id, company FROM jobs WHERE company LIKE '% %' AND NOT ({tch})").fetchall():
+        if _is_squashed(r["company"]):
+            new = " ".join(r["company"].split()[:-1])
+            out.append((r["id"], r["company"], new))
+            if apply:
+                con.execute("UPDATE jobs SET board_company=COALESCE(board_company, company), company=? WHERE id=?",
+                            (new, r["id"]))
+    if apply:
+        con.commit()
+    con.close()
+    if verbose:
+        print(f"  Company names: {len(out)} squashed web addresses removed" + ("" if apply else " (dry run)"))
+    return out
+
+
 def _is_iso_date(value) -> bool:
     return bool(re.match(r"^\d{4}-\d{2}-\d{2}", str(value or "")))
 
@@ -519,6 +719,7 @@ def fetch_posted_dates(limit: int = 400, verbose: bool = True, ids=None, today: 
                     browser = pw.chromium.launch(headless=True)
                 except Exception as e:
                     print(f"    Posting dates: Playwright unavailable ({e})")
+            host_pace(url)
             html = fetch_page(url, source, browser)
             failed_in_a_row[host] = 0 if html else failed_in_a_row.get(host, 0) + 1
             # Relative text ("Posted 7 Days Ago") is relative to today, when the page is read.
@@ -536,6 +737,10 @@ def fetch_posted_dates(limit: int = 400, verbose: bool = True, ids=None, today: 
                                 (company, job["id"]))
                     if location and not (job.get("location") or "").strip():
                         con.execute("UPDATE jobs SET location=? WHERE id=?", (location, job["id"]))
+            if html and _is_builtin(url, source) and not _is_unknown_company(job.get("company")):
+                from lifecycle import touched_sql
+                t = con.execute(f"SELECT ({touched_sql(con)}) FROM jobs WHERE id=?", (job["id"],)).fetchone()
+                fix_company_from_page(con, job, html, today, bool(t and t[0]))
             if html and not (job.get("description") or "").strip():
                 desc = _extract_text(html, source)
                 if len(desc) > 100:
@@ -545,7 +750,6 @@ def fetch_posted_dates(limit: int = 400, verbose: bool = True, ids=None, today: 
             con.close()
             if verbose and i % 25 == 0:
                 print(f"    {i}/{len(jobs)} checked, {got} dates found")
-            time.sleep(0.3)
     finally:
         try:
             if browser is not None:

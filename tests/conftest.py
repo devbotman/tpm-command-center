@@ -66,6 +66,15 @@ class FakeOllama(types.ModuleType):
 
 
 @pytest.fixture(autouse=True)
+def _no_board_pacing(monkeypatch):
+    """Board pacing sleeps seconds between reads; tests never wait."""
+    import describe
+    monkeypatch.setattr(describe, "PACE_SECONDS", {})
+    monkeypatch.setattr(describe, "DEFAULT_PACE", 0.0)
+    describe._last_hit.clear()
+
+
+@pytest.fixture(autouse=True)
 def _no_real_usage_log(tmp_path, monkeypatch):
     """No test ever writes to the real llm_usage.jsonl cost log."""
     import llm

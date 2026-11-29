@@ -16,6 +16,9 @@ Checks (To review = Active tier, status new):
         0% with 5+ jobs fails: its scraper and the page check both miss dates.
   D-03  No posted_date value is stored in a non-ISO form.
   D-04  No To review job has an unknown company (NULL, empty, "Unknown").
+  D-05  No To review job's company still has a web address squashed onto it
+        ("Clutch Withclutchcom", describe._is_squashed): the BuiltIn company
+        check (Step 6.55) should have cleaned it.
 """
 import argparse
 import sqlite3
@@ -60,6 +63,11 @@ def audit(db: str, today: str | None = None, verbose: bool = True) -> list[str]:
         p).fetchone()[0]
     if unknown:
         fails.append(f"D-04 {unknown} To review jobs have an unknown company")
+    from describe import _is_squashed
+    con.create_function("is_squashed", 1, lambda s: 1 if _is_squashed(s or "") else 0)
+    squashed = con.execute(f"SELECT COUNT(*) {base} AND is_squashed(company)", p).fetchone()[0]
+    if squashed:
+        fails.append(f"D-05 {squashed} To review jobs have a web address squashed onto the company name")
     con.close()
     if verbose:
         print(f"  To review jobs: {total}")

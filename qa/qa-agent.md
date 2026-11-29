@@ -21,7 +21,7 @@ You are the QA agent for TPM Command Center, a local job search platform (Python
 
 Unit tests run on made-up rows, so they can't catch a scraper that silently drops a field in real data. On 2026-11-27 every job in the real database had an empty posting date and no test noticed. So after unit tests pass, and after every pipeline run on the PC, also run the read-only audits against the real `jobs.db`:
 
-- `python qa/audit_dates.py` (D-01 to D-03: posting dates, including jobs first seen today; D-04: no To review job with an unknown company)
+- `python qa/audit_dates.py` (D-01 to D-03: posting dates, including jobs first seen today; D-04: no To review job with an unknown company; D-05: no To review job whose company has a web address squashed on, such as "Clutch Withclutchcom")
 - `python qa/audit_direct.py` (A-01: apply-direct coverage per board source, fails when a source with 5+ To review jobs has 0% verified company links; also prints overall coverage against the 60% target and a random sample of 10 matches (title, company, direct_url) to check by hand: none may be wrong)
 
 Each audit opens the database read-only and prints counts only, never job contents, except the precision sample that `audit_direct.py` prints for the manual check. A failing audit is a FAIL in your report even when every unit test passes. When a feature adds or depends on a field in real data, add an audit check for it, not only unit tests.

@@ -454,6 +454,13 @@ def scrape_builtinboston(query: str, limit: int = 20) -> list[dict]:
                         co_link = card.select_one("a[href*='/company/']")
                         if co_link:
                             company = extract_company_from_url(co_link.get("href", "")) or "Unknown"
+                    if company != "Unknown":
+                        try:  # "Clutch Withclutchcom" -> "Clutch" (web address only; legal suffixes stay)
+                            from describe import _is_squashed
+                            if _is_squashed(company):
+                                company = " ".join(company.split()[:-1])
+                        except Exception:
+                            pass
 
                 # Extract salary — find text node matching NNK-NNK Annually
                 salary_raw = ""
